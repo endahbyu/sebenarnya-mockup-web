@@ -1,4 +1,5 @@
 import { asset, page } from "@/lib/asset";
+import { socialLinks } from "@/lib/social-links";
 import { TodoLink } from "./TodoLink";
 
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
         <div className="footer-links">
           <div><h2>Semak dan lapor</h2><ul><li><a href={page("/article/")}>Artikel</a></li><li><TodoLink>AIFA</TodoLink></li><li><a href="#salur">Salur kepada kami</a></li></ul></div>
           <div><h2>Tentang kami</h2><ul><li><a href={page("/about-us/")}>Tentang kami</a></li><li><a href={page("/about-us/#berita-galeri")}>Berita dan galeri</a></li><li><a href={page("/about-us/#logo")}>Muat turun logo</a></li></ul></div>
-          <div><h2>Sosial</h2><ul><li><TodoLink>Facebook</TodoLink></li><li><TodoLink>Instagram</TodoLink></li><li><TodoLink>Threads</TodoLink></li><li><TodoLink>TikTok</TodoLink></li><li><TodoLink>X</TodoLink></li></ul></div>
+          <div><h2>Sosial</h2><ul>{socialLinks.map((s) => <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul></div>
         </div>
       </div>
       <div className="footer-logo">
