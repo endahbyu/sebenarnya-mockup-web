@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import { flushSync } from "react-dom";
 import { asset } from "@/lib/asset";
 import { slides } from "@/lib/content";
+import { useAutoplay } from "@/lib/useAutoplay";
 import { Icon } from "./Icon";
+import { SlidePause, SlideProgress } from "./SlideProgress";
 import { TodoLink } from "./TodoLink";
 
 const N = slides.length;
@@ -13,20 +15,17 @@ const N = slides.length;
 const loop = [...slides, ...slides, ...slides];
 const toMiddle = (at: number) => (at % N) + N;
 
-// `turn` counts moves, so the progress fill restarts on a move but not on a silent return.
-type Position = { at: number; still: boolean; turn: number };
+type Position = { at: number; still: boolean };
 
 export function HeroCarousel() {
-  const [position, setPosition] = useState<Position>({ at: N + 1, still: true, turn: 0 });
-  const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
-  const [focus, setFocus] = useState(false);
+  const [position, setPosition] = useState<Position>({ at: N + 1, still: true });
   const [dragging, setDragging] = useState(false);
   const hero = useRef<HTMLElement>(null);
+  const { paused, togglePause, held, holdProps } = useAutoplay(hero);
   const track = useRef<HTMLDivElement>(null);
   const now = useRef(position);
   const drag = useRef({ x: 0, dx: 0, moved: false });
-  const { at, still, turn } = position;
+  const { at, still } = position;
   const current = at % N;
 
   const place = useCallback((next: Position) => {
@@ -35,13 +34,13 @@ export function HeroCarousel() {
   }, []);
 
   const move = useCallback((by: number) => {
-    const { at, turn } = now.current;
+    const { at } = now.current;
     const start = toMiddle(at);
     if (start !== at) {
-      flushSync(() => place({ at: start, still: true, turn }));
+      flushSync(() => place({ at: start, still: true }));
       void track.current?.offsetWidth; // commit the jump before animating from it
     }
-    place({ at: start + by, still: false, turn: turn + 1 });
+    place({ at: start + by, still: false });
   }, [place]);
 
   // React's wheel listener is passive; this one has to stop the browser's back/forward swipe.
@@ -92,18 +91,13 @@ export function HeroCarousel() {
     if (e.button === 0) setDragging(true);
   };
 
-  const held = paused || hover || focus || dragging;
-
   return (
     <section
       ref={hero}
-      className={`hero${held ? " held" : ""}`}
+      className="hero"
       aria-roledescription="karusel"
       aria-label="Semakan pilihan"
-      onPointerEnter={(e) => setHover(e.pointerType === "mouse")}
-      onPointerLeave={() => setHover(false)}
-      onFocus={(e) => setFocus(e.target.matches(":focus-visible"))}
-      onBlur={() => setFocus(false)}
+      {...holdProps}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") move(1);
         if (e.key === "ArrowLeft") move(-1);
@@ -122,7 +116,7 @@ export function HeroCarousel() {
           e.stopPropagation();
         }}
         onTransitionEnd={(e) => {
-          if (e.target === e.currentTarget && at !== toMiddle(at)) place({ at: toMiddle(at), still: true, turn });
+          if (e.target === e.currentTarget && at !== toMiddle(at)) place({ at: toMiddle(at), still: true });
         }}
       >
         {loop.map((slide, k) => {
@@ -153,23 +147,14 @@ export function HeroCarousel() {
       </div>
 
       <div className="hero-controls">
-        <button className="slide-pause" type="button" aria-label={paused ? "Mainkan karusel" : "Jeda karusel"} onClick={() => setPaused(!paused)}>
-          <Icon name={paused ? "play" : "pause"} />
-        </button>
-        <div className="slide-p">
-          {slides.map((slide, i) => (
-            <button
-              key={slide.image}
-              type="button"
-              aria-label={`Slaid ${i + 1}: ${slide.title.join(" ")}`}
-              aria-current={i === current}
-              onClick={() => i !== current && move(i - current)}
-            >
-              {i < current && <i className="done" />}
-              {i === current && <i key={turn} className="now" onAnimationEnd={() => move(1)} />}
-            </button>
-          ))}
-        </div>
+        <SlidePause paused={paused} onClick={togglePause} />
+        <SlideProgress
+          labels={slides.map((s) => s.title.join(" "))}
+          current={current}
+          held={held || dragging}
+          onPick={(i) => move(i - current)}
+          onDone={() => move(1)}
+        />
       </div>
     </section>
   );

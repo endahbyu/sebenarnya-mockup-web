@@ -12,6 +12,16 @@ export const slides: Slide[] = [
   { image: "hero-lesen.png", kind: "makluman", label: "Makluman", agency: "JPJ", title: ["Perbaharui lesen", "terus dalam talian."], cta: "Baca semakan" },
 ];
 
+/** Achievement carousel. Posters are shown whole; photos fill the frame. */
+export const gallery: { image: string; alt: string; poster?: boolean }[] = [
+  { image: "wsis.jpg", alt: "Wakil Sebenarnya.my dan penerima lain di pentas WSIS Prizes 2026" },
+  { image: "galeri-1.jpg", alt: "Poster Apa itu AIFA?", poster: true },
+  { image: "galeri-2.jpg", alt: "Dua orang melihat telefon bersama" },
+  { image: "galeri-3.jpg", alt: "Poster cara semak maklumat dengan AIFA", poster: true },
+  { image: "galeri-4.jpg", alt: "Seorang lelaki memegang telefon" },
+  { image: "galeri-5.jpg", alt: "Dua orang melihat tablet bersama" },
+];
+
 export const categories: Category[] = [
   {
     id: "palsu",
