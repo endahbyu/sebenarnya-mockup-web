@@ -1,0 +1,325 @@
+/* Artikel (/article/ dan /article/<slug>/). Token dan komponen bersama ada di app/ui.css. */
+
+/* Semakan fakta terkini — components/Latest.js (under an article) and LatestGrid.js (Utama) */
+.article-page .latest-checks {
+  --latest-side: var(--space-page-x); /* title and controls inset; the card row bleeds past it */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  padding: 0 var(--latest-side);
+}
+
+.article-page .latest-checks__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+}
+/* Centred title + one-line lead, the same head as Kenali Sebenarnya.my and Berita */
+.article-page .latest-checks__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); max-width: var(--measure-head); margin-inline: auto; text-align: center; }
+.article-page .latest-checks__title { text-wrap: balance; }
+.article-page .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
+/* Under an article: the same card grid as Artikel, centred under the head */
+.article-page .latest-related .articles-grid { width: 100%; margin-inline: auto; }
+
+/* Layout: one side inset for the whole page, like the header and footer */
+.article-page .articles {
+  --articles-side: var(--space-page-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  padding-inline: var(--articles-side);
+}
+
+/* Hero (Figma 212-10922): title on the left, lead on the right, lots of air around both */
+.article-page .articles-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-block);
+  padding-block: var(--spacing-64);
+}
+.article-page .articles-hero__title { width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); text-wrap: balance; }
+.article-page .articles-hero__title > span { display: block; }
+.article-page .articles-hero__lead {
+  flex: 0 1 auto;
+  /* Three lines on desktop: one fixed measure (min = max). 620 breaks it into four; 680 holds three at
+     every desktop width, beside the title from 1440 up and under it below that. Phones: the full width. */
+  --lead-measure: 680px; /* ds-allow: three-line measure for the 20px lead */
+  width: min(100%, var(--lead-measure));
+  min-width: min(100%, var(--lead-measure));
+  max-width: var(--lead-measure);
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+/* Filters ----------------------------------------------------------------- */
+.article-page .articles-filters { display: flex; flex-direction: column; gap: var(--gap-group); }
+
+/* Category chips on the left; keyword, count, date and sort on the right */
+.article-page .articles-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-group);
+}
+.article-page .articles-toolbar .articles-chips { flex: 1 1 320px; min-width: 0; }
+.article-page .articles-toolbar__side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-group); }
+
+/* Native <select> styled as a pill, with a Lucide chevron on top */
+.article-page .articles-select { flex: none; }
+
+.article-page .articles-count {
+  margin: 0; /* follows the selects (Figma), not pushed to the far edge */
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  color: var(--color-muted-foreground);
+}
+
+.article-page .articles-range { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
+
+/* Category chips: one line; scrolls sideways, arrows only when it overflows */
+.article-page .articles-chips { display: flex; align-items: center; gap: var(--gap-inline); }
+.article-page .articles-chips__bar {
+  --fade-start: var(--color-foreground); /* mask: only the alpha matters */
+  --fade-end: var(--color-foreground);
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--gap-inline);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: var(--spacing-2); /* room for the focus ring */
+  -webkit-mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
+  mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
+}
+.article-page .articles-chips__bar::-webkit-scrollbar { display: none; }
+.article-page .articles-chips__bar.fade-start { --fade-start: transparent; }
+.article-page .articles-chips__bar.fade-end { --fade-end: transparent; }
+
+.article-page .articles-chips .articles-chips__arrow { display: none; flex: none; }
+.article-page .articles-chips.has-overflow .articles-chips__arrow { display: inline-flex; }
+
+/* Agency avatar (logo or monogram) */
+.article-page .agency-avatar {
+  display: grid;
+  place-items: center;
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+}
+.article-page .agency-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.article-page .agency-avatar__initials {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption); /* 12px floor; up to 4 letters fit the 32px disc */
+  line-height: 1;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+}
+
+/* Fluid grid, open cards divided by soft hairlines (continuous across the whole grid).
+   Photo ≥320 wide (ratio 420×230) → 1 column on phones, 2 on tablets, 3 on laptops,
+   4 from ~1520px (the 25% floor caps it at 4). Cells are 24 apart from the line sideways,
+   40 above/below, so the photos get the width.
+   Each cell draws its right and bottom line; the wrapper clips the outer edge so lines only sit
+   between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
+.article-page .articles-results { overflow: hidden; padding-bottom: var(--spacing-4); } /* room for the pagination focus ring */
+.article-page .articles-grid {
+  /* Figma 212-10922: three equal columns, 32 between rows and columns (white space); a card is at most 462 wide,
+     so the row stops growing past three of them */
+  --card-max: 462px; /* ds-allow: card width from the design */
+  --articles-gap: var(--spacing-32);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--articles-gap);
+  max-width: calc(3 * var(--card-max) + 2 * var(--articles-gap));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-page .articles-grid > li { display: flex; min-width: 0; }
+/* A new page of results rises in, card by card (a quarter of --duration-fast apart, capped so the last row is not kept waiting) */
+@media (prefers-reduced-motion: no-preference) {
+  .article-page .articles-results .articles-grid > li { animation: articles-card-in var(--duration-slow) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 8) * var(--duration-fast) / 4); } /* 37.5ms apart */
+}
+@keyframes articles-card-in { from { opacity: 0; transform: translateY(var(--spacing-12)); } }
+
+/* Pagination under the grid: centred; the library draws the compact tiles (current page in ink, never red) */
+.article-page .articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
+.article-page .ui-story__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
+
+.article-page .articles-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-group);
+  padding: var(--spacing-64) 0;
+  text-align: center;
+}
+.article-page .articles-empty p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text-secondary);
+}
+
+
+@media (max-width: 1100px) {
+  .article-page .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two per row: each card keeps ≥ 280 wide down to 600 */
+}
+@media (max-width: 900px) {
+  .article-page .articles-hero { padding-block: var(--spacing-40); }
+}
+@media (max-width: 600px) {
+  .article-page .articles-grid { --articles-gap: var(--spacing-24); }
+}
+@media (max-width: 600px) {
+  .article-page .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
+  .article-page .articles-select { flex: none; } /* natural width; wraps to its own line when two don't fit */
+}
+/* Article detail */
+.article-page .post-page {
+  padding: var(--space-page-top) var(--space-page-x) 0;
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Head: back link, tags, title, subtitle, meta, image */
+.article-page .post-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.article-page .post-back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--gap-inline);
+  min-height: var(--size-hit-area);
+  margin-bottom: var(--gap-block);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+.article-page .post-back:hover { text-decoration: underline; text-underline-offset: var(--underline-offset); }
+
+.article-page .post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-inline);
+  margin-bottom: var(--gap-group);
+}
+.article-page .post-title {
+  max-width: 820px;
+  margin: 0 0 var(--gap-group);
+  font-weight: var(--text-display--font-weight);
+  text-wrap: balance;
+}
+
+.article-page .post-subtitle {
+  max-width: var(--measure-text);
+  margin: 0 0 var(--gap-group);
+  color: var(--color-text-secondary);
+}
+
+.article-page .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-inline) var(--gap-group);
+  margin-bottom: var(--gap-block);
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm--line-height);
+  color: var(--color-muted-foreground);
+  font-weight: var(--font-weight-medium);
+}
+
+.article-page .post-image {
+  display: block;
+  width: 100%;
+  height: auto; /* the width/height attributes reserve the box; CSS keeps it fluid */
+  max-width: 1100px;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Share button + menu (components/ShareButton.js) */
+.article-page .share { position: relative; }
+.article-page .share-menu {
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--size-menu);
+  text-align: left;
+  translate: -50% 0;
+  transform-origin: top center; /* pops from the Kongsi button above it */
+}
+/* Icon-only share on a card photo: menu opens from the button's right edge */
+.article-page .share--compact .share-menu { left: auto; right: 0; translate: none; transform-origin: top right; }
+
+.article-page .post-back:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Body: 514px reading column */
+.article-page .post-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 514px;
+  margin: 0 auto;
+  padding-top: var(--spacing-56);
+  font-size: var(--text-article);
+  line-height: var(--text-article--line-height);
+  color: var(--color-text-secondary);
+}
+.article-page .post-body p { margin: 0; }
+
+@media (max-width: 600px) {
+  .article-page .post-image { aspect-ratio: 4 / 3; }
+  .article-page .post-body { padding-top: var(--spacing-40); }
+}
+
+/* ═══ Type roles ═══════════════════════════════════════════════════════════
+   One hierarchy for every page (tokens.css › SEMANTIC typography roles; 48px ceiling, hero H1 only).
+   Components set colour, margins and wrapping; size and line-height come from here. */
+.article-page .post-title {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: var(--text-display--font-weight);
+}
+.article-page .latest-checks__title {
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg--line-height);
+  font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
+}
+.article-page .latest-checks__lead,
+.article-page .post-subtitle {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+.article-page .post-lead {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Phones: the category chips scroll by swipe, so their arrow buttons go */
+@media (max-width: 600px) {
+  .article-page .articles-chips .articles-chips__arrow,
+  .article-page .articles-chips.has-overflow .articles-chips__arrow { display: none; }
+}

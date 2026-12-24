@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
-import { asset } from "@/lib/asset";
+import { asset, page } from "@/lib/asset";
 import { slides } from "@/lib/content";
 import { useAutoplay } from "@/lib/useAutoplay";
 import { Icon } from "./Icon";
 import { SlidePause, SlideProgress } from "./SlideProgress";
-import { TodoLink } from "./TodoLink";
 
 const N = slides.length;
 // Three copies of the slides make the loop endless: we live in the middle copy
@@ -137,9 +136,9 @@ export function HeroCarousel() {
                   <span>{slide.label}</span> <span>· {slide.agency}</span>
                 </p>
                 <h2>{slide.title[0]} <br />{slide.title[1]}</h2>
-                <TodoLink className="btn btn-media" tabIndex={on ? 0 : -1}>
+                <a className="btn btn-media" href={page(`/article/${slide.slug}/`)} tabIndex={on ? 0 : -1}>
                   {slide.cta} <Icon name="arrow-right" />
-                </TodoLink>
+                </a>
               </div>
             </article>
           );

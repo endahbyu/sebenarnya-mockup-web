@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { asset, page } from "@/lib/asset";
 import { Icon } from "./Icon";
 
-export function Header({ current }: { current: "home" | "about" }) {
+export function Header({ current }: { current: "home" | "article" | "about" }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -40,7 +40,7 @@ export function Header({ current }: { current: "home" | "about" }) {
         </a>
         <nav className={`nav${menu ? " open" : ""}`} id="nav" aria-label="Utama" onClick={() => setMenu(false)}>
           <a href={page("/#atas")} aria-current={current === "home" ? "page" : undefined}>Utama</a>
-          <a href={page("/#berita")}>Artikel</a>
+          <a href={page("/article/")} aria-current={current === "article" ? "page" : undefined}>Artikel</a>
           <a href={page("/about-us/")} aria-current={current === "about" ? "page" : undefined}>Tentang Kami</a>
           <a className="nav-report" href="#salur">Salur Kepada Kami</a>
         </nav>

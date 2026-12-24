@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { Badge, Icon, IconButton } from '@/components/about/ui';
+import { Badge, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/about/LogoKit';
 import CountUp from '@/components/about/CountUp';
-import { scrollPage } from '@/components/about/SmoothScroll';
+import { scrollPage } from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/about/process-figure/figure';
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { page } from "@/lib/asset";
 import { ROW_LENGTH, type Category } from "@/lib/content";
 import { Icon } from "./Icon";
 import { StoryCard } from "./StoryCard";
-import { TodoLink } from "./TodoLink";
 
 export function ArticleRow({ category }: { category: Category }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -34,13 +34,13 @@ export function ArticleRow({ category }: { category: Category }) {
       <div className="scroller" ref={scroller}>
         {Array.from({ length: ROW_LENGTH }, (_, i) => {
           const article = articles[i % articles.length];
-          return <StoryCard key={i} article={article} category={category} id={i < articles.length ? `a-${article.id}` : undefined} />;
+          return <StoryCard key={i} article={article} category={category} />;
         })}
       </div>
       <div className="row-more">
-        <TodoLink className="btn btn-secondary" aria-label={`Lihat lagi ${name.toLowerCase()}`}>
+        <a className="btn btn-secondary" href={page(`/article/?jenis=${id}`)} aria-label={`Lihat lagi ${name.toLowerCase()}`}>
           Lihat lagi <Icon name="arrow-right-secondary" />
-        </TodoLink>
+        </a>
       </div>
     </section>
   );

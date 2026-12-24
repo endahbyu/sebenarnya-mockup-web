@@ -1,11 +1,10 @@
-import { asset } from "@/lib/asset";
+import { asset, page } from "@/lib/asset";
 import type { Article, Category } from "@/lib/content";
 import { Icon } from "./Icon";
-import { TodoLink } from "./TodoLink";
 
-export function StoryCard({ article, category, id }: { article: Article; category: Category; id?: string }) {
+export function StoryCard({ article, category }: { article: Article; category: Category }) {
   return (
-    <TodoLink className="card" id={id}>
+    <a className="card" href={page(`/article/${article.slug}/`)}>
       <div className="card-m">
         <img src={asset(`img/${article.id}.jpg`)} alt="" loading="lazy" />
         <span className="card-a"><img src={asset(`agency/${article.logo}.png`)} alt={article.agency} /></span>
@@ -17,6 +16,6 @@ export function StoryCard({ article, category, id }: { article: Article; categor
         </div>
         <h3>{article.title}</h3>
       </div>
-    </TodoLink>
+    </a>
   );
 }

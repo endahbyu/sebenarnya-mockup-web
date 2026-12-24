@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { page } from "@/lib/asset";
 import { categories, popularSearches } from "@/lib/content";
 import { Icon } from "./Icon";
 
@@ -15,16 +16,7 @@ function optionsFor(words: string[]): Option[] {
   return articles
     .filter((a) => words.every((w) => a.title.toLowerCase().includes(w)))
     .slice(0, 4)
-    .map((a) => ({ text: a.title, article: a.id }));
-}
-
-function showArticle(id: string) {
-  const card = document.getElementById(`a-${id}`);
-  const row = card?.parentElement;
-  if (!card || !row) return;
-  row.scrollTo({ left: card.offsetLeft - (row.firstElementChild as HTMLElement).offsetLeft });
-  card.closest(".row")?.scrollIntoView();
-  card.focus({ preventScroll: true });
+    .map((a) => ({ text: a.title, article: a.slug }));
 }
 
 export function Search() {
@@ -50,10 +42,7 @@ export function Search() {
   };
 
   const choose = (option?: Option) => {
-    if (option?.article) {
-      setOpen(false);
-      return showArticle(option.article);
-    }
+    if (option?.article) return window.location.assign(page(`/article/${option.article}/`));
     if (option) type(option.text);
     setOpen(true);
     input.current?.focus();

@@ -10,8 +10,11 @@ npm run build    # hasil statik di out/
 
 - `app/`: halaman, layout dan `globals.css` (token warna ikut nama variable Figma)
 - `components/`: komponen laman utama, daripada Figma (Portal, "opt 1")
-- `components/about/`: halaman Tentang Kami (`/about-us/`) dan kod animasinya, dipindahkan dari dm3f/sebenarnya.my.
-  Teks dan gambar di `lib/about-content.js`, gaya di `app/about-us/about.css` (semuanya di bawah `.about-page`)
+- `components/about/`: halaman Tentang Kami (`/about-us/`) dan kod animasinya. Teks di `lib/about-content.js`
+- `components/article/`: senarai artikel (`/article/`) dan halaman artikel (`/article/<slug>/`). Teks di `lib/article-content.js`
+- `components/ui/` dan `app/ui.css`: komponen dan token bersama dua halaman itu, di bawah `.ui-scope`.
+  Kedua-dua halaman dan pustaka UI dipindahkan dari dm3f/sebenarnya.my
+- `lib/content.ts`: kandungan laman utama; `slug` menautkan setiap kad ke halaman artikelnya
 - `scripts/images.mjs`: menjana saiz WebP ke `public/_img/` sebelum setiap `dev` dan `build`
 - `lib/content.ts`: artikel, slaid dan carian popular
 - `public/assets/`: imej dan ikon daripada Figma
