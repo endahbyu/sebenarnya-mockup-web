@@ -12,6 +12,7 @@ import { getArticle } from "@/lib/articles";
 import "../article.css";
 import "../../ui.css";
 import ClaimForm from "@/components/claim/ClaimForm";
+import Chatbot from "@/components/aifa/Chatbot";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +47,7 @@ export default async function ArticlePage({ params }: Props) {
       </main>
       <Footer />
       <ClaimForm />
+      <Chatbot />
       <PageEnter />
     </>
   );

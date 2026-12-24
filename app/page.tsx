@@ -11,6 +11,7 @@ import { articles } from "@/lib/article-content";
 import { categories } from "@/lib/content";
 import { searchText } from "@/lib/searchArticles";
 import ClaimForm from "@/components/claim/ClaimForm";
+import Chatbot from "@/components/aifa/Chatbot";
 
 // Newest first; only what the search needs reaches the browser
 const searchItems = [...articles]
@@ -43,6 +44,7 @@ export default function Home() {
       </main>
       <Footer />
       <ClaimForm />
+      <Chatbot />
     </>
   );
 }

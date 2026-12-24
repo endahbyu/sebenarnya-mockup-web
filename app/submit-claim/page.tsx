@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { page } from "@/lib/asset";
 import ClaimForm from "@/components/claim/ClaimForm";
+import Chatbot from "@/components/aifa/Chatbot";
 
 export const metadata: Metadata = {
   title: "Lapor berita tular | Sebenarnya.my",
@@ -29,6 +30,7 @@ export default function SubmitClaimPage() {
       </main>
       <Footer />
       <ClaimForm />
+      <Chatbot />
     </>
   );
 }

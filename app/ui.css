@@ -547,6 +547,14 @@
 }
 .ui-scope .ui-verdict__agency { color: var(--verdict-agency); }
 /* Tint: compact label on a pale wash of the verdict colour (article cards, outside the photo) */
+.ui-scope .ui-verdict--plain {
+  --verdict-height: 0;
+  --verdict-pad: 0;
+  --verdict-bg: transparent;
+  --verdict-border: transparent;
+  --verdict-word: currentColor;
+  --verdict-agency: currentColor;
+}
 .ui-scope .ui-verdict--tint {
   --verdict-height: var(--size-badge);
   --verdict-pad: 0 var(--space-badge-x) 0 var(--space-badge-x-sm);

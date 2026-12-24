@@ -1,0 +1,246 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { withBase } from '@/lib/basePath';
+import { ArrowRight, MessageSquareText, X } from 'lucide-react';
+import { Chip, Icon, IconButton, Input, Verdict } from '@/components/ui';
+import './aifa.css';
+import '@/app/ui.css';
+
+// AIFA chatbot: a floating assistant on every page.
+// Rule-based for now — it answers by searching the site's published fact-checks.
+// To connect a real AI service later, replace `getReply` with a call to an API route.
+// The articles are loaded when the chat first opens, so pages stay light until then.
+// Any link pointing to AIFA_HREF (e.g. the footer "AIFA" link) opens the chat instead of navigating.
+
+export const AIFA_HREF = '#aifa';
+
+const loadArticles = () =>
+  Promise.all([import('@/lib/searchArticles'), import('@/lib/articles'), import('@/lib/article-content')]);
+
+const GREETING = {
+  from: 'bot',
+  text: 'Hai, saya AIFA. Tanya saya tentang mesej atau dakwaan yang anda terima, dan saya akan mencari semakan fakta berkaitan di Sebenarnya.my.',
+};
+
+const SUGGESTIONS = ['Bantuan tunai WhatsApp', 'Amaran hujan lebat', 'Bagaimana hendak menyalurkan dakwaan?'];
+
+const DISCLAIMER = 'AIFA membantu anda mencari maklumat yang telah diterbitkan. AIFA bukan penentu muktamad sama ada sesuatu dakwaan itu benar.';
+
+const has = (text, words) => words.some((w) => text.includes(w));
+
+async function getReply(input) {
+  const text = input.toLowerCase();
+
+  if (/^(hi|hello|hey|hai|helo|salam|assalamualaikum)\b/.test(text)) {
+    return { text: 'Hai! Taip beberapa kata kunci daripada mesej atau dakwaan yang ingin anda semak.' };
+  }
+
+  if (has(text, ['submit', 'report', 'lapor', 'hantar', 'aduan', 'salur'])) {
+    return {
+      text: 'Jika anda tidak menjumpai semakan fakta, salurkan dakwaan itu kepada pasukan kami untuk disemak.',
+      links: [{ label: 'Salur Kepada Kami', href: '/submit-claim/' }],
+    };
+  }
+
+  if (has(text, ['thank', 'terima kasih', 'tq'])) {
+    return { text: 'Sama-sama. Ingat, semak dahulu sebelum kongsi!' };
+  }
+
+  const [{ rankArticles }, { articleHref, formatDate }, { articleStatus }] = await loadArticles();
+  const found = rankArticles(input).map((a) => ({
+    slug: a.slug,
+    href: `${articleHref(a)}/`,
+    title: a.title,
+    status: a.status,
+    label: articleStatus[a.status].label,
+    date: formatDate(a.date),
+  }));
+  if (found.length) {
+    return {
+      text: found.length === 1 ? 'Saya menemui satu semakan fakta berkaitan:' : `Saya menemui ${found.length} semakan fakta berkaitan:`,
+      articles: found,
+    };
+  }
+
+  return {
+    text: 'Belum ada semakan fakta yang diterbitkan tentang perkara itu. Cuba kata kunci lain, lihat semua semakan fakta, atau salurkan dakwaan itu untuk disemak.',
+    links: [
+      { label: 'Lihat semakan fakta', href: '/article/' },
+      { label: 'Salur Kepada Kami', href: '/submit-claim/' },
+    ],
+  };
+}
+
+export default function Chatbot() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([GREETING]);
+  const [input, setInput] = useState('');
+  const [typing, setTyping] = useState(false);
+  const logRef = useRef(null);
+  const inputRef = useRef(null);
+  const toggleRef = useRef(null);
+
+  // Focus the input when opened; close on Escape
+  useEffect(() => {
+    if (!open) return;
+    loadArticles().catch(() => {}); // a failed load is reported when a question is sent
+    inputRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => {
+      // the report form can open on top of the chat: Escape closes that one first
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  // Open the chat from any "AIFA" link on the page
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target.closest?.(`a[href="${AIFA_HREF}"]`);
+      if (!link) return;
+      e.preventDefault();
+      setOpen(true);
+      inputRef.current?.focus(); // already open: still move focus to the input
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  // Keep the newest message in view
+  useEffect(() => {
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+  }, [messages, typing, open]);
+
+  const send = async (value) => {
+    const question = value.trim();
+    if (!question || typing) return;
+    setMessages((m) => [...m, { from: 'user', text: question }]);
+    setInput('');
+    setTyping(true);
+    // Short pause so the reply doesn't feel instant/robotic
+    const [reply] = await Promise.all([
+      getReply(question).catch(() => ({ text: 'Maaf, semakan fakta tidak dapat dimuatkan. Semak sambungan internet anda dan cuba lagi.' })),
+      new Promise((resolve) => setTimeout(resolve, 600)),
+    ]);
+    setMessages((m) => [...m, { from: 'bot', ...reply }]);
+    setTyping(false);
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    send(input);
+  };
+
+  return (
+    <div className="ui-scope aifa-layer">
+    <div className={open ? 'aifa open' : 'aifa'}>
+      <section id="aifa-panel" className="aifa-panel" role="dialog" aria-label="Chatbot AIFA" hidden={!open}>
+        <header className="aifa-head">
+          <span className="aifa-avatar" aria-hidden="true">AI</span>
+          <div className="aifa-title">
+            <strong>Chatbot AIFA</strong>
+            <span>Pembantu fakta pintar</span>
+          </div>
+          <IconButton
+            variant="ghost"
+            icon={X}
+            label="Tutup sembang"
+            className="aifa-close"
+            onClick={() => {
+              setOpen(false);
+              toggleRef.current?.focus();
+            }}
+          />
+        </header>
+
+        <div className="aifa-log" ref={logRef} role="log" aria-live="polite">
+          {messages.map((m, i) => (
+            <div key={i} className={`aifa-msg ${m.from}`}>
+              <p>{m.text}</p>
+
+              {m.articles && (
+                <ul className="aifa-results">
+                  {m.articles.map((a) => (
+                    <li key={a.slug}>
+                      <a href={withBase(a.href)}>
+                        <Verdict type={a.status} variant="plain" label={a.label} className="aifa-status" />
+                        <span className="aifa-result-title">{a.title}</span>
+                        <span className="aifa-result-date">{a.date}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {m.links && (
+                <div className="aifa-links">
+                  {m.links.map((l) => (
+                    <a key={l.href} href={withBase(l.href)}>
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {typing && (
+            <div className="aifa-msg bot aifa-typing" aria-label="AIFA sedang menaip">
+              <span />
+              <span />
+              <span />
+            </div>
+          )}
+        </div>
+
+        {messages.length === 1 && (
+          <div className="aifa-suggest">
+            {SUGGESTIONS.map((s) => (
+              <Chip key={s} wrap onClick={() => send(s)}>
+                {s}
+              </Chip>
+            ))}
+          </div>
+        )}
+
+        <form className="aifa-form" onSubmit={onSubmit}>
+          <Input
+            ref={inputRef}
+            pill
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Tanya tentang sesuatu dakwaan…"
+            aria-label="Mesej kepada AIFA"
+            maxLength={300}
+          />
+          <IconButton type="submit" variant="filled" icon={ArrowRight} label="Hantar" disabled={!input.trim() || typing} />
+        </form>
+
+        <p className="aifa-note">{DISCLAIMER}</p>
+      </section>
+
+      <button
+        ref={toggleRef}
+        type="button"
+        className="aifa-toggle"
+        aria-label={open ? 'Tutup Chatbot AIFA' : 'Buka Chatbot AIFA'}
+        aria-expanded={open}
+        aria-controls="aifa-panel"
+        onClick={() => setOpen(!open)}
+      >
+        {/* White pill: AIFA's red orb with the message icon, then the label. Open: the orb alone, with ×. */}
+        <span className="aifa-toggle-orb">
+          <Icon icon={open ? X : MessageSquareText} size="lg" />
+        </span>
+        {!open && <span className="aifa-toggle-label">Tanya AIFA</span>}
+      </button>
+    </div>
+    </div>
+  );
+}

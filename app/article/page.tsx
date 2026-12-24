@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import "./article.css";
 import "../ui.css";
 import ClaimForm from "@/components/claim/ClaimForm";
+import Chatbot from "@/components/aifa/Chatbot";
 
 export const metadata: Metadata = {
   title: "Artikel | Sebenarnya.my",
@@ -27,6 +28,7 @@ export default function ArticlesPage() {
       </main>
       <Footer />
       <ClaimForm />
+      <Chatbot />
     </>
   );
 }

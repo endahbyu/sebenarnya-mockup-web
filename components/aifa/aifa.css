@@ -1,0 +1,205 @@
+/* Chatbot AIFA, dipindahkan dari dm3f/sebenarnya.my. Terapung di semua halaman. */
+.aifa-layer {
+  --color-assistant: var(--color-red-deep);
+  --color-brand-spark: var(--color-blue);
+  --color-brand-strong: var(--color-red-dark);
+  --color-link: var(--color-foreground);
+  --radius-floating: 9999px;
+  --radius-tail: var(--radius-sm);
+  --size-avatar: 40px;
+  --size-control-xl: clamp(48px, 44.69px + 0.884vw, 56px);
+  --z-floating: 40;
+}
+body:has(.header[data-menu-open]) .aifa-layer { display: none; } /* the open menu covers that corner */
+
+.aifa-layer.aifa-layer .aifa {
+  position: fixed;
+  width: auto;
+  right: var(--spacing-24);
+  bottom: var(--spacing-24);
+  z-index: var(--z-floating);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-12);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* "Tanya AIFA": a white pill floating on a soft shadow, an ink orb with the message icon inset on
+   the leading side, then the label. The orb sits concentric: 6px inside the pill on every side. */
+.aifa-layer.aifa-layer .aifa-toggle {
+  --orb-inset: var(--spacing-6);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  height: var(--size-control-xl); /* xl control, like the primary search: 48 → 56 */
+  padding: var(--orb-inset) var(--space-control-x) var(--orb-inset) var(--orb-inset);
+  border: var(--border-width) solid var(--color-border-strong); /* 3:1 edge, and it stays in forced-colours mode where shadows vanish */
+  border-radius: var(--radius-floating); /* the one pill on the site (design.md § 4): it floats apart from the page */
+  color: var(--color-foreground);
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.aifa-layer.aifa-layer .aifa-toggle-orb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  color: var(--color-primary-foreground);
+  background: var(--color-assistant); /* maroon: the one red control in the system (white icon 9.5:1) */
+}
+
+/* Hover warms the pill a touch (no jump); press scales like every other button */
+@media (hover: hover) and (pointer: fine) {
+  .aifa-layer.aifa-layer .aifa-toggle:hover { background: var(--color-muted); }
+}
+.aifa-layer.aifa-layer .aifa-toggle:active { scale: var(--press-scale); }
+@media (prefers-reduced-motion: reduce) { .aifa-layer.aifa-layer .aifa-toggle:active { scale: none; } }
+.aifa-layer.aifa-layer .aifa-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.aifa-layer.aifa-layer .aifa.open .aifa-toggle { width: var(--size-control-xl); padding: var(--orb-inset); justify-content: center; } /* open: the orb alone, holding × */
+
+.aifa-layer.aifa-layer .aifa-panel {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  height: min(580px, calc(100dvh - 120px));
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-overlay);
+  transform-origin: bottom right;
+  /* Same 250ms pop as the modals (ui.css › .ui-modal), out from the AIFA button, and back on close */
+  transition: opacity var(--duration-base) var(--ease-out), scale var(--duration-base) var(--ease-out), display var(--duration-base) allow-discrete;
+}
+@starting-style { .aifa-layer.aifa-layer .aifa-panel:not([hidden]) { opacity: 0; scale: .96; } }
+.aifa-layer.aifa-layer .aifa-panel[hidden] { display: none; opacity: 0; scale: .98; }
+
+.aifa-layer.aifa-layer .aifa-head { display: flex; align-items: center; gap: var(--gap-inline); padding: var(--pad-card-sm); color: var(--color-foreground); background: var(--color-card); border-bottom: var(--border-width) solid var(--color-muted-strong); }
+
+.aifa-layer.aifa-layer .aifa-avatar { display: grid; place-items: center; flex-shrink: 0; width: var(--size-avatar); height: var(--size-avatar); border-radius: var(--radius-full); background: var(--color-brand-spark); color: var(--color-foreground-inverse); font-size: var(--text-badge); font-weight: var(--font-weight-medium); }
+
+.aifa-layer.aifa-layer .aifa-title { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.aifa-layer.aifa-layer .aifa-title strong { font-weight: var(--font-weight-medium); font-size: var(--text-title); line-height: var(--text-title--line-height); }
+.aifa-layer.aifa-layer .aifa-title span { font-size: var(--text-body-sm); opacity: .7; }
+
+.aifa-layer.aifa-layer .aifa-close { margin-left: auto; }
+
+.aifa-layer.aifa-layer .aifa-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-cards);
+  flex: 1;
+  padding: var(--pad-card-sm);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-muted);
+}
+
+.aifa-layer.aifa-layer .aifa-msg {
+  max-width: 85%;
+  padding: var(--spacing-12) var(--pad-card-sm);
+  border-radius: var(--radius-media);
+}
+
+.aifa-layer.aifa-layer .aifa-msg p { margin: 0; }
+
+.aifa-layer.aifa-layer .aifa-msg.bot {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius-tail);
+  background: var(--color-background);
+}
+
+.aifa-layer.aifa-layer .aifa-msg.user {
+  align-self: flex-end;
+  border-bottom-right-radius: var(--radius-tail);
+  color: var(--color-foreground-inverse);
+  background: var(--color-brand-strong);
+}
+
+.aifa-layer.aifa-layer .aifa-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-text);
+  margin: var(--gap-text) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aifa-layer.aifa-layer .aifa-results a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12) var(--pad-card-sm);
+  border-radius: var(--radius-media);
+  background: var(--color-muted);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.aifa-layer.aifa-layer .aifa-results a:hover { background: var(--color-muted-strong); }
+
+.aifa-layer.aifa-layer .aifa-status { align-self: flex-start; color: var(--color-foreground); }
+
+.aifa-layer.aifa-layer .aifa-result-title { font-weight: var(--font-weight-heading); line-height: var(--text-heading--line-height); }
+.aifa-layer.aifa-layer .aifa-result-date { font-size: var(--text-caption); opacity: .6; }
+
+.aifa-layer.aifa-layer .aifa-links { display: flex; flex-wrap: wrap; gap: var(--gap-inline); margin-top: var(--gap-text); }
+
+.aifa-layer.aifa-layer .aifa-links a { min-height: var(--size-control-sm); padding: var(--spacing-6) var(--spacing-12); border: var(--border-width-hairline) solid var(--color-border); border-radius: var(--radius-control); color: var(--color-foreground); background: var(--color-background); font-family: var(--font-sans); font-size: var(--text-body-sm); text-decoration: none; }
+
+.aifa-layer.aifa-layer .aifa-links a:hover { border-color: var(--color-link); color: var(--color-link); }
+
+.aifa-layer.aifa-layer .aifa-typing { display: flex; gap: var(--spacing-4); padding: var(--spacing-12); }
+
+.aifa-layer.aifa-layer .aifa-typing span {
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: 50%;
+  background: var(--color-foreground);
+  opacity: .3;
+  animation: aifa-dot 1s infinite var(--ease-in-out);
+}
+
+.aifa-layer.aifa-layer .aifa-typing span:nth-child(2) { animation-delay: .15s; }
+.aifa-layer.aifa-layer .aifa-typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes aifa-dot {
+  0%, 80%, 100% { opacity: .3; transform: none; }
+  40% { opacity: .8; transform: translateY(-3px); }
+}
+
+.aifa-layer.aifa-layer .aifa-suggest { display: flex; flex-wrap: wrap; gap: var(--gap-inline); padding: var(--spacing-12) var(--pad-card-sm) 0; background: var(--color-background); }
+/* Suggestions can be long ("Bagaimana hendak menyalurkan dakwaan?"): wrap inside the panel instead of overflowing */
+
+.aifa-layer.aifa-layer .aifa-form {
+  display: flex;
+  gap: var(--gap-inline);
+  padding: var(--spacing-12) var(--pad-card-sm) var(--gap-text);
+  background: var(--color-background);
+}
+
+.aifa-layer.aifa-layer .aifa-note {
+  margin: 0;
+  padding: 0 var(--pad-card-sm) var(--spacing-12);
+  background: var(--color-background);
+  font-size: var(--text-caption);
+  line-height: var(--text-body--line-height);
+  opacity: .6;
+}
+
+@media (max-width: 600px) {
+  .aifa-layer.aifa-layer .aifa { right: 16px; bottom: 16px; }
+  .aifa-layer.aifa-layer .aifa-panel { width: calc(100vw - 32px); height: calc(100dvh - 104px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aifa-layer.aifa-layer .aifa-typing span { animation: none; }
+  .aifa-layer.aifa-layer .aifa-panel { transition: opacity var(--duration-base) var(--ease-out), display var(--duration-base) allow-discrete; scale: 1 !important; }
+  .aifa-layer.aifa-layer .aifa-toggle { transition: none; }
