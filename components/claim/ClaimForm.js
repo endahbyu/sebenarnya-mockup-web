@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { stripBase, withBase } from '@/lib/basePath';
-import { Check, Flag, Link, X } from 'lucide-react';
+import { Check, ChevronDown, Flag, Link, X } from 'lucide-react';
 import { Button, Field, FileDrop, Icon, IconButton, Input, Textarea } from '@/components/ui';
 import './claim.css';
 import '@/app/ui.css';
@@ -18,18 +18,16 @@ export const CLAIM_HREF = '/submit-claim/';
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED = ['image/jpeg', 'image/png', 'application/pdf'];
-const EMPTY = { name: '', email: '', subject: '', source: '', message: '' };
+const EMPTY = { message: '', source: '', email: '', name: '' };
 
-const FIELD_ORDER = ['name', 'email', 'subject', 'source', 'message'];
+// Only these two are required, in the order they appear
+const FIELD_ORDER = ['message', 'email'];
 
 function validate(values) {
   const errors = {};
-  if (!values.name.trim()) errors.name = 'Sila masukkan nama anda.';
   if (!values.email.trim()) errors.email = 'Sila masukkan e-mel anda.';
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Format e-mel tidak sah. Contoh: nama@contoh.com';
-  if (!values.subject.trim()) errors.subject = 'Sila masukkan subjek laporan.';
-  if (!values.source.trim()) errors.source = 'Sila nyatakan pautan atau sumber berita ini.';
-  if (!values.message.trim()) errors.message = 'Sila terangkan berita yang anda terima.';
+  if (!values.message.trim()) errors.message = 'Sila tampal atau terangkan mesej yang anda terima.';
   return errors;
 }
 
@@ -129,9 +127,9 @@ export default function ClaimForm() {
     pressedOnBackdrop.current = false;
   };
 
-  // One required text field; Field wires the label, aria-invalid and the error message
-  const field = (name, label, props = {}) => (
-    <Field label={label} required error={errors[name]} className="claim-field">
+  // One text field; Field wires the label, aria-invalid and the error message
+  const field = (name, label, props = {}, required = false) => (
+    <Field label={label} required={required} optional={!required} error={errors[name]} className="claim-field">
       <Input id={`claim-${name}`} name={name} value={values[name]} onChange={update} {...props} />
     </Field>
   );
@@ -167,49 +165,58 @@ export default function ClaimForm() {
             <Icon icon={Check} size="xl" />
           </span>
           <h3 id="claim-done-title">{DEMO ? 'Borang anda sudah lengkap.' : 'Laporan anda telah dihantar.'}</h3>
-          {DEMO && (
+          {DEMO ? (
             <p>
               Ini versi demo, jadi laporan anda tidak dihantar. Untuk membuat aduan sebenar, gunakan{' '}
               <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">Portal Aduan MCMC</a>.
             </p>
+          ) : (
+            <p>Kami akan menghubungi anda di {values.email.trim()} jika perlu maklumat lanjut.</p>
           )}
+          <div className="claim-next">
+            <h4>{DEMO ? 'Apa yang berlaku selepas laporan dihantar' : 'Apa yang berlaku seterusnya'}</h4>
+            <ol>
+              <li>Pasukan kami membaca laporan anda.</li>
+              <li>Kami menyemaknya dengan agensi berkaitan.</li>
+              <li>Hasil semakan disiarkan di Sebenarnya.my.</li>
+            </ol>
+          </div>
           <Button variant="outline" onClick={close}>Tutup</Button>
         </div>
       ) : (
         <form className="claim-form-body" onSubmit={onSubmit} noValidate>
           <div className="claim-scroll">
-            <div className="claim-grid">
-              {field('name', 'Nama', { type: 'text', placeholder: 'Nama penuh anda', autoComplete: 'name', maxLength: 120 })}
-              {field('email', 'E-mel', { type: 'email', placeholder: 'nama@contoh.com', autoComplete: 'email', inputMode: 'email', maxLength: 160 })}
-              {field('subject', 'Subjek', { type: 'text', placeholder: 'Contoh: Jadual bayaran STR Fasa 4', maxLength: 160 })}
-              {field('source', 'Sumber / URL', { type: 'text', icon: Link, placeholder: 'https:// atau nama kumpulan WhatsApp', maxLength: 500 })}
-            </div>
-
-            <Field
-              label="Tangkapan skrin"
-              group
-              hint="Seret tangkapan skrin mesej atau hantaran yang tular ke sini (pilihan)."
-              error={fileError}
-              errorLive
-              className="claim-field"
-            >
-              <FileDrop file={file} onFile={pickFile} onRemove={removeFile} accept=".jpg,.jpeg,.png,.pdf" formats="jpg, png, pdf · maksimum 10MB" />
-            </Field>
-
             <Field label="Mesej" required error={errors.message} className="claim-field">
               <Textarea
                 id="claim-message"
                 name="message"
-                rows={4}
+                rows={3}
                 value={values.message}
                 onChange={update}
-                placeholder="Terangkan apa yang anda terima dan mengapa anda ragu-ragu."
+                placeholder="Tampal mesej yang anda terima, atau terangkan isinya."
                 maxLength={3000}
               />
             </Field>
 
+            <Field label="Tangkapan skrin" group optional error={fileError} errorLive className="claim-field">
+              <FileDrop file={file} onFile={pickFile} onRemove={removeFile} accept=".jpg,.jpeg,.png,.pdf" formats="jpg, png, pdf · maks. 10MB" />
+            </Field>
+            <div role="status" className="claim-warning">
+              {file && 'Pastikan tiada nombor telefon, kad pengenalan atau maklumat peribadi lain dalam gambar.'}
+            </div>
+
+            {field('source', 'Sumber / URL', { type: 'text', icon: Link, placeholder: 'Pautan atau nama kumpulan', maxLength: 500 })}
+
+            <div className="claim-grid">
+              {field('email', 'E-mel', { type: 'email', placeholder: 'nama@contoh.com', autoComplete: 'email', inputMode: 'email', maxLength: 160 }, true)}
+              {field('name', 'Nama', { type: 'text', placeholder: 'Nama penuh anda', autoComplete: 'name', maxLength: 120 })}
+            </div>
+
             <details className="claim-more">
-              <summary>Saluran aduan lain</summary>
+              <summary>
+                Saluran aduan lain
+                <Icon icon={ChevronDown} />
+              </summary>
               <ul>
                 <li>Portal Aduan: <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">aduan.mcmc.gov.my</a></li>
                 <li>Talian Aduan: <a href="tel:1800188030">1800-188-030</a></li>
@@ -220,8 +227,7 @@ export default function ClaimForm() {
             </details>
 
             <p className="claim-privacy">
-              Borang ini tidak mengumpul nama atau e-mel anda secara automatik melainkan anda mengisinya sendiri. Jangan
-              sekali-kali berikan kata laluan anda.
+              E-mel digunakan untuk menghubungi anda tentang laporan ini. Jangan sekali-kali berikan kata laluan anda.
             </p>
           </div>
 

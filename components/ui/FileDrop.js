@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CloudUpload } from 'lucide-react';
 import Button from './Button';
 import Icon from './Icon';
@@ -9,11 +9,11 @@ const formatSize = (bytes) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /**
- * FileDrop — one file, picked with a button or dropped on the zone; once chosen it shows as a row
- * (type tile · name · size · remove). Checking type and size stays with the caller (`onFile`).
+ * FileDrop — one file, picked with a button or dropped on the row; once chosen the row shows it
+ * (image preview or PDF tile · name · size · remove). Same as FileDrop in the Figma UI Library. Checking type and size stays with the caller (`onFile`).
  *
- *   <Field label="Tangkapan skrin" group hint="…" error={err} errorLive>
- *     <FileDrop file={file} onFile={pick} onRemove={remove} accept=".jpg,.png,.pdf" formats="jpg, png, pdf · maksimum 10MB" />
+ *   <Field label="Tangkapan skrin" group optional error={err} errorLive>
+ *     <FileDrop file={file} onFile={pick} onRemove={remove} accept=".jpg,.png,.pdf" formats="jpg, png, pdf · maks. 10MB" />
  *   </Field>
  *
  * Inside a `group` Field the hidden input takes the field's label and hint.
@@ -23,7 +23,6 @@ export default function FileDrop({
   onFile,
   onRemove,
   accept,
-  title = 'Pilih fail atau seret ke sini.',
   formats,
   pickLabel = 'Pilih fail',
   removeLabel = 'Buang',
@@ -35,7 +34,27 @@ export default function FileDrop({
   id,
 }) {
   const inputRef = useRef(null);
+  const removeRef = useRef(null);
+  const hadFile = useRef(Boolean(file));
   const [dragging, setDragging] = useState(false);
+  const [preview, setPreview] = useState('');
+
+  useEffect(() => {
+    if (!file?.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => {
+      URL.revokeObjectURL(url);
+      setPreview('');
+    };
+  }, [file]);
+
+  // Picking and removing swap the row's button: keep the keyboard focus on the new one
+  useEffect(() => {
+    if (hadFile.current === Boolean(file)) return;
+    hadFile.current = Boolean(file);
+    (file ? removeRef : inputRef).current?.focus();
+  }, [file]);
 
   const remove = () => {
     if (inputRef.current) inputRef.current.value = '';
@@ -46,13 +65,13 @@ export default function FileDrop({
     return (
       <div className={`ui-file ${className}`.trim()}>
         <span className="ui-file__type" aria-hidden="true">
-          {file.type === 'application/pdf' ? 'PDF' : 'IMG'}
+          {file.type === 'application/pdf' ? 'PDF' : preview && <img src={preview} alt="" />}
         </span>
         <div className="ui-file__meta">
           <strong>{file.name}</strong>
           <span>{formatSize(file.size)}</span>
         </div>
-        <Button variant="outline" size="sm" onClick={remove} aria-label={`${removeLabel} fail ${file.name}`}>
+        <Button ref={removeRef} variant="outline" size="sm" onClick={remove} aria-label={`${removeLabel} fail ${file.name}`}>
           {removeLabel}
         </Button>
       </div>
@@ -66,16 +85,17 @@ export default function FileDrop({
         e.preventDefault();
         setDragging(true);
       }}
-      onDragLeave={() => setDragging(false)}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false);
+      }}
       onDrop={(e) => {
         e.preventDefault();
         setDragging(false);
         onFile?.(e.dataTransfer.files?.[0]);
       }}
     >
-      <Icon icon={icon} size="display" />
-      <strong>{title}</strong>
-      {formats && <span>{formats}</span>}
+      <Icon icon={icon} size="lg" />
+      <span className="ui-file-drop__formats">{formats}</span>
       <label className="ui-btn ui-btn--outline ui-btn--sm ui-file-drop__pick">
         {pickLabel}
         <input

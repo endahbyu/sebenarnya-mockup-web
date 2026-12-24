@@ -12,9 +12,9 @@ import Icon from './Icon';
  *     <Input type="email" name="email" autoComplete="email" />
  *   </Field>
  *
- * Field wires id, aria-invalid and aria-describedby into its single child.
+ * `optional` adds "(pilihan)" after the label. Field wires id, aria-invalid and aria-describedby into its single child.
  */
-export function Field({ label, required, hint, error, hideLabel = false, group = false, errorLive = false, className = '', children }) {
+export function Field({ label, required, optional, hint, error, hideLabel = false, group = false, errorLive = false, className = '', children }) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -35,6 +35,7 @@ export function Field({ label, required, hint, error, hideLabel = false, group =
     <>
       {label}
       {required && <span className="ui-label__required" aria-hidden="true"> *</span>}
+      {optional && <span className="ui-label__optional"> (pilihan)</span>}
     </>
   );
   return (

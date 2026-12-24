@@ -75,6 +75,17 @@ html:has(.claim-modal[open]) { overflow: hidden; } /* the page behind does not s
   gap: var(--gap-group);
 }
 
+/* Privacy warning, once a file is chosen. The empty box stays for screen readers and takes no room */
+.claim-layer.claim-layer .claim-warning {
+  padding: var(--pad-card-sm);
+  border-radius: var(--radius-media);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-muted);
+}
+.claim-layer.claim-layer .claim-warning:empty { padding: 0; margin-top: calc(-1 * var(--gap-group)); }
+.claim-layer.claim-layer .ui-label__optional { font-weight: var(--font-weight-regular, 400); color: var(--color-muted-foreground); }
+
 /* Other channels + privacy note */
 .claim-layer.claim-layer .claim-more {
   border: var(--border-width) solid var(--color-border);
@@ -82,11 +93,20 @@ html:has(.claim-modal[open]) { overflow: hidden; } /* the page behind does not s
 }
 
 .claim-layer.claim-layer .claim-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-inline);
   padding: var(--pad-card-sm);
   font-size: var(--text-label-sm);
   font-weight: var(--font-weight-medium);
+  list-style: none;
   cursor: pointer;
 }
+.claim-layer.claim-layer .claim-more summary::-webkit-details-marker { display: none; }
+.claim-layer.claim-layer .claim-more summary svg { transition: rotate var(--duration-fast) var(--ease-out); }
+.claim-layer.claim-layer .claim-more[open] summary svg { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .claim-layer.claim-layer .claim-more summary svg { transition: none; } }
 
 .claim-layer.claim-layer .claim-more ul {
   margin: 0;
@@ -138,24 +158,20 @@ html:has(.claim-modal[open]) { overflow: hidden; } /* the page behind does not s
   .claim-layer.claim-layer .claim-foot .ui-btn { width: 100%; }
 }
 
-/* One file: a dashed zone (pick or drop), then a row with type tile, name, size and remove */
+/* One file: a dashed row (pick or drop), then the same row with preview, name, size and remove */
 .claim-layer.claim-layer .ui-file-drop {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--gap-text);
-  padding: var(--pad-card) var(--pad-card-sm);
-  text-align: center;
+  gap: var(--gap-inline);
+  padding: var(--pad-card-sm);
   color: var(--color-muted-foreground);
-  border: var(--border-width) dashed var(--color-border);
+  border: var(--border-width) dashed var(--color-border-strong);
   border-radius: var(--radius-media);
-  background: var(--color-muted);
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
-.claim-layer.claim-layer .ui-file-drop.is-dragging { border-color: var(--color-foreground); background: var(--color-muted-strong); }
-.claim-layer.claim-layer .ui-file-drop strong { font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); color: var(--color-foreground); }
-.claim-layer.claim-layer .ui-file-drop span { font-size: var(--text-body-sm); }
-.claim-layer.claim-layer .ui-file-drop__pick { margin-top: var(--gap-group); }
+.claim-layer.claim-layer .ui-file-drop:has([aria-invalid='true']) { border-color: var(--color-destructive); }
+.claim-layer.claim-layer .ui-file-drop.is-dragging { border-color: var(--color-foreground); background: var(--color-muted); }
+.claim-layer.claim-layer .ui-file-drop__formats { flex: 1; min-width: 0; font-size: var(--text-body-sm); }
 .claim-layer.claim-layer .ui-file-drop__pick:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .claim-layer.claim-layer .ui-file-drop__pick input { position: absolute; inset: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .claim-layer.claim-layer .ui-file {
@@ -173,11 +189,13 @@ html:has(.claim-modal[open]) { overflow: hidden; } /* the page behind does not s
   width: var(--size-control);
   height: var(--size-control);
   border-radius: var(--radius-field);
+  overflow: hidden;
   font-size: var(--text-caption);
   font-weight: var(--font-weight-medium);
   color: var(--color-muted-foreground);
   background: var(--color-muted);
 }
+.claim-layer.claim-layer .ui-file__type img { width: 100%; height: 100%; object-fit: cover; }
 .claim-layer.claim-layer .ui-file__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .claim-layer.claim-layer .ui-file__meta strong { overflow: hidden; font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
 .claim-layer.claim-layer .ui-file__meta span { font-size: var(--text-body-sm); color: var(--color-muted-foreground); }
@@ -185,6 +203,21 @@ html:has(.claim-modal[open]) { overflow: hidden; } /* the page behind does not s
 .claim-layer.claim-layer .claim-done p { max-width: 48ch; margin: var(--gap-text) 0 0; font-size: var(--text-body-sm); color: var(--color-text-secondary); text-wrap: pretty; }
 .claim-layer.claim-layer .claim-done a { text-decoration: underline; text-underline-offset: var(--underline-offset); }
 .claim-layer.claim-layer .claim-done .ui-btn { margin-top: var(--spacing-24); }
+
+/* What happens next */
+.claim-layer.claim-layer .claim-next {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  margin-top: var(--spacing-24);
+  padding: var(--pad-card-sm);
+  border-radius: var(--radius-media);
+  font-size: var(--text-body-sm);
+  text-align: left;
+  background: var(--color-muted);
+}
+.claim-layer.claim-layer .claim-next h4 { margin: 0; font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); }
+.claim-layer.claim-layer .claim-next ol { margin: var(--gap-text) 0 0; padding-left: var(--spacing-20, 20px); list-style: decimal; color: var(--color-text-secondary); }
 
 /* /submit-claim/ */
 .claim-page .page-notice {
