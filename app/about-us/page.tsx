@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./about.css";
 import "../ui.css";
+import ClaimForm from "@/components/claim/ClaimForm";
 
 export const metadata: Metadata = {
   title: "Tentang Kami | Sebenarnya.my",
@@ -26,6 +27,7 @@ export default function AboutPage() {
         <CtaBanner />
       </main>
       <Footer />
+      <ClaimForm />
       <PageEnter />
     </>
   );

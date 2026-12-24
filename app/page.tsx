@@ -10,6 +10,7 @@ import { Wsis } from "@/components/Wsis";
 import { articles } from "@/lib/article-content";
 import { categories } from "@/lib/content";
 import { searchText } from "@/lib/searchArticles";
+import ClaimForm from "@/components/claim/ClaimForm";
 
 // Newest first; only what the search needs reaches the browser
 const searchItems = [...articles]
@@ -41,6 +42,7 @@ export default function Home() {
         <CtaBanner />
       </main>
       <Footer />
+      <ClaimForm />
     </>
   );
 }

@@ -1,5 +1,4 @@
-import { asset } from "@/lib/asset";
-import { TodoLink } from "./TodoLink";
+import { asset, page } from "@/lib/asset";
 
 export function CtaBanner() {
   return (
@@ -10,7 +9,7 @@ export function CtaBanner() {
           <h2 id="cta-h">Tidak pasti?<br />Jangan kongsi.</h2>
           <p>Ragu dengan sesuatu mesej? Hantar kepada kami dan kami semak dengan agensi berkaitan.</p>
         </div>
-        <TodoLink className="btn btn-white">Salur Kepada Kami</TodoLink>
+        <a className="btn btn-white" href={page("/submit-claim/")}>Salur Kepada Kami</a>
       </div>
     </section>
   );

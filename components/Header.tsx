@@ -25,7 +25,7 @@ const links: { id: Page; label: string; href: string; children?: { label: string
 /** Order in which the menu's parts rise in. */
 const nth = (d: number) => ({ "--d": d }) as CSSProperties;
 
-export function Header({ current }: { current: Page }) {
+export function Header({ current }: { current?: Page }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
   const [sub, setSub] = useState(current === "about");
@@ -97,7 +97,7 @@ export function Header({ current }: { current: Page }) {
               <li><button type="button" disabled>English</button></li>
             </ul>
           </div>
-          <a className="btn btn-filled btn-sm" href="#salur">Salur Kepada Kami</a>
+          <a className="btn btn-filled btn-sm" href={page("/submit-claim/")}>Salur Kepada Kami</a>
           <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => setMenu(true)}>
             <Icon name="menu" />
           </button>
@@ -131,7 +131,7 @@ export function Header({ current }: { current: Page }) {
         </ul>
         <div className="menu-claim menu-reveal" style={nth(links.length)}>
           <p>Terima mesej yang meragukan?<br />Salurkan kepada kami untuk disemak</p>
-          <a className="btn btn-filled" href="#salur">Salur Kepada Kami</a>
+          <a className="btn btn-filled" href={page("/submit-claim/")}>Salur Kepada Kami</a>
         </div>
         <div className="menu-social menu-reveal" style={nth(links.length + 1)}>
           <p>Media sosial kami</p>

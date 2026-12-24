@@ -11,6 +11,7 @@ import { articles } from "@/lib/article-content";
 import { getArticle } from "@/lib/articles";
 import "../article.css";
 import "../../ui.css";
+import ClaimForm from "@/components/claim/ClaimForm";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,6 +45,7 @@ export default async function ArticlePage({ params }: Props) {
         <CtaBanner />
       </main>
       <Footer />
+      <ClaimForm />
       <PageEnter />
     </>
   );
