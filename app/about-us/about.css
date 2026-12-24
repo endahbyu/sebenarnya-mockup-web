@@ -1,0 +1,1498 @@
+/* Tentang Kami (/about-us/), dipindahkan dari dm3f/sebenarnya.my.
+   Semua peraturan dan token berada di bawah .about-page, jadi tidak menyentuh laman utama. */
+
+/* ── Token yang dipakai halaman ini ── */
+.about-page {
+  --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
+  --color-white: #ffffff;
+  --color-grey-96: #f4f4f5;
+  --color-grey-94: #f0f0f1;
+  --color-grey-91: #e7e7e9;
+  --color-grey-69: #aeaeb2;
+  --color-grey-44: #6e6e73;
+  --color-grey-23: #3a3a3c;
+  --color-ink: #1d1d1f;
+  --color-red: #e8302a;
+  --color-red-deep: #8a1813;
+  --color-blue: #3a46f5;
+  --color-green: #1fa463;
+  --color-amber: #f08c00;
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-muted: var(--color-grey-96);
+  --color-muted-strong: var(--color-grey-94);
+  --color-text-secondary: var(--color-grey-23);
+  --color-muted-foreground: var(--color-grey-44);
+  --color-border: var(--color-grey-91);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-white);
+  --color-foreground-inverse: var(--color-white);
+  --color-text-secondary-inverse: color-mix(in srgb, var(--color-white) 80%, transparent);
+  --color-muted-foreground-inverse: color-mix(in srgb, var(--color-white) 60%, transparent);
+  --color-surface-inverse: var(--color-grey-23);
+  --color-ring: var(--color-foreground);
+  --color-brand: var(--color-red);
+  --color-accent-red: var(--color-red-deep);
+  --color-accent: var(--color-muted);
+  --color-disabled: var(--color-muted-strong);
+  --color-disabled-foreground: var(--color-grey-69);
+  --color-surface-overlay: color-mix(in srgb, var(--color-card) 90%, transparent);
+  --color-surface-media: var(--color-ink);
+  --color-scrim: color-mix(in srgb, var(--color-foreground) 60%, transparent);
+  --color-verdict-palsu-dot: var(--color-red);
+  --color-verdict-makluman-dot: var(--color-blue);
+  --color-verdict-penjelasan-dot: var(--color-green);
+  --color-verdict-waspada-dot: var(--color-amber);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-heading: var(--font-weight-medium);
+  --font-weight-display: var(--font-weight-semibold);
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-28: 28px;
+  --text-32: 32px;
+  --text-36: 36px;
+  --text-48: 48px;
+  --leading-heading: 1.2;
+  --leading-body: 1.5;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-96: 96px;
+  --spacing-120: 120px;
+  --radius-sm: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-card: var(--radius-12);
+  --radius-full: 9999px;
+  --shadow-overlay: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 20%, transparent), 0 24px 64px color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --color-folder-back: var(--color-border);
+  --color-folder-front: color-mix(in srgb, var(--color-grey-23) 95%, transparent);
+  --color-folder-chip: var(--color-grey-96);
+  --color-folder-edge: color-mix(in srgb, var(--color-foreground-inverse) 15%, transparent);
+  --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
+  --color-folder-label: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --color-tile: var(--color-card);
+  --shadow-tile: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --shadow-lift: 0 1px 2px color-mix(in srgb, var(--color-ink) 2%, transparent), 0 6px 16px color-mix(in srgb, var(--color-ink) 3%, transparent), 0 18px 36px color-mix(in srgb, var(--color-ink) 4%, transparent), 0 36px 72px color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --lift-distance: -4px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --duration-slower: 600ms;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.645, .045, .355, 1);
+  --gradient-scrim-bottom: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 80%, transparent) 0%, color-mix(in srgb, var(--color-ink) 55%, transparent) 45%, transparent 100%);
+  --text-display: clamp(var(--text-32), 25.37px + 1.768vw, var(--text-48));
+  --text-display--line-height: var(--leading-heading);
+  --text-display--font-weight: var(--font-weight-medium);
+  --text-heading-lg: clamp(var(--text-28), 24.69px + 0.884vw, var(--text-36));
+  --text-heading-lg--line-height: var(--leading-heading);
+  --text-heading-lg--font-weight: var(--font-weight-heading);
+  --text-heading: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));
+  --text-heading--line-height: var(--leading-heading);
+  --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));
+  --text-title--line-height: var(--leading-heading);
+  --text-title--font-weight: var(--font-weight-semibold);
+  --text-lead: var(--text-20);
+  --text-lead--line-height: var(--leading-body);
+  --text-lead--font-weight: var(--font-weight-regular);
+  --text-body: var(--text-16);
+  --text-body--line-height: var(--leading-body);
+  --text-body-sm: var(--text-14);
+  --text-body-sm--line-height: var(--leading-body);
+  --text-label: var(--text-16);
+  --text-label--line-height: var(--leading-body);
+  --text-label--font-weight: var(--font-weight-medium);
+  --text-label-sm: var(--text-14);
+  --text-label-sm--line-height: var(--leading-body);
+  --text-badge: var(--text-13);
+  --text-badge--line-height: var(--leading-body);
+  --text-badge--font-weight: var(--font-weight-medium);
+  --text-caption: var(--text-12);
+  --text-caption--line-height: var(--leading-body);
+  --text-stat: clamp(var(--text-36), 31.03px + 1.326vw, var(--text-48));
+  --text-stat--line-height: var(--leading-heading);
+  --text-stat--letter-spacing: -0.02em;
+  --size-control-sm: clamp(var(--spacing-32), 30.34px + 0.442vw, 36px);
+  --size-control: var(--spacing-44);
+  --size-control-lg: clamp(var(--spacing-44), 42.34px + 0.442vw, var(--spacing-48));
+  --size-hit-area: var(--spacing-44);
+  --size-badge-sm: var(--spacing-20);
+  --size-badge: var(--spacing-24);
+  --size-icon-sm: 14px;
+  --size-icon: 16px;
+  --space-control-x-sm: clamp(var(--spacing-12), 10.34px + 0.442vw, var(--spacing-16));
+  --space-control-x: clamp(var(--spacing-16), 14.34px + 0.442vw, var(--spacing-20));
+  --space-badge-x-sm: var(--spacing-8);
+  --space-badge-x: var(--spacing-10);
+  --space-inline: var(--gap-inline);
+  --space-inline-tight: var(--spacing-6);
+  --space-page-x: var(--spacing-96);
+  --space-section-y: clamp(var(--spacing-32), 22.06px + 2.652vw, var(--spacing-56));
+  --gap-inline: var(--spacing-8);
+  --gap-text: var(--spacing-8);
+  --gap-group: var(--spacing-16);
+  --gap-cards: clamp(var(--spacing-16), 12.69px + 0.884vw, var(--spacing-24));
+  --gap-block: clamp(var(--spacing-24), 14.06px + 2.652vw, var(--spacing-48));
+  --pad-card-sm: var(--spacing-16);
+  --pad-card: var(--spacing-24);
+  --pad-card-lg: clamp(var(--spacing-24), 20.69px + 0.884vw, var(--spacing-32));
+  --radius-card-lg: var(--radius-16);
+  --radius-control: var(--radius-8);
+  --radius-badge: var(--radius-8);
+  --radius-field: var(--radius-8);
+  --radius-media: var(--radius-8);
+  --border-width: 1px;
+  --border-width-hairline: .5px;
+  --underline-thickness: var(--border-width);
+  --underline-offset: var(--spacing-4);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-ring);
+  --focus-ring-color-inverse: var(--color-foreground-inverse);
+  --blur-overlay: 10px;
+  --press-scale: .97;
+  --transition-colors: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --measure-text: 68ch;
+}
+@media (max-width: 1280px) { .about-page { --space-page-x: var(--spacing-48); } }
+@media (max-width: 900px) { .about-page { --space-page-x: var(--spacing-24); } }
+@media (max-width: 600px) { .about-page { --space-page-x: var(--spacing-16); } }
+
+/* ── Rangka halaman ── */
+.about-page {
+  --side: var(--space-page-x);
+  --sticky-top: 0px; /* header ikut bergulir, tiada apa-apa yang melekat di atas */
+  --section-pad: var(--space-section-y);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  word-break: break-word;
+}
+/* Saiz dalam halaman ini dikira tanpa padding (content-box), seperti di laman asal */
+.about-page :where(:not(button, input)) { box-sizing: content-box; }
+.about-page.about-page > * { box-sizing: border-box; width: 100%; min-width: 0; }
+.about-page.about-page.about-page > section { padding-block: var(--section-pad); }
+.about-page :where(h1, h2, h3) { width: 100%; line-height: 1.2; }
+.about-page :where(img[width][height]) { height: auto; }
+
+/* Scroll progress: a 2px line glued to the window's top edge, above the sticky header.
+   Only scale moves (set per frame in SmoothScroll.js), so it never repaints. */
+.about-page .scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-dropdown);
+  height: var(--spacing-2);
+  pointer-events: none;
+}
+.about-page .scroll-progress__bar {
+  height: 100%;
+  background: var(--color-foreground);
+  transform-origin: 0 50%;
+  scale: 0 1;
+} /* one group with the hero above it */ /* wordmark: 24 high on desktop, 20 on phones */ /* the brand wants air: 120 above the H1, 96 under the chips */ /* lifts off the cards once it floats */ /* quiet pills in the tray; the current one is ink */ /* ds-allow: heading → rail, from the design · lands under the sticky pills */ /* ds-allow: card width from the design */ /* ds-allow: photo height from the design */ /* the award caption is a static label, the post captions are buttons */ /* Figma: 8 between the stages */ /* ds-allow: text column from the design */ /* ds-allow: link columns, from the design */ /* ds-allow: badge size from the design */ /* ds-allow: legal links, from the design */ /* inside the edge-to-edge slide, on the photo */ /* ds-allow: stats → logo strip, from the design */ /* ds-allow: intro → button → tiles, from the design */ /* ds-allow: title ↔ statement, from the design */
+
+/* CountUp: width locked by JS (--count-w) and tabular figures only while counting, so nothing
+   jumps; the settled number uses proportional figures, which read tighter at display size. */
+.about-page .count { display: inline-block; font-variant-numeric: proportional-nums; }
+.about-page .count.is-counting { min-width: var(--count-w, auto); font-variant-numeric: tabular-nums; }
+/* Hidden visually, still read by screen readers */
+.about-page .sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+} /* room for the pagination focus ring */ /* open: the orb alone, holding × */ /* ds-allow: choreographed sequence, timings tuned by hand */ /* ds-allow: choreographed sequence, timings tuned by hand */
+
+/* ==========================================================================
+   Tentang Kami (components/AboutUs.js)
+   ========================================================================== */
+.about-page .about-hero,
+.about-page .about-news,
+.about-page .logo-kit { color: var(--color-foreground); font-family: var(--font-sans); }
+
+/* Hero: photo card, social links top-left, title + lead bottom-left */
+.about-page .about-hero { padding: var(--spacing-12) var(--spacing-20); }
+.about-page .about-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap-block);
+  min-height: min(755px, 85svh);
+  padding: var(--spacing-56) var(--spacing-40) var(--spacing-64);
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-surface-media);
+  color: var(--color-foreground-inverse);
+}
+.about-page .about-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.66); } /* = the design's 34% black layer, keeps white text readable */
+.about-page .about-hero-follow,
+.about-page .about-hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--gap-text); }
+/* Scrim rising from the bottom, behind the title (the lead was removed 29 Nov 2026). Was: lead white 80% (graphite's
+   twin); measured on the real pixels, brightest point under the lead ≥ 4.5:1 from 320 to 1440. */
+.about-page .about-hero-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--color-foreground) 60%, transparent) 0%,
+    color-mix(in srgb, var(--color-foreground) 40%, transparent) 40%,
+    transparent 65%);
+  pointer-events: none;
+}
+/* Phones: the lead wraps to more lines and climbs into the light part of the photo, so the scrim
+   is a little stronger and taller (lead in white 80% stays ≥ 4.5:1 down to 320) */
+@media (max-width: 600px) {
+  .about-page .about-hero-card::after {
+    background: linear-gradient(to top,
+      color-mix(in srgb, var(--color-foreground) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-foreground) 50%, transparent) 50%,
+      transparent 80%);
+  }
+}
+.about-page .about-hero-follow p {
+  margin: 0;
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--text-label--font-weight);
+}
+/* Fluid discs: 36 on phones → 48 from ≈1200px (icon = half the disc), so the row stays quiet on
+   small screens; a ::before pads the hit area back to 44 */
+.about-page .about-hero-follow { --follow-disc: clamp(var(--size-control-sm), 29.5px + 1.55vw, var(--size-control-lg)); /* ds-allow: fluid size between two size tokens */ }
+.about-page .about-hero-follow ul { display: flex; flex-wrap: wrap; gap: var(--gap-inline); margin: 0; padding: 0; list-style: none; }
+.about-page .about-hero-follow a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--follow-disc);
+  height: var(--follow-disc);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.about-page .about-hero-follow a:active { transform: scale(var(--press-scale)); }
+.about-page .about-hero-follow a::before { content: ''; position: absolute; inset: min(0px, (var(--follow-disc) - var(--size-hit-area)) / 2); } /* ≥44 touch target */
+.about-page .about-hero-follow svg { width: calc(var(--follow-disc) / 2); height: calc(var(--follow-disc) / 2); fill: currentColor; }
+.about-page .about-hero-follow a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: var(--focus-ring-offset); }
+/* Info cards: absolute on the right, same top and right inset as "Ikuti kami" has top and left (the card padding) */
+.about-page .about-hero-aifa {
+  position: absolute;
+  z-index: 1;
+  top: var(--spacing-56);
+  right: var(--spacing-40);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-cards);
+  width: min(330px, 34%);
+}
+.about-page .aifa-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-text);
+  border-radius: var(--radius-card);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .about-page .aifa-card:hover { transform: translateY(-2px); } }
+.about-page .aifa-card p { margin: 0; text-wrap: pretty; }
+.about-page .aifa-card--media { padding: var(--spacing-8); background: var(--color-card); color: var(--color-foreground); }
+.about-page .aifa-card__media:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); } /* inside the white card: ink ring */
+.about-page .aifa-card__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-media); background: var(--color-muted-strong); }
+.about-page .aifa-card__media img,
+.about-page .aifa-card__media video,
+.about-page .aifa-card__media iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.about-page .aifa-card--media p { padding: var(--spacing-4) var(--spacing-8) var(--spacing-8); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); }
+/* Graphite card (#44403B): white title 10.4:1, body in --color-text-secondary-inverse ≈ 7.3:1 (AA for small text) */
+.about-page .aifa-card--info { padding: var(--spacing-16) var(--spacing-16) var(--spacing-20); background: var(--color-surface-inverse); color: var(--color-foreground-inverse); }
+.about-page .aifa-card--info .aifa-card__title { font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: var(--text-label--font-weight); }
+.about-page .aifa-card--info p:not(.aifa-card__title) { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary-inverse); }
+.about-page .about-hero-text h1 {
+  max-width: 18em; /* two balanced lines on desktop: "Portal semakan fakta / rasmi Malaysia, sejak 2017." */
+  margin: 0;
+  font-weight: var(--text-display--font-weight);
+  text-wrap: balance;
+}
+
+/* Section titles shared by How it works and Berita dan Galeri (size/weight: shared section-title rule at the end) */
+.about-page .about-title {
+  max-width: 1500px;
+  margin: 0 0 var(--gap-block);
+  font-family: var(--font-sans);
+  text-wrap: balance;
+}
+
+/* About intro: label + lead, three cards, facts in numbers --------------- */
+.about-page .about-intro { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
+
+/* Hand-off (AboutUs.js › useHandoff): a full-screen photo card under the hero whose window shrinks
+   into Intro's middle card as you scroll. The spacer only holds the place in the flow; the photo is on
+   a fixed layer whose clip-path window and image transform are set per frame. Off without JS and
+   under reduced motion (the photo just sits in its card). */
+.about-page .about-handoff {
+  display: none;
+  height: calc(100svh - var(--sticky-top));
+  padding: 0 var(--spacing-20) var(--spacing-12); /* same gutters as the hero card above it */
+}
+/* Hold the spacer's place from the first paint (not after hydration), so the page below doesn't jump (CLS) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .about-page .about-handoff { display: block; } }
+/* The hero stays under the header while the photo card scrolls up over it (the stage ends with the card) */
+.about-page .about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--sticky-top); }
+.about-page .about-stage:has(.about-handoff[data-on]) .about-hero-text { will-change: transform; }
+.about-page .about-handoff[data-on] { display: block; }
+.about-page .about-handoff__card { height: 100%; border-radius: var(--radius-card-lg); }
+.about-page .about-handoff__layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sticky) - 1); /* above the page, under the sticky header */
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}
+.about-page .about-handoff__layer img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.about-page .about-handoff__layer .about-intro__pill { position: absolute; top: 0; left: 0; white-space: nowrap; }
+/* The landing spot is empty while the layer draws the photo over it */
+.about-page .about-intro[data-handoff] .about-intro__card--pill { background: none !important; } /* ds-allow: overrides the inline photo; the layer paints the photo here */
+.about-page .about-intro[data-handoff] .about-intro__card--pill .about-intro__pill { visibility: hidden; }
+/* The copy around the landing spot rises in once the photo has nearly arrived, tucks away on the way back */
+.about-page .about-intro[data-handoff] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) {
+  opacity: 0;
+  transform: translateY(var(--spacing-24));
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out), translate var(--duration-base) var(--ease-out);
+}
+.about-page .about-intro[data-handoff] .about-intro__card--vision { transition-delay: 60ms, 60ms, 0ms; } /* ds-allow: stagger */
+.about-page .about-intro[data-handoff] .about-intro__card--mission { transition-delay: 120ms, 120ms, 0ms; } /* ds-allow: stagger */
+.about-page .about-intro[data-handoff][data-landed] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) { opacity: 1; transform: none; }
+.about-page .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
+/* Lead (Figma 51-14568): 20/30 regular. Name in ink, the first sentence graphite, the second muted (smoke 5.3:1) */
+.about-page .about-intro__lead {
+  flex: 0 1 1114px; /* ds-allow: lead measure from the design */
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+.about-page .about-intro__lead strong { font-weight: inherit; color: var(--color-foreground); } /* ink, not bold: 600 is for verdicts only */
+.about-page .about-intro__lead span { color: var(--color-muted-foreground); }
+
+.about-page .about-intro__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-cards); height: 340px; } /* equal thirds, padded or not */
+.about-page .about-intro__card { min-width: 0; border-radius: var(--radius-card-lg); }
+/* Hover: same lift as the Utama stat cards (rise 4px, soft layered shadow fades in a beat later).
+   Only translate and the shadow layer's opacity move, so it stays on the compositor. */
+.about-page .about-intro__card { position: relative; isolation: isolate; transition: translate var(--duration-base) var(--ease-out); }
+.about-page .about-intro__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* outer shadow only: never paints over the card's own fill or photo */
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-page .about-intro__card:hover { translate: 0 var(--lift-distance); }
+  .about-page .about-intro__card:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page .about-intro__card { transition: none; }
+  .about-page .about-intro__card:hover { translate: none; } /* the shadow still fades in: depth without movement */
+}
+/* Visi (ink) and Misi (taupe): "/tag" on top, statement at the bottom */
+.about-page .about-intro__card--vision,
+.about-page .about-intro__card--mission {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap-group);
+  padding: var(--pad-card-lg);
+}
+.about-page .about-intro__card--vision { background: var(--color-primary); color: var(--color-primary-foreground); }
+.about-page .about-intro__card--mission { background: var(--color-muted); color: var(--color-text-secondary); } /* statement in graphite, as strong as Visi's white */
+.about-page .about-intro__card-tag {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-muted-foreground);
+}
+.about-page .about-intro__card--vision .about-intro__card-tag { color: var(--color-muted-foreground-inverse); } /* smoke on black is 3.86:1 */
+.about-page .about-intro__card-text {
+  max-width: 26em;
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-body--line-height);
+  text-wrap: pretty;
+}
+.about-page .about-intro__card-text { font-weight: var(--font-weight-medium); } /* both statements: same weight */
+.about-page .about-intro__card--pill { display: flex; align-items: center; justify-content: center; background: var(--color-muted-strong) center / cover no-repeat; }
+.about-page .about-intro__pill {
+  padding: var(--spacing-10) var(--spacing-20);
+  border-radius: var(--radius-badge);
+  background: var(--color-background);
+  font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: var(--font-weight-medium);
+}
+.about-page .about-intro__facts { display: flex; flex-direction: column; align-items: center; gap: var(--gap-group); }
+.about-page .about-intro__facts-title { width: auto; margin: 0; text-align: center; font-weight: var(--font-weight-heading); }
+.about-page .about-intro__facts-row { display: flex; justify-content: space-around; gap: var(--gap-group); width: 100%; margin: 0; } /* desktop: one row */
+@media (max-width: 1100px) { .about-page .about-intro__facts-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block) var(--gap-group); } } /* tablet: 2 × 2 */
+@media (max-width: 600px) { .about-page .about-intro__facts-row { display: flex; flex-direction: column; align-items: center; gap: var(--gap-block); } } /* phone only: one fact per row */
+.about-page .about-intro__facts-row > div { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); }
+.about-page .about-intro__facts-row dt { font-weight: var(--font-weight-display); }
+.about-page .about-intro__facts-row dd { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); }
+@media (max-width: 1100px) {
+  .about-page .about-intro__head { flex-direction: column; }
+  .about-page .about-intro__lead { flex: none; }
+  .about-page .about-intro__cards { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .about-page .about-intro__card { min-height: 240px; }
+}
+
+/* Bagaimana kami menyemak fakta (components/AboutUs.js › Process) -----------------------
+   Head, then a pinned panel: the isometric fact-check machine (left) and the six stages (right).
+   The scroll track is six steps long; scrolling through it moves the active stage, the report
+   card rides the belt to that station and the station's mechanism loops. Phones: the machine
+   pins on top, the active stage's text and six dots under it. */
+.about-page .about-process { padding: 0 var(--side); }
+.about-page .about-process__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-group); }
+.about-page .about-process__head .about-title { margin: 0; }
+.about-page .about-process__lead { max-width: 42em; margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
+
+.about-page .process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 20svh); } /* ~one scroll flick per stage: 6 stages ≈ 2.2 screens */
+.about-page .process-pin {
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  height: calc(100svh - var(--sticky-top));
+  padding-top: var(--gap-block);
+}
+.about-page .process-panel {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap-block);
+  min-height: 0;
+}
+
+/* The machine's card: taupe, the drawing in the kit's light theme mapped onto our tokens */
+.about-page .process-figure {
+  position: relative;
+  margin: 0;
+  padding: var(--pad-card);
+  border-radius: var(--radius-card-lg);
+  /* Softer than the taupe band: a pale paper ground, a touch deeper at the rim, so the
+     tinted stations and their motion carry the card */
+  background: radial-gradient(ellipse at 50% 45%, var(--color-card) 0%, color-mix(in oklab, var(--color-muted) 70%, var(--color-card)) 100%);
+}
+.about-page .process-figure { max-height: 100%; }
+.about-page .process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--sticky-top) - 2 * var(--spacing-120) - 3 * var(--gap-block)); margin-inline: auto; } /* leaves room for the pinned head */
+.about-page .process-figure__art .iso-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.about-page .pf {
+  --anatomy-paper: var(--color-card);
+  --anatomy-face: var(--color-card);
+  --anatomy-top: var(--color-card);
+  --anatomy-shade-0: color-mix(in oklab, var(--color-foreground) 14%, var(--color-card));
+  --anatomy-shade-1: color-mix(in oklab, var(--color-foreground) 10%, var(--color-card));
+  --anatomy-shade-2: color-mix(in oklab, var(--color-foreground) 7%, var(--color-card));
+  --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
+  --anatomy-lit-top: var(--color-card);
+  --anatomy-lit-shade: color-mix(in oklab, var(--color-foreground) 6%, var(--color-card));
+  --anatomy-hi: color-mix(in oklab, var(--color-foreground) 86%, var(--color-card));
+  --anatomy-mid: color-mix(in oklab, var(--color-foreground) 48%, var(--color-card));
+  --anatomy-lo: color-mix(in oklab, var(--color-foreground) 30%, var(--color-card));
+  --anatomy-faint: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
+  --anatomy-lit: var(--color-foreground);
+  --anatomy-halo: var(--color-foreground);
+  --anatomy-dot: var(--color-foreground);
+  --anatomy-weight: var(--border-width);
+}
+.about-page .pf .iso-svg path, .about-page .pf .iso-svg circle { vector-effect: non-scaling-stroke; }
+.about-page .pf .iso-fill { fill: var(--anatomy-paper); stroke: none; }
+.about-page .pf .iso-solid[data-lit] > .iso-fill { fill: var(--anatomy-face); }
+.about-page .pf .iso-shade, .about-page .pf .iso-top { stroke: none; }
+.about-page .pf .iso-shade[data-shade="0"] { fill: var(--anatomy-shade-0); }
+.about-page .pf .iso-shade[data-shade="1"] { fill: var(--anatomy-shade-1); }
+.about-page .pf .iso-shade[data-shade="2"] { fill: var(--anatomy-shade-2); }
+.about-page .pf .iso-shade[data-shade="3"] { fill: var(--anatomy-shade-3); }
+.about-page .pf .iso-top { fill: var(--anatomy-top); }
+.about-page .pf .iso-solid[data-lit] > .iso-top { fill: var(--anatomy-lit-top); }
+.about-page .pf .iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
+.about-page .pf .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
+.about-page .pf .iso-halo { fill: var(--anatomy-halo); stroke: none; opacity: .14; filter: blur(var(--spacing-8)); }
+/* Scene shadows (process scene): a soft cast shadow down-right, a tighter contact shadow under it */
+.about-page .pf .iso-halo.pf-cast { opacity: .025; filter: blur(var(--spacing-6)); }
+.about-page .pf .iso-halo.pf-contact { opacity: .08; filter: blur(var(--spacing-2)); }
+/* One thin, even outline on every solid; creases a step lighter */
+.about-page .pf .iso-edge { stroke: var(--pf-edge); stroke-width: var(--border-width); }
+.about-page .pf .iso-crease, .about-page .pf .iso-bevel { stroke: var(--pf-crease); }
+.about-page .pf .iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
+.about-page .pf .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
+.about-page .pf .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
+.about-page .pf .iso-line[data-tone="lo"] { stroke: var(--anatomy-lo); }
+.about-page .pf .iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); }
+.about-page .pf .iso-line[data-tone="lit"] { stroke: var(--anatomy-lit); }
+.about-page .pf .iso-dots circle { fill: var(--anatomy-dot); stroke: none; opacity: .32; }
+.about-page .pf .iso-dots[data-tone="hi"] circle { opacity: .85; }
+.about-page .pf .iso-dots[data-tone="mid"] circle { opacity: .45; }
+.about-page .pf .iso-dots[data-tone="lo"] circle { opacity: .22; }
+/* Scene colours: ink and accent are grey until a station is active (generated rules set them) */
+.about-page .pf { --pf-ink: var(--anatomy-mid); --pf-accent: var(--anatomy-lo); }
+.about-page .pf-glass, .about-page .pf-white { fill: var(--color-card); }
+.about-page .pf-soft { fill: var(--anatomy-shade-1); }
+.about-page .pf-ink, .about-page .pf-net-face { fill: var(--pf-ink); }
+.about-page .pf-acc { fill: var(--pf-accent); }
+.about-page .pf-acc-ring, .about-page .pf-vg-ring { fill: none; stroke: var(--pf-accent); stroke-width: calc(var(--border-width) * 1.5); }
+.about-page .pf-vg-ring { stroke: var(--pf-v-green); }
+/* Verdict colours (the dot shades), used where a verdict is the subject: scores, the seal, the badge */
+.about-page .pf-v-red { fill: var(--pf-v-red); }
+.about-page .pf-v-blue { fill: var(--pf-v-blue); }
+.about-page .pf-v-green { fill: var(--pf-v-green); }
+.about-page .pf-v-amber { fill: var(--pf-v-amber); }
+.about-page .pf-lens-glass { fill: var(--color-card); opacity: .7; }
+.about-page .pf-chip-text, .about-page .pf-net-text, .about-page .pf-badge-text { fill: var(--color-card); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
+.about-page .pf .iso-line.pf-ink-s { stroke: var(--pf-ink); }
+.about-page .pf .iso-line.pf-acc-s { stroke: var(--pf-accent); }
+.about-page .pf .iso-line.pf-vg-s { stroke: var(--pf-v-green); }
+.about-page .pf .iso-line.pf-soft-s { stroke: var(--anatomy-faint); }
+.about-page .pf .iso-line.pf-mid-s { stroke: var(--anatomy-lo); }
+.about-page .pf .iso-line.pf-white-s { stroke: var(--color-card); }
+.about-page .pf .iso-line.pf-w2 { stroke-width: calc(var(--border-width) * 2); }
+.about-page .pf .iso-line.pf-w3 { stroke-width: calc(var(--border-width) * 3); }
+.about-page .pf .pf-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.about-page .pf-scan, .about-page .pf-spark { opacity: 0; }
+
+/* The report's path: ink draws along the trace up to the active station (generated rules) */
+.about-page .pf .iso-line.pf-seg { stroke: var(--color-foreground); stroke-width: calc(var(--border-width) * 1.5); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-slower) var(--ease-out); }
+
+/* Stations: each one has its own hue from the verdict palette, told by the story:
+   a doubtful message (amber) → AI and agency checks (blue) → verified (green) → published
+   verdict (red) → shared on (green). Before the report reaches a station it stays a pale
+   grey drawing; once reached it takes its hue on the faces and edges and its ink turns solid.
+   --pf-t is registered, so the whole palette glides there instead of snapping. */
+@property --pf-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+.about-page .pf [data-st] {
+  --pf-t: 0;
+  transition: --pf-t var(--duration-slower) var(--ease-out);
+  --pf-hue: var(--color-verdict-makluman-dot);
+  --pf-tint: calc(var(--pf-t) * 1%);
+  --anatomy-paper: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 4), var(--color-card));
+  --anatomy-face: var(--anatomy-paper);
+  --anatomy-top: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 2), var(--color-card));
+  --anatomy-hi: color-mix(in oklab, var(--color-foreground) calc(34% + var(--pf-tint) * 52), var(--color-card));
+  --anatomy-mid: color-mix(in oklab, var(--color-foreground) calc(26% + var(--pf-tint) * 22), var(--color-card));
+  --anatomy-lo: color-mix(in oklab, var(--color-foreground) calc(19% + var(--pf-tint) * 11), var(--color-card));
+  --anatomy-faint: color-mix(in oklab, var(--color-foreground) calc(10% + var(--pf-tint) * 6), var(--color-card));
+  --anatomy-shade-0: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 26), color-mix(in oklab, var(--color-foreground) 7%, var(--color-card)));
+  --anatomy-shade-1: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 19), color-mix(in oklab, var(--color-foreground) 5%, var(--color-card)));
+  --anatomy-shade-2: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 13), color-mix(in oklab, var(--color-foreground) 4%, var(--color-card)));
+  --anatomy-shade-3: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 8), color-mix(in oklab, var(--color-foreground) 2%, var(--color-card)));
+  --pf-ink: color-mix(in oklab, var(--color-foreground) calc(26% + var(--pf-tint) * 74), var(--color-card));
+  --pf-accent: color-mix(in oklab, var(--color-accent-red) calc(var(--pf-tint) * 100), var(--anatomy-mid));
+  --pf-v-red: color-mix(in oklab, var(--color-verdict-palsu-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-blue: color-mix(in oklab, var(--color-verdict-makluman-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-green: color-mix(in oklab, var(--color-verdict-penjelasan-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-amber: color-mix(in oklab, var(--color-verdict-waspada-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-edge: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 38), color-mix(in oklab, var(--color-foreground) calc(28% + var(--pf-tint) * 24), var(--color-card)));
+  --pf-crease: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 24), color-mix(in oklab, var(--color-foreground) calc(16% + var(--pf-tint) * 8), var(--color-card)));
+}
+.about-page .pf [data-st="1"] { --pf-hue: var(--color-verdict-waspada-dot); }
+.about-page .pf [data-st="4"], .about-page .pf [data-st="6"] { --pf-hue: var(--color-verdict-penjelasan-dot); }
+.about-page .pf [data-st="5"] { --pf-hue: var(--color-verdict-palsu-dot); }
+/* Reached stations (passed and active) */
+.about-page .pf[data-step="1"] :is([data-st="1"]),
+.about-page .pf[data-step="2"] :is([data-st="1"],[data-st="2"]),
+.about-page .pf[data-step="3"] :is([data-st="1"],[data-st="2"],[data-st="3"]),
+.about-page .pf[data-step="4"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"]),
+.about-page .pf[data-step="5"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"]),
+.about-page .pf[data-step="6"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"]) { --pf-t: 1; }
+
+/* Each station's motion plays once as it becomes active, then rests (never under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 · evidence rises from the phone, then folds into one report */
+  .about-page .process-scroll[data-inview] .pf[data-step="1"] [data-st="1"] .pf-ev { animation: pf-rise 500ms var(--ease-out) calc(var(--i) * 80ms) both, pf-merge 450ms var(--ease-in-out) 1100ms forwards; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="1"] [data-st="1"] .pf-ev--main { animation: pf-rise 500ms var(--ease-out) 80ms both; } /* ds-allow: choreographed illustration timing */
+  /* 2 · a scan line sweeps the report, then the scores fill; the AI chip breathes */
+  .about-page .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-scan { animation: pf-scan 1000ms var(--ease-in-out) 250ms; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-bar { animation: pf-fill 500ms var(--ease-out) calc(1150ms + var(--i) * 120ms) both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-pulse { animation: pf-pulse 2000ms var(--ease-out) 1600ms infinite; } /* ds-allow: idle loop */
+  /* 3 · the folder arrives and goes in; a lens keeps inspecting */
+  .about-page .process-scroll[data-inview] .pf[data-step="3"] [data-st="3"] .pf-folder { animation: pf-folder 1100ms var(--ease-in-out) 150ms both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="3"] [data-st="3"] .pf-lens { animation: pf-lens 2400ms var(--ease-in-out) 1200ms infinite; } /* ds-allow: idle loop */
+  /* 4 · the stamp presses, the seal appears, the check draws */
+  .about-page .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-stamp { animation: pf-press 1000ms var(--ease-in-out) 200ms both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-seal { animation: pf-seal 1000ms linear 200ms both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-tick { animation: pf-draw 400ms var(--ease-out) 750ms both; } /* ds-allow: choreographed illustration timing */
+  /* 5 · the article sets line by line, the badge pops last */
+  .about-page .process-scroll[data-inview] .pf[data-step="5"] [data-st="5"] .pf-line { animation: pf-fill 350ms var(--ease-out) calc(250ms + var(--i) * 90ms) both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="5"] [data-st="5"] .pf-badge { animation: pf-pop 250ms var(--ease-out) 1100ms both; } /* ds-allow: choreographed illustration timing */
+  /* 6 · the result rises, sparks fly to the three networks, each answers */
+  .about-page .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-result { animation: pf-up 450ms var(--ease-out) 150ms both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-spark { animation: pf-spark 600ms var(--ease-out) calc(650ms + var(--i) * 100ms) both; } /* ds-allow: choreographed illustration timing */
+  .about-page .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-net { animation: pf-ping 350ms var(--ease-out) calc(1150ms + var(--i) * 100ms) both; } /* ds-allow: choreographed illustration timing */
+}
+.about-page .pf-pulse, .about-page .pf-net, .about-page .pf-badge { transform-box: fill-box; transform-origin: center; }
+.about-page .pf-badge { transform-origin: left center; }
+@keyframes pf-rise { from { opacity: 0; transform: translate(var(--rx), var(--ry)); } }
+@keyframes pf-merge { to { opacity: 0; transform: translate(var(--mx), var(--my)); } }
+@keyframes pf-scan { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
+@keyframes pf-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pf-pulse { 0% { opacity: 0; scale: .85; } 30% { opacity: 1; } 100% { opacity: 0; scale: 1.2; } }
+@keyframes pf-folder { 0% { opacity: 0; transform: translate(var(--ax), var(--ay)); } 30%, 55% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--bx), var(--by)); } }
+@keyframes pf-lens { 0%, 100% { transform: none; } 25% { transform: translate(calc(-1 * var(--lx)), calc(-1 * var(--ly))); } 75% { transform: translate(var(--lx), var(--ly)); } }
+@keyframes pf-press { 0%, 15% { transform: none; } 45%, 60% { transform: translate(var(--px), var(--py)); } 100% { transform: none; } }
+@keyframes pf-seal { 0%, 48% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes pf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pf-pop { from { opacity: 0; scale: .9; } }
+@keyframes pf-up { from { opacity: 0; transform: translate(var(--ux), var(--uy)); } }
+@keyframes pf-spark { 0% { opacity: 0; transform: none; } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)); } }
+@keyframes pf-ping { 50% { scale: 1.12; } }
+
+/* The stages: a quiet rail, the active stage in ink with a red bar, its text open */
+.about-page .process-steps { position: relative; margin: 0; padding: 0 0 0 var(--gap-block); list-style: none; }
+.about-page .process-steps::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(2 * var(--border-width)); background: var(--color-muted-strong); }
+.about-page .process-step { position: relative; max-width: 472px; padding-block: var(--spacing-8); } /* ds-allow: stage width from the design, all six alike */
+.about-page .process-step::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--gap-block)); /* the full stage: flush with the rail at the first and last */
+  width: calc(2 * var(--border-width));
+  background: var(--color-brand);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.about-page .process-step[aria-current="step"]::before { opacity: 1; }
+.about-page .process-step__button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  opacity: .6;
+  transition: opacity var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+.about-page .process-step[aria-current="step"] .process-step__button { color: var(--color-foreground); opacity: 1; }
+.about-page .process-step__button { position: relative; }
+.about-page .process-step__button::after { content: ''; position: absolute; inset: calc(-1 * var(--spacing-12)) 0; } /* one-line title reaches the 44 touch target */
+@media (hover: hover) and (pointer: fine) {
+  .about-page .process-step__button:hover { opacity: 1; }
+}
+.about-page .process-step__button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+.about-page .process-step__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-heading); }
+.about-page .process-step__text {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out);
+}
+.about-page .process-step[aria-current="step"] .process-step__text { grid-template-rows: 1fr; }
+.about-page .process-step__text > p {
+  min-height: 0;
+  max-width: 34em;
+  margin: 0;
+  padding-top: var(--spacing-8);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+.about-page .process-figure__progress { display: none; }
+/* Short screens: number and title on one line, so all six stages fit under the pinned head */
+@media (max-height: 820px) {
+  .about-page .process-step { padding-block: var(--spacing-4); }
+  .about-page .process-step__button { flex-direction: row; align-items: baseline; gap: var(--spacing-12); }
+}
+
+@media (max-width: 900px) {
+  .about-page .process-scroll { height: calc(100svh + var(--steps) * 20svh); }
+  .about-page .process-pin { position: static; display: block; height: 100%; padding-top: 0; } /* phones: the head scrolls away, the panel pins */
+  .about-page .about-process__head { margin-bottom: var(--gap-block); }
+  .about-page .process-panel {
+    position: sticky;
+    top: var(--sticky-top);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center; /* figure + text sit in the middle of the pinned screen, no empty band below */
+    gap: var(--gap-group);
+    height: calc(100svh - var(--sticky-top));
+    padding-block: var(--gap-group);
+  }
+  .about-page .process-figure__art { aspect-ratio: 1; max-height: 46svh; } /* square stage: the zoomed camera fills it, the viewBox is centred in it */
+  .about-page .process-figure { padding: 0; overflow: hidden; }
+  /* Phones: a camera fills the stage with the active station alone (its motion plays large) and
+     pans + zooms along the trace to the next one, so the line visibly carries the report across.
+     Centre = the station's box in viewBox units; scale = the box plus a small margin fills the stage. */
+  .about-page .pf .pf-cam {
+    --cam-s: 3.4;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    transform: translate(320px, 210px) scale(var(--cam-s)) translate(calc(var(--cam-x) * -1px), calc(var(--cam-y) * -1px)); /* ds-allow: SVG user units (viewBox 640 × 420), not CSS layout px */
+    transition: transform var(--duration-slower) var(--ease-in-out);
+  }
+  .about-page .pf[data-step="1"] .pf-cam { --cam-x: 258; --cam-y: 104; --cam-s: 3.5; }
+  .about-page .pf[data-step="2"] .pf-cam { --cam-x: 411; --cam-y: 184; --cam-s: 3.5; }
+  .about-page .pf[data-step="3"] .pf-cam { --cam-x: 551; --cam-y: 271; --cam-s: 3.15; }
+  .about-page .pf[data-step="4"] .pf-cam { --cam-x: 380; --cam-y: 351; --cam-s: 3.8; }
+  .about-page .pf[data-step="5"] .pf-cam { --cam-x: 247; --cam-y: 259; --cam-s: 3.0; }
+  .about-page .pf[data-step="6"] .pf-cam { --cam-x: 98; --cam-y: 196; --cam-s: 3.8; }
+  .about-page .process-steps { padding-left: 0; }
+  .about-page .process-steps::before, .about-page .process-step::before { display: none; } /* no rail on phones: the dots carry the progress */
+  .about-page .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the text below never jumps */
+  .about-page .process-step[aria-current="step"] { display: block; }
+  .about-page .process-step__text { grid-template-rows: 1fr; }
+  /* Progress through the six stages: a line glued to the card's bottom edge, clipped by its corners.
+     Only scale changes (set from the scroll in AboutUs.js); Lenis already eases the scroll. */
+  .about-page .process-figure__progress { display: block; position: absolute; inset: auto 0 0; height: var(--spacing-4); background: var(--color-muted-strong); }
+  .about-page .process-figure__bar { height: 100%; background: var(--color-foreground); transform-origin: 0 50%; scale: 0 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No travel: the trace and stations change at once */
+  .about-page .pf .iso-line.pf-seg, .about-page .pf .pf-cam { transition: none; }
+  .about-page .process-step__text, .about-page .process-step__button, .about-page .process-step::before { transition: none; }
+}
+
+/* Peranan Sebenarnya.my (components/AboutUs.js › Roles, Figma 51-14357) -----------------------
+   Eyebrow across the top; below it the title in the narrow leading column and the list in the
+   wide one, both starting on the same line.
+   The list is an accordion: one row open. Motion follows the reference (infrasel.framer.website ›
+   Services): the photo slot widens and the row grows together (450ms ease-out), the /0n number
+   fades back in only after the photo has gone, and the round button flips and turns ink. */
+.about-page .about-roles {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); /* title column wide enough for one line on desktop */
+  gap: var(--gap-block);
+  padding: 0 var(--side);
+}
+.about-page .about-roles .roles-title { grid-column: 1; align-self: start; width: auto; margin: 0; text-wrap: balance; }
+.about-page .roles-list { grid-column: 2; margin: 0; padding: 0; list-style: none; }
+
+.about-page .role {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--spacing-96) minmax(0, 1fr) var(--spacing-40);
+  grid-template-rows: auto 1fr; /* the photo's extra height goes under the text, not between title and text */
+  column-gap: var(--gap-cards);
+  align-items: start;
+  padding-block: var(--spacing-20);
+  border-bottom: var(--border-width) solid var(--color-border);
+  transition: grid-template-columns var(--duration-slow) var(--ease-out);
+}
+.about-page .role[data-open] { grid-template-columns: var(--role-media-w, 313px) minmax(0, 1fr) var(--spacing-40); } /* ds-allow: photo width from the design */
+
+/* Number and photo share the first column; the photo grows over the number */
+.about-page .role__media { grid-column: 1; grid-row: 1 / span 2; }
+.about-page .role__num {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center; /* on the title's line */
+  font-size: var(--text-body);
+  line-height: var(--text-heading--line-height);
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--duration-slow) var(--ease-out) var(--duration-base); /* back in after the photo has folded */
+}
+.about-page .role[data-open] .role__num { opacity: 0; transition-duration: var(--duration-fast); transition-delay: 0s; }
+.about-page .role__media {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-field);
+  background: var(--color-muted);
+  transition: height var(--duration-slow) var(--ease-out);
+}
+.about-page .role[data-open] .role__media { height: var(--role-media-h, 200px); } /* ds-allow: photo height from the design */
+.about-page .role__media img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+
+.about-page .role__title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--text-title); /* 20 on desktop (card-title role); phones use the heading role below, also ≈20 */
+  line-height: var(--text-title--line-height);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-foreground);
+  text-wrap: balance;
+}
+/* The title is the control; its hit area stretches over the whole row */
+.about-page .role__trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.about-page .role__trigger::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.about-page .role[data-open] .role__trigger { cursor: default; }
+.about-page .role__trigger:focus-visible { outline: none; }
+.about-page .role:has(.role__trigger:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-field); }
+
+/* Text folds with a 0fr → 1fr row, so its height animates without measuring */
+.about-page .role__body {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+}
+.about-page .role[data-open] .role__body { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, var(--duration-fast); }
+.about-page .role__body > div { min-height: 0; overflow: hidden; }
+.about-page .role__body p {
+  max-width: 36em;
+  margin: 0;
+  padding-block-start: var(--gap-text);
+  color: var(--color-muted-foreground);
+  text-wrap: pretty;
+}
+
+/* Round button: taupe with an ink plus when closed, ink with a white plus when open; it flips */
+.about-page .role__icon {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-40);
+  height: var(--spacing-40);
+  border-radius: var(--radius-full);
+  background: var(--color-muted);
+  color: var(--color-foreground);
+  transition: transform var(--duration-slow) var(--ease-out), background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+.about-page .role[data-open] .role__icon { background: var(--color-primary); color: var(--color-primary-foreground); transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .role:not([data-open]):hover .role__icon { background: var(--color-muted-strong); }
+}
+
+@media (max-width: 1100px) {
+  /* Narrower list: a smaller photo leaves the text a readable measure */
+  .about-page .about-roles { --role-media-w: calc(var(--spacing-96) * 2); --role-media-h: calc(var(--spacing-72) * 2); }
+}
+@media (max-width: 900px) {
+  .about-page .about-roles { grid-template-columns: minmax(0, 1fr); }
+  .about-page .roles-list { grid-column: 1; }
+}
+@media (max-width: 600px) {
+  /* Phones: number | title | button; an open row folds the number away so title and text take the
+     full width, and the photo opens underneath at full width (16:9) */
+  .about-page .role { grid-template-columns: var(--spacing-40) minmax(0, 1fr) var(--spacing-40); grid-template-rows: auto auto auto; column-gap: 0; }
+  .about-page .role[data-open] { grid-template-columns: 0 minmax(0, 1fr) var(--spacing-40); }
+  .about-page .role__num { overflow: hidden; white-space: nowrap; }
+  .about-page .role__title { padding-inline-end: var(--spacing-12); font-size: var(--text-heading); line-height: var(--text-heading--line-height); } /* ≈20 here */
+  .about-page .role__body { grid-column: 2 / -1; }
+  .about-page .role__media {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    margin-block-start: 0;
+    transition: height var(--duration-slow) var(--ease-out), margin-block-start var(--duration-slow) var(--ease-out);
+  }
+  .about-page .role[data-open] .role__media { height: calc((100vw - 2 * var(--side)) * 9 / 16); margin-block-start: var(--gap-group); } /* 16:9 of the row */
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page .role, .about-page .role__num, .about-page .role__media, .about-page .role__body, .about-page .role__icon { transition: none; }
+}
+
+/* Berita dan Galeri: one two-row marquee of news and gallery photos; each card opens a photo modal */
+.about-page .about-news { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
+.about-page .about-news__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); text-align: center; }
+.about-page .about-news__head .about-title { margin: 0; }
+.about-page .about-news-intro {
+  margin: 0;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+/* Marquee: two rows drift in opposite directions at ~28px/s (the Framer feel). Each track holds two
+   identical sets, so moving it by exactly one set (-50%) loops without a jump. Duration = one set's
+   width ÷ speed, so it is set per breakpoint with the card height. */
+.about-page .marquee { --card-h: 340px; --marquee-duration: 95s; --marquee-gap: 10px; }
+.about-page .marquee__rows { display: flex; flex-direction: column; gap: var(--marquee-gap); }
+.about-page .marquee__row { overflow: hidden; border-radius: var(--radius-card); }
+.about-page .marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+.about-page .marquee__row[data-dir='right'] .marquee__track { animation-name: marquee-right; }
+.about-page .marquee__set { display: flex; flex: none; gap: var(--marquee-gap); margin: 0; padding: 0 var(--marquee-gap) 0 0; list-style: none; }
+@keyframes marquee-left { to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .marquee__rows:hover .marquee__track { animation-play-state: paused; }
+}
+.about-page .marquee__rows:focus-within .marquee__track { animation-play-state: paused; } /* Tab into a card stops both rows until focus leaves */
+
+.about-page .marquee-card {
+  position: relative;
+  flex: none;
+  height: var(--card-h);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-muted);
+}
+.about-page .marquee-card--wide { aspect-ratio: 529 / 340; }
+.about-page .marquee-card--narrow { aspect-ratio: 166 / 340; }
+.about-page .marquee-card__button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: zoom-in;
+}
+.about-page .marquee-card__button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.about-page .marquee-card img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; transition: transform var(--duration-slower) var(--ease-out); }
+/* Press scales the whole card on the fast press timing; the slow zoom stays on hover only */
+.about-page .marquee-card__button { transition: scale var(--duration-fast) var(--ease-out); }
+.about-page .marquee-card__button:active { scale: var(--press-scale); }
+/* Dark foot so white text stays readable on any photo (≥ 4.5:1) */
+.about-page .marquee-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-text);
+  padding: var(--pad-card);
+  background: var(--gradient-scrim-bottom);
+  color: var(--color-foreground-inverse);
+}
+.about-page .marquee-card--narrow .marquee-card__body { padding: var(--pad-card-sm); }
+.about-page .marquee-card__tag { background: var(--color-surface-overlay); color: var(--color-foreground); }
+/* The narrow card is ~107px on a phone: a two-word tag wraps instead of running off the card */
+.about-page .marquee-card--narrow .marquee-card__tag { max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: normal; }
+.about-page .marquee-card__title { display: block; margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-heading); text-wrap: balance; }
+
+/* Photo dialog: image only, no text box */
+.about-page .gallery-dialog {
+  max-width: min(960px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.about-page .gallery-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+  border-radius: var(--radius-card-lg);
+  object-fit: contain;
+}
+.about-page .gallery-dialog .gallery-dialog__close { position: absolute; top: var(--spacing-12); right: var(--spacing-12); }
+
+
+@media (hover: hover) and (pointer: fine) {
+  .about-page .marquee-card__button:hover img { transform: scale(1.05); }
+}
+
+@media (max-width: 1100px) {
+  .about-page .marquee { --card-h: 280px; --marquee-duration: 79s; }
+}
+
+@media (max-width: 900px) {
+  .about-page .about-hero-card { min-height: 560px; padding: var(--spacing-32) var(--spacing-24) var(--spacing-40); }
+}
+
+@media (max-width: 600px) {
+  .about-page .about-hero { padding: var(--spacing-8) var(--spacing-12); }
+  .about-page .about-handoff { padding: 0 var(--spacing-12) var(--spacing-8); }
+  .about-page .about-hero-card { min-height: 520px; }
+  .about-page .marquee { --card-h: 220px; --marquee-duration: 63s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Marquee: no drift; the rows scroll by hand, and the duplicate set is dropped */
+  .about-page .marquee__track { animation: none; }
+  .about-page .marquee__row { overflow-x: auto; }
+  .about-page .marquee__set[aria-hidden='true'] { display: none; }
+  .about-page .marquee-card__button,
+  .about-page .marquee-card__button img,
+  .about-page .about-hero-follow a,
+  .about-page .aifa-card { transition: none; }
+  .about-page .aifa-card:hover { transform: none; }
+  .about-page .marquee-card__button:active,
+  .about-page .about-hero-follow a:active { scale: none; transform: none; }
+}
+
+/* ==========================================================================
+   Logo downloads (components/LogoKit.js): /logo page and the end of Tentang Kami
+   ========================================================================== */
+.about-page .logo-kit { padding: 0 var(--side); }
+.about-page .logo-kit-title {
+  margin: 0;
+  font-weight: var(--font-weight-heading);
+}
+.about-page .logo-kit__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.about-page .logo-kit-intro { margin: var(--gap-text) 0 0; color: var(--color-text-secondary); text-wrap: pretty; }
+
+/* Desktop: logo · icon · terms in three equal columns (Figma). ≤1100 the two cards share a row
+   (fluid, each ≥320px) with the terms full width under them; ≤900 everything stacks. */
+.about-page .logo-kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-cards); padding-top: var(--gap-block); }
+.about-page .logo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group); /* preview → folder, one step inside the card */
+  min-width: 0;
+  padding: var(--pad-card-sm); /* folder nearly fills the card width, as in Figma */
+  border-radius: var(--radius-card-lg);
+  background: var(--color-muted);
+}
+/* Preview: the file at native size or smaller (stays sharp), centred above the folder. Sized by the
+   file plus one card step above and below, so the space over the logo matches the space under it. */
+.about-page .logo-card__preview { display: grid; flex: 1; place-items: center; padding-block: var(--pad-card); }
+.about-page .logo-card__preview img { display: block; max-width: 100%; height: auto; mix-blend-mode: multiply; } /* drops the white ground of the PNGs onto the card */
+/* Desktop: both cards share row lines, so previews and folders align; stacked (≤900) each card is its own column */
+.about-page .logo-kit-grid { row-gap: 0; }
+.about-page .logo-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--gap-group); }
+/* Logo terms of use (demo copy until MCMC provides the official text).
+   Desktop: the third card, as tall as the two file cards, text centred vertically. */
+.about-page .logo-terms {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-group);
+  grid-row: span 2; /* the file cards' two subgrid rows */
+  min-width: 0;
+  padding: var(--pad-card);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-muted);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text-secondary);
+}
+.about-page .logo-terms > * { max-width: var(--measure-text); }
+.about-page .logo-terms p { margin: 0; text-wrap: pretty; }
+.about-page .logo-terms__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-heading); color: var(--color-foreground); } /* card title role: 20 on desktop */
+.about-page .logo-terms__list { display: grid; gap: var(--gap-text); margin: 0; padding-inline-start: var(--spacing-20); }
+
+@media (max-width: 1100px) {
+  .about-page .logo-kit-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .about-page .logo-card { padding: var(--pad-card-lg); }
+  .about-page .logo-terms { grid-column: 1 / -1; grid-row: auto; margin-top: var(--gap-cards); padding: var(--pad-card-lg); }
+}
+@media (max-width: 900px) {
+  .about-page .logo-kit-grid { row-gap: var(--gap-cards); }
+  .about-page .logo-card { display: flex; grid-row: auto; grid-template-rows: none; }
+  .about-page .logo-terms { margin-top: 0; } /* the grid's row gap spaces it now */
+}
+
+/* ── Format folder (components/FormatFolder.js) ────────────────────────────
+   Drawn on a 391 × 286 stage (the canvas card) and scaled to the card width by a unitless ratio
+   from the container width, so no JS resize is needed. Motion = the pasted IconFolder:
+   pop-in on scroll, spread on hover / tap / focus, per-tile lift. Transform and opacity only. */
+.about-page .folder-wrap { container-type: inline-size; width: 100%; max-width: 480px; margin-inline: auto; } /* a single wide card never blows the folder up past 480 */
+/* Small folders (phones): the text keeps its real size, so make room — tighter chips, title closer
+   to the chips. Below 300 the three chips only fit on one line without their download icon (the
+   title already says "Muat turun", and each chip's accessible name names the file). */
+@container (max-width: 340px) {
+  .about-page .folder .folder__text { gap: var(--gap-text); }
+  .about-page .folder .folder__chip { padding-inline: var(--spacing-12); }
+}
+@container (max-width: 300px) {
+  .about-page .folder .folder__chip svg { display: none; }
+}
+.about-page .folder {
+  --folder-ease: cubic-bezier(.2, .8, .2, 1);
+  --s: .85; /* fallback; FormatFolder.js sets the measured ratio (card width / 391) */
+  position: relative;
+  height: calc(286px * var(--s));
+  color: var(--color-foreground-inverse);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+.about-page .folder[data-wide] { z-index: 2; }
+@supports (width: calc(tan(atan2(1px, 1px)) * 1px)) { .about-page .folder { --s: tan(atan2(100cqw, 391px)); } }
+.about-page .folder__stage { position: absolute; top: 0; left: 0; width: 391px; height: 286px; transform: scale(var(--s)); transform-origin: 0 0; }
+.about-page .folder__card { position: absolute; inset: 0; transition: transform .9s var(--folder-ease), opacity .6s var(--ease-out); } /* ds-allow: choreographed sequence, timings tuned by hand */
+.about-page .folder[data-armed]:not([data-shown]) .folder__card { opacity: 0; transform: translateY(34px) scale(.92); }
+.about-page .folder[data-wide] .folder__card { transform: translateY(-6px) scale(1.02); }
+
+.about-page .folder__glow {
+  position: absolute;
+  top: 40px;
+  right: 8%;
+  left: 8%;
+  z-index: -1;
+  height: 200px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--color-folder-glow), transparent);
+  opacity: .8;
+  filter: blur(18px);
+}
+.about-page .folder__back { position: absolute; top: 14px; left: 0; width: 390px; height: 272px; fill: var(--color-folder-back); }
+
+/* Tiles: placed where the canvas puts them; a tile spreads along x by its distance from the middle one */
+.about-page .folder__tile {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 101px;
+  height: 101px;
+  border-radius: var(--radius-card);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) rotate(var(--rot));
+  transition: transform .6s var(--folder-ease) calc(var(--i) * .04s), opacity .5s var(--ease-out); /* ds-allow: choreographed sequence, timings tuned by hand */
+}
+.about-page .folder[data-wide] .folder__tile { transform: translate3d(calc(var(--k) * 10.5px), -4px, 0) rotate(calc(var(--rot) * 1.2)); }
+.about-page .folder[data-armed]:not([data-shown]) .folder__tile { opacity: 0; transform: translate3d(calc(var(--k) * 42px), 80px, 0); }
+.about-page .folder[data-armed]:not([data-settled]) .folder__tile { transition-duration: .9s, .5s; transition-delay: calc(.35s + var(--i) * .08s); } /* ds-allow: choreographed sequence, timings tuned by hand */
+.about-page .folder__tile[data-state='hi'] { z-index: 5; }
+
+.about-page .folder__lift { position: relative; width: 100%; height: 100%; transition: transform .45s var(--folder-ease); } /* ds-allow: choreographed sequence, timings tuned by hand */
+.about-page .folder__tile[data-state='hi'] .folder__lift { transform: translateY(-26px) rotate(calc(var(--rot) * -1)) scale(1.1); }
+.about-page .folder__tile[data-state='dim'] .folder__lift { transform: scale(.96); filter: saturate(.75) brightness(.85); transition: transform .45s var(--folder-ease), filter .3s var(--ease-out); } /* ds-allow: choreographed sequence, timings tuned by hand */
+.about-page .folder__face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-tile);
+  box-shadow: var(--shadow-tile);
+  pointer-events: auto;
+}
+.about-page .folder__icon { display: block; width: auto; pointer-events: none; }
+.about-page .folder__icon[data-format='JPEG'] { height: 77px; }
+.about-page .folder__icon[data-format='PNG'] { height: 77px; }
+.about-page .folder__icon[data-format='SVG'] { height: 79px; }
+
+.about-page .folder__label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: var(--spacing-10);
+  padding: var(--spacing-4) var(--spacing-10);
+  border-radius: var(--radius-badge);
+  background: var(--color-folder-label);
+  -webkit-backdrop-filter: blur(var(--blur-overlay));
+  backdrop-filter: blur(var(--blur-overlay));
+  color: var(--color-foreground-inverse);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity .25s var(--ease-out), transform .35s var(--folder-ease); /* ds-allow: choreographed sequence, timings tuned by hand */
+}
+.about-page .folder__tile[data-state='hi'] .folder__label { opacity: 1; transform: translateX(-50%); }
+
+/* Glass pocket in front (box 381.64 wide; the drawn shape is 390 wide, as on the canvas) */
+.about-page .folder__pocket { position: absolute; bottom: 0; left: 0; width: 381.64px; height: 180px; transition: transform .6s var(--folder-ease); } /* ds-allow: choreographed sequence, timings tuned by hand */
+.about-page .folder[data-wide] .folder__pocket { transform: translateY(6px); }
+.about-page .folder__pocket-shape { position: absolute; top: 0; left: 0; width: 390px; height: 180px; overflow: visible; fill: var(--color-folder-front); stroke: var(--color-folder-edge); stroke-width: 2; }
+/* Title + chips: placed in stage units (34 / 18 from the pocket corner), then scaled back by 1/--s so
+   their size, gaps and padding are real type and spacing roles, not stretched with the drawing */
+.about-page .folder__text {
+  position: absolute;
+  top: 34px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  width: calc((391px - 36px) * var(--s)); /* the pocket's inner width, in real px */
+  transform: scale(calc(1 / var(--s)));
+  transform-origin: 0 0;
+}
+.about-page .folder__title { margin: 0; font-weight: var(--font-weight-heading); }
+.about-page .folder__tags { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
+/* Download chips = small buttons (ui-btn--sm): label-sm 14/500, md icon 16, sm control height and padding.
+   Under the 20px card title (--text-title) they read as its actions. */
+.about-page .folder__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  box-sizing: border-box;
+  height: var(--size-control-sm);
+  padding: 0 var(--space-control-x-sm);
+  border: var(--border-width-hairline) solid var(--color-foreground-inverse);
+  border-radius: var(--radius-control);
+  color: var(--color-folder-chip);
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm--line-height);
+  font-weight: var(--text-label--font-weight);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.about-page .folder__chip { position: relative; }
+.about-page .folder__chip::after { content: ''; position: absolute; inset: calc((var(--size-control-sm) - var(--size-hit-area)) / 2) 0; } /* 44 touch target, drawn 32 */
+.about-page .folder__chip:active { scale: var(--press-scale); }
+.about-page .folder__chip:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: var(--focus-ring-offset); }
+.about-page .folder__chip[data-active] { background: var(--color-folder-edge); }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .folder__chip:hover { background: var(--color-folder-edge); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page .folder__card, .about-page .folder__tile, .about-page .folder__lift, .about-page .folder__pocket, .about-page .folder__label, .about-page .folder__chip { transition: none; }
+  .about-page .folder[data-wide] .folder__card,
+  .about-page .folder[data-wide] .folder__pocket,
+  .about-page .folder__tile[data-state='hi'] .folder__lift,
+  .about-page .folder__tile[data-state='dim'] .folder__lift { transform: none; }
+  .about-page .folder[data-wide] .folder__tile { transform: rotate(var(--rot)); }
+}
+
+/* ═══ Type roles ═══════════════════════════════════════════════════════════
+   One hierarchy for every page (tokens.css › SEMANTIC typography roles; 48px ceiling, hero H1 only).
+   Components set colour, margins and wrapping; size and line-height come from here. */
+.about-page .about-hero-text h1 {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: var(--text-display--font-weight);
+}
+.about-page .about-title,
+.about-page .logo-kit-title {
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg--line-height);
+  font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
+}
+.about-page .about-intro__facts-title,
+.about-page .folder__title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+}
+.about-page .about-news-intro,
+.about-page .logo-kit-intro {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+.about-page .about-intro__facts-row dt {
+  font-size: var(--text-stat);
+  line-height: var(--text-stat--line-height);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--text-stat--letter-spacing);
+}
+/* Two classes so it beats .ui-btn { position: relative } from ui.css */
+
+@media (prefers-reduced-motion: reduce) { .about-page .aifa-card__media video { display: none; } .about-page .aifa-card__media { background: var(--color-muted-strong) center / cover no-repeat; } }
+
+/* Tablets and phones: the About hero keeps title + "Ikuti kami" only (AIFA cards above 1100) */
+@media (max-width: 1100px) { .about-page .about-hero-aifa { display: none; } }
+/* ── Shared ─────────────────────────────────────────────────────────────── */
+.about-page .ui-sr-only {
+  position: absolute;
+  width: 1px; /* ds-allow: visually-hidden pattern */
+  height: 1px; /* ds-allow: visually-hidden pattern */
+  margin: -1px; /* ds-allow: visually-hidden pattern */
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Icons: Lucide via components/ui/Icon.js — 1.75px stroke, currentColor */
+.about-page .ui-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+/* One focus ring for every control */
+.about-page .ui-btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+/* ── Button ────────────────────────────────────────────────────────────────
+   variant: filled (default) · outline · secondary · ghost · media · link
+   size:    sm · md (default) · lg · icon-sm · icon · icon-lg
+            heights come from the fluid control scale (tokens.css): sm 32→36 · md 40→44 · lg 44→48
+   ------------------------------------------------------------------------- */
+.about-page .ui-btn {
+  --btn-height: var(--size-control);
+  --btn-width: auto;
+  --btn-px: var(--space-control-x);
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-accent);
+  --btn-fg: var(--color-foreground);
+  --btn-fg-hover: var(--btn-fg);
+  --btn-border: transparent;
+  --btn-icon: var(--size-icon);
+  --btn-text: var(--text-label);
+  --btn-decoration: none;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline);
+  width: var(--btn-width);
+  height: var(--btn-height);
+  padding: 0 var(--btn-px);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--btn-bg);
+  box-shadow: inset 0 0 0 var(--border-width) var(--btn-border); /* border without changing height */
+  color: var(--btn-fg);
+  font-family: var(--font-sans);
+  font-size: var(--btn-text);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--text-label--font-weight);
+  text-decoration: var(--btn-decoration);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition-colors), scale var(--duration-fast) var(--ease-out);
+}
+.about-page .ui-btn .ui-icon { width: var(--btn-icon); height: var(--btn-icon); }
+.about-page .ui-btn:active:not(:disabled, [aria-disabled='true']) { scale: var(--press-scale); }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .ui-btn:hover { background: var(--btn-bg-hover); color: var(--btn-fg-hover); }
+}
+/* toolbars, pagination, row actions: no fill, no underline, tinted on hover (shadcn's ghost) */
+.about-page .ui-btn--media { --btn-bg: var(--color-background); }
+/* on photos and dark panels */
+.about-page .ui-btn--media:focus-visible { outline-color: var(--focus-ring-color-inverse); }
+/* an ink ring would vanish on the photo / dark panel around it */
+.about-page .ui-btn--icon { --btn-px: 0; --btn-width: var(--btn-height); --btn-decoration: none; }
+/* Touch target: any control drawn shorter than --size-hit-area (sm everywhere, md on a phone)
+   grows an invisible ::after to the full hit area; a taller control gets inset 0. Auto-height
+   (link) buttons resolve to an invalid inset and draw nothing. */
+.about-page .ui-btn::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--ctl-height) - var(--size-hit-area)) / 2)); /* ds-allow: 0 floor for min() */
+}
+.about-page .ui-btn { --ctl-height: var(--btn-height); }
+/* Unavailable */
+.about-page .ui-btn:disabled,
+.about-page .ui-btn[aria-disabled='true'] {
+  --btn-bg: var(--color-disabled);
+  --btn-bg-hover: var(--color-disabled);
+  --btn-fg: var(--color-disabled-foreground);
+  --btn-border: transparent;
+  cursor: not-allowed;
+}
+/* long suggestions wrap; the chip grows */
+/* ── Badge — non-interactive label ─────────────────────────────────────────
+   variant: muted (default) · outline · media      size: sm 20 · md 24 (default) · lg 32
+   Badges are text, not targets: fixed heights, no hit area.
+   ------------------------------------------------------------------------- */
+.about-page .ui-badge {
+  --badge-height: var(--size-badge);
+  --badge-px: var(--space-badge-x);
+  --badge-icon: var(--size-icon-sm);
+  --badge-bg: var(--color-muted);
+  --badge-fg: var(--color-foreground);
+  --badge-border: transparent;
+  --badge-text: var(--text-badge);
+  --badge-leading: var(--text-badge--line-height);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-inline-tight);
+  min-height: var(--badge-height);
+  padding: 0 var(--badge-px);
+  border-radius: var(--radius-badge);
+  background: var(--badge-bg);
+  box-shadow: inset 0 0 0 var(--border-width) var(--badge-border);
+  color: var(--badge-fg);
+  font-family: var(--font-sans);
+  font-size: var(--badge-text);
+  line-height: var(--badge-leading);
+  font-weight: var(--text-badge--font-weight);
+  white-space: nowrap;
+}
+.about-page .ui-badge .ui-icon { width: var(--badge-icon); height: var(--badge-icon); }
+/* Eyebrow: the section label above a heading, one of the three places the red accent lives
+   (design.md § 2). Maroon text (9.2:1 on eggshell) and a soft edge mixed from the text colour,
+   so on a dark card it is enough to set --badge-fg to an inverse tier (maroon on ink fails).
+   Never on a verdict: a verdict's label is the Verdict component, not an eyebrow. */
+.about-page .ui-badge--sm {
+  --badge-height: var(--size-badge-sm);
+  --badge-px: var(--space-badge-x-sm);
+  --badge-text: var(--text-caption);
+  --badge-leading: var(--text-caption--line-height);
+  --badge-icon: var(--size-icon-sm);
+}
+/* same label role as the nav links */
+/* two short codes: a narrow menu */
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .about-page .ui-btn { transition: none; }
+  /* Menus and modals keep the fade, drop the scale */
+  .about-page .ui-modal { scale: 1 !important; }
+  @starting-style { .about-page .ui-modal[open] { scale: 1; } }
+  .about-page .ui-btn:active:not(:disabled, [aria-disabled='true']) { scale: none; }
+}
+/* ── Modal — every <dialog> opened with showModal() (claim form, social peek, photo) ──
+   Scrim, shadow and one 250ms pop that also plays on close (transitions, so a fast
+   close mid-open reverses from where it is). Components add .ui-modal and set size. */
+.about-page :where(.ui-modal) {
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card-lg);
+  color: var(--color-foreground);
+  background: var(--color-card);
+  box-shadow: var(--shadow-overlay);
+  opacity: 1;
+  scale: 1;
+  transition: opacity var(--duration-base) var(--ease-out), scale var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete, display var(--duration-base) allow-discrete;
+}
+.about-page :where(.ui-modal)::backdrop {
+  background: var(--color-scrim);
+  opacity: 1;
+  transition: opacity var(--duration-base) var(--ease-out), overlay var(--duration-base) allow-discrete, display var(--duration-base) allow-discrete;
+}
+@starting-style {
+  .about-page .ui-modal[open] { opacity: 0; scale: .96; }
+  .about-page .ui-modal[open]::backdrop { opacity: 0; }
+}
+.about-page .ui-modal:not([open]) { opacity: 0; scale: .98; }
+.about-page .ui-modal:not([open])::backdrop { opacity: 0; }
+/* ds-allow: compact pagination (Figma 263:1093) */
+/* 14px numbers, like the Figma tile */
+/* ds-allow: row rhythm */
+/* Figma: closed +, open − (the vertical stroke turns flat) */
+/* ds-allow: text follows the row open by a beat */
+/* ds-allow: segments read as separate slides */
+/* ds-allow: pill ends on a 4px line */
+/* ds-allow: card photo height from the design */
+/* ds-allow: row thumbnail width */
+/* ds-allow: visually hidden file input (1px) */

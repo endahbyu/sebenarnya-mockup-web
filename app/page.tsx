@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#utama">Terus ke kandungan</a>
-      <Header />
+      <Header current="home" />
       <main id="utama">
         <section className="intro" aria-labelledby="intro-h">
           <div className="intro-text">

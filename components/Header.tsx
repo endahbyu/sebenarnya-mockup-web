@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/asset";
+import { asset, page } from "@/lib/asset";
 import { Icon } from "./Icon";
 
-export function Header() {
+export function Header({ current }: { current: "home" | "about" }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -35,13 +35,13 @@ export function Header() {
   return (
     <header className="header" id="atas" ref={root}>
       <div className="header-in">
-        <a className="logo" href="#atas" aria-label="Sebenarnya.my, laman utama">
+        <a className="logo" href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
         </a>
         <nav className={`nav${menu ? " open" : ""}`} id="nav" aria-label="Utama" onClick={() => setMenu(false)}>
-          <a href="#atas" aria-current="page">Utama</a>
-          <a href="#berita">Artikel</a>
-          <a href="#tentang">Tentang Kami</a>
+          <a href={page("/#atas")} aria-current={current === "home" ? "page" : undefined}>Utama</a>
+          <a href={page("/#berita")}>Artikel</a>
+          <a href={page("/about-us/")} aria-current={current === "about" ? "page" : undefined}>Tentang Kami</a>
           <a className="nav-report" href="#salur">Salur Kepada Kami</a>
         </nav>
         <div className="actions">

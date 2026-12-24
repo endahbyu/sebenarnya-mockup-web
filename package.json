@@ -2,12 +2,16 @@
   "name": "sebenarnya-portal",
   "private": true,
   "scripts": {
+    "predev": "node scripts/images.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/images.mjs",
     "build": "next build",
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "lenis": "^1.3.32",
+    "lucide-react": "^0.577.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -16,6 +20,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3"
   }
 }
