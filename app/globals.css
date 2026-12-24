@@ -174,7 +174,7 @@ h1,h2,h3{font-weight:500}
 .scroller{display:flex;gap:24px;margin:8px 0 -24px;padding:24px var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
 .scroller::-webkit-scrollbar{display:none}
 .row-more{display:flex;justify-content:flex-end;padding-inline:var(--gutter);position:relative}
-.card{flex:none;width:400px;min-height:472px;padding:8px 8px 24px;border-radius:var(--radius-card-lg);scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;transition:box-shadow .2s,background-color .2s}
+.card{flex:none;width:400px;min-height:472px;padding:8px 8px 24px;border-radius:var(--radius-card-lg);scroll-snap-align:start;display:flex;flex-direction:column;gap:16px}
 .card-m{position:relative;height:280px;border-radius:var(--radius-card);overflow:hidden}
 .card-m>img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease-out}
 .card-a{position:absolute;left:12px;bottom:12px;padding:4px;border-radius:8px;background:var(--color-card)}
@@ -272,7 +272,6 @@ h1,h2,h3{font-weight:500}
   .menu-close:hover,.menu-row button:hover{background:var(--color-muted)}
   .menu-social a:hover{text-decoration:underline;text-underline-offset:4px}
   .cats a:not([aria-current]):hover{background:var(--color-border)}
-  .card:hover{background:var(--color-card);box-shadow:var(--shadow-search)}
   .card:hover .card-m>img{transform:scale(1.03)}
   .footer a:hover{color:var(--color-muted-foreground)}
 }
