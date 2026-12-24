@@ -10,6 +10,7 @@
   --page-x:96px;--content:1248px;
   --gutter:max(var(--page-x),calc((100vw - var(--content))/2));
   --header-h:72px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
   --font-sans:var(--font-inter),ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,7 +45,6 @@ h1,h2,h3{font-weight:500}
 .nav a{position:relative;display:flex;align-items:center;height:44px;padding:0 4px}
 .nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--color-foreground);opacity:0;transition:opacity .15s}
 .nav a[aria-current]::after{opacity:1}
-.nav .nav-report{display:none}
 .actions{display:flex;align-items:center;gap:8px}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:44px;width:60px;padding:0 10px 0 12px;border-radius:var(--radius-control);font-weight:500}
@@ -54,8 +54,38 @@ h1,h2,h3{font-weight:500}
 .lang-menu [aria-current]{background:var(--color-accent)}
 .lang-menu [disabled]{color:var(--color-muted-foreground);cursor:not-allowed}
 .menu-btn{display:none;position:relative;place-items:center;width:44px;height:44px;border-radius:var(--radius-control)}
-.menu-btn i{position:absolute;left:14px;top:21px;width:16px;height:1.5px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
-.menu-btn i:last-child{transform:rotate(-45deg)}
+
+/* Phone and tablet menu: a panel that grows out of the top-right corner (clip-path), then its parts
+   fade, unblur and rise in one after another; it shrinks back into the corner on close */
+.menu,.menu-scrim{display:none}
+@media (max-width:899px){
+  .header[data-menu-open]{z-index:60}
+  .menu-scrim{display:block;position:fixed;inset:0;background:#1d1d1f99;opacity:0;visibility:hidden;transition:opacity .45s var(--ease-out),visibility 0s .45s}
+  [data-menu-open] .menu-scrim{opacity:1;visibility:visible;transition:opacity .45s var(--ease-out)}
+  .menu{position:fixed;top:8px;right:8px;display:flex;flex-direction:column;width:min(calc(100vw - 16px),480px);height:calc(100svh - 16px);padding:12px 24px 32px;overflow-y:auto;overscroll-behavior:contain;border-radius:var(--radius-card-lg);background:var(--color-card);clip-path:inset(0 0 100% 100% round var(--radius-card-lg));visibility:hidden;transition:clip-path .6s cubic-bezier(.645,.045,.355,1),visibility 0s .6s}
+  [data-menu-open] .menu{clip-path:inset(0 round var(--radius-card-lg));visibility:visible;transition:clip-path .45s var(--ease-out)}
+  .menu-reveal{opacity:0;filter:blur(8px);translate:0 12px;transition:opacity .25s var(--ease-out),filter .25s var(--ease-out),translate .25s var(--ease-out)}
+  [data-menu-open] .menu-reveal{opacity:1;filter:none;translate:none;transition-duration:.45s;transition-delay:calc(.27s + var(--d)*60ms)}
+  .menu-close,.menu-row button{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--radius-control);transition:background-color .15s}
+  .menu-close{align-self:flex-end;margin:0 -12px 48px 0}
+  .menu-links{display:grid;gap:8px}
+  .menu-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .menu-row a{position:relative;font-weight:500;font-size:clamp(28px,24.69px + .884vw,36px);line-height:1.2}
+  .menu-row a[aria-current]::before{content:"";position:absolute;inset:8px auto 8px -12px;width:2px;background:var(--color-foreground)}
+  .menu-row button svg{transition:transform .15s var(--ease-out)}
+  .menu-row button[aria-expanded=true] svg{transform:rotate(180deg)}
+  #menu-sub a{display:flex;align-items:center;min-height:44px;padding-left:24px;color:var(--color-muted-foreground)}
+  .menu-claim{display:grid;justify-items:start;gap:16px;margin-top:auto;padding-top:48px}
+  .menu-claim p,.menu-social p{font-size:14px;line-height:21px;color:var(--color-muted-foreground)}
+  .menu-social{margin-top:24px;padding-top:24px;border-top:1px solid var(--color-border)}
+  .menu-social ul{margin-top:12px}
+  .menu-social a{display:inline-block;padding-block:4px}
+}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){
+  .menu,[data-menu-open] .menu{clip-path:none;transition:none}
+  .menu-scrim,[data-menu-open] .menu-scrim{transition:none}
+  .menu-reveal,[data-menu-open] .menu-reveal{opacity:1;filter:none;translate:none;transition:none}
+}
 
 /* Intro and search */
 /* --search-room: the open Suggestions panel below the bar, so it never covers the carousel */
@@ -239,6 +269,8 @@ h1,h2,h3{font-weight:500}
   .btn-secondary:hover,.page-btn:hover,.lang-btn:hover{background:var(--color-border)}
   .btn-media:hover,.btn-white:hover,.slide-pause:hover{background:#ececee}
   .nav a:hover::after{opacity:1}
+  .menu-close:hover,.menu-row button:hover{background:var(--color-muted)}
+  .menu-social a:hover{text-decoration:underline;text-underline-offset:4px}
   .cats a:not([aria-current]):hover{background:var(--color-border)}
   .card:hover{background:var(--color-card);box-shadow:var(--shadow-search)}
   .card:hover .card-m>img{transform:scale(1.03)}
@@ -258,11 +290,7 @@ h1,h2,h3{font-weight:500}
   :root{--page-x:24px;--header-h:64px}
   .menu-btn{display:grid}
   .actions{gap:4px}
-  .nav{position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px var(--page-x) 24px;background:var(--color-background);box-shadow:0 16px 24px #1d1d1f14;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
-  .nav.open{visibility:visible;opacity:1;transform:none}
-  .nav a{height:52px;padding:0;font-size:20px;border-bottom:1px solid var(--color-border)}
-  .nav a::after{display:none}
-  .nav a[aria-current]{font-weight:500}
+  .nav{display:none}
   /* text, photo and figures stack, so the copy never covers the faces */
   .about-card{display:block;min-height:0;padding:0;border-radius:0;overflow:visible;color:inherit}
   .about .about-intro p{color:var(--color-muted-foreground)}
@@ -282,7 +310,6 @@ h1,h2,h3{font-weight:500}
 @media (max-width:640px){
   :root{--page-x:16px}
   .header .btn-sm{display:none}
-  .nav .nav-report{display:flex}
   .btn-media,.btn-white{padding-inline:16px}
 
   .intro{gap:24px;padding-block:40px calc(var(--search-room) + 24px)}

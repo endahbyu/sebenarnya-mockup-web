@@ -287,7 +287,8 @@
   line-height: var(--text-article--line-height);
   color: var(--color-text-secondary);
 }
-.article-page .post-body p { margin: 0; }
+.article-page .post-body p { margin: 0; text-wrap: pretty; }
+.article-page .post-body p + p { margin-top: var(--gap-group); }
 
 @media (max-width: 600px) {
   .article-page .post-image { aspect-ratio: 4 / 3; }
@@ -313,7 +314,7 @@
   line-height: var(--text-lead--line-height);
   font-weight: var(--text-lead--font-weight);
 }
-.article-page .post-lead {
+.article-page .post-body p {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
 }

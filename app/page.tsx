@@ -7,7 +7,14 @@ import { Header } from "@/components/Header";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { Search } from "@/components/Search";
 import { Wsis } from "@/components/Wsis";
+import { articles } from "@/lib/article-content";
 import { categories } from "@/lib/content";
+import { searchText } from "@/lib/searchArticles";
+
+// Newest first; only what the search needs reaches the browser
+const searchItems = [...articles]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((a) => ({ title: a.title, slug: a.slug, text: searchText(a) }));
 
 export default function Home() {
   return (
@@ -20,7 +27,7 @@ export default function Home() {
             <h1 id="intro-h">Hai, Kami Sebenarnya.my</h1>
             <p>Semakan berasaskan fakta, pengesahan bersumberkan maklumat rasmi.</p>
           </div>
-          <Search />
+          <Search items={searchItems} />
         </section>
         <HeroCarousel />
         <div id="berita">

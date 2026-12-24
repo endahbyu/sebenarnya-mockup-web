@@ -2,33 +2,41 @@
 
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { page } from "@/lib/asset";
-import { categories, popularSearches } from "@/lib/content";
+import { popularSearches } from "@/lib/content";
+import { keywords, normalize } from "@/lib/keywords";
 import { Icon } from "./Icon";
 
-type Option = { text: string; article?: string };
+/** `text` is everything the article can be found by, already normalised. */
+export type SearchItem = { title: string; slug: string; text: string };
 
-const articles = categories.flatMap((c) => c.articles);
+type Option = { text: string; href?: string };
 
-const wordsIn = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+const MAX = 4; // rows the panel has room for (--search-room in globals.css)
 
-function optionsFor(words: string[]): Option[] {
+function optionsFor(items: SearchItem[], query: string): Option[] {
+  const words = keywords(query);
   if (!words.length) return popularSearches.map((text) => ({ text }));
-  return articles
-    .filter((a) => words.every((w) => a.title.toLowerCase().includes(w)))
-    .slice(0, 4)
-    .map((a) => ({ text: a.title, article: a.slug }));
+  const inTitle = (a: SearchItem) => words.every((w) => normalize(a.title).includes(w));
+  // Title matches first; the sort is stable, so each group stays newest first
+  const found = items
+    .filter((a) => words.every((w) => a.text.includes(w)))
+    .sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
+  const all = found.length > MAX;
+  return [
+    ...found.slice(0, all ? MAX - 1 : MAX).map((a) => ({ text: a.title, href: `/article/${a.slug}/` })),
+    ...(all ? [{ text: `Lihat semua ${found.length} artikel`, href: `/article/?q=${encodeURIComponent(query.trim())}` }] : []),
+  ];
 }
 
-export function Search() {
+export function Search({ items }: { items: SearchItem[] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
-  const words = wordsIn(query);
-  const options = optionsFor(words);
-  const label = !words.length
+  const options = optionsFor(items, query);
+  const label = !keywords(query).length
     ? "Carian popular"
     : options.length
       ? "Artikel berkaitan"
@@ -42,7 +50,7 @@ export function Search() {
   };
 
   const choose = (option?: Option) => {
-    if (option?.article) return window.location.assign(page(`/article/${option.article}/`));
+    if (option?.href) return window.location.assign(page(option.href));
     if (option) type(option.text);
     setOpen(true);
     input.current?.focus();
@@ -100,7 +108,7 @@ export function Search() {
           <ul id="q-list" role="listbox" aria-labelledby="q-label">
             {options.map((option, i) => (
               <li
-                key={option.article ?? option.text}
+                key={option.href ?? option.text}
                 id={`opt-${i}`}
                 role="option"
                 aria-selected={i === active}

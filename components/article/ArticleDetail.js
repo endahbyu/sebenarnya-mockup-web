@@ -43,6 +43,7 @@ export default function ArticleDetail({ article }) {
 
       <div className="post-body">
         <p className="post-lead">{article.lead}</p>
+        {article.explanation && <p>{article.explanation}</p>}
       </div>
     </article>
   );
