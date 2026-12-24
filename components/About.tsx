@@ -1,20 +1,25 @@
 import { asset } from "@/lib/asset";
-import { TodoLink } from "./TodoLink";
 
 export function About() {
   return (
     <section className="about" id="tentang" aria-labelledby="about-h">
-      <div className="wrap about-main">
-        <div className="about-intro">
-          <h2 id="about-h">Sebenarnya.my ialah pilihan <br />rakyat Malaysia</h2>
-          <p>Pusat semakan fakta MCMC sejak 2017. Menjadi platform semakan fakta yang dipercayai dan rujukan utama rakyat Malaysia untuk maklumat yang sahih dan tepat.</p>
+      <div className="wrap">
+        <div className="about-card">
+          <div className="about-intro">
+            <h2 id="about-h">Sebenarnya.my ialah pilihan rakyat Malaysia</h2>
+            <p>Pusat semakan fakta MCMC sejak 2017. Menjadi platform semakan fakta yang dipercayai dan rujukan utama rakyat Malaysia untuk maklumat yang sahih dan tepat.</p>
+          </div>
+          <picture className="about-photo">
+            <source media="(max-width:899px)" srcSet={asset("img/tentang-mobile.jpg")} />
+            <img src={asset("img/galeri-2.jpg")} alt="" loading="lazy" />
+          </picture>
+          <dl className="stats">
+            <div><dt>456+ <small>juta</small></dt><dd>Lawatan sebulan sejak pelancaran pada Mac 2017.</dd></div>
+            <div><dt>4,135</dt><dd>Artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.</dd></div>
+            <div><dt>253,493</dt><dd>Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.</dd></div>
+            <div><dt>20+</dt><dd>Bersama lebih dari 20 agensi kerajaan</dd></div>
+          </dl>
         </div>
-        <TodoLink className="btn btn-filled">Ketahui tentang kami</TodoLink>
-        <ul className="stats">
-          <li className="stat"><p className="stat-v">456+{" "}<span>juta</span></p><p className="stat-d">Lawatan sebulan sejak pelancaran pada Mac 2017.</p></li>
-          <li className="stat"><p className="stat-v">4,135</p><p className="stat-d">Artikel diterbitkan sejak Mac 2017 hingga 15 Nov 2026.</p></li>
-          <li className="stat stat-photo"><img src={asset("img/stat-aifa.jpg")} alt="" loading="lazy" /><p className="stat-v">253,493</p><p className="stat-d">Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.</p></li>
-        </ul>
       </div>
       <div className="sources">
         <h3>Sumber kenyataan rasmi daripada agensi kerajaan</h3>

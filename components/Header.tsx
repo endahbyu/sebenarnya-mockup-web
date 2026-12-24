@@ -5,19 +5,11 @@ import { asset } from "@/lib/asset";
 import { Icon } from "./Icon";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
   const root = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const langButton = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menu && !lang) return;
@@ -41,7 +33,7 @@ export function Header() {
   }, [menu, lang]);
 
   return (
-    <header className={`header${scrolled ? " scrolled" : ""}`} id="atas" ref={root}>
+    <header className="header" id="atas" ref={root}>
       <div className="header-in">
         <a className="logo" href="#atas" aria-label="Sebenarnya.my, laman utama">
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
@@ -66,7 +58,7 @@ export function Header() {
           </div>
           <a className="btn btn-filled btn-sm" href="#salur">Salur Kepada Kami</a>
           <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="nav" aria-label="Menu" onClick={() => setMenu(!menu)}>
-            <i /><i />
+            {menu ? <><i /><i /></> : <Icon name="menu" />}
           </button>
         </div>
       </div>
