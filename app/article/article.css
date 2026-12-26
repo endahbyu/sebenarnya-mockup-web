@@ -27,40 +27,37 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-block);
-  padding-inline: var(--articles-side);
+  padding-inline: max(var(--articles-side), (100% - 1248px) / 2); /* ds-allow: the site's content width, like the header and the banner */
 }
+/* The hero carries its own air on top (beats the shared section padding in ui.css) */
+.ui-scope.ui-scope.article-page > section.articles.articles { padding-block: 0 var(--spacing-40); }
 
-/* Hero (Figma 212-10922): title on the left, lead on the right, lots of air around both */
+/* Hero (Figma 23-718): title on the left, lead on the right, lots of air around both */
 .article-page .articles-hero {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-block);
-  padding-block: var(--spacing-64);
+  box-sizing: border-box;
+  min-height: 504px; /* ds-allow: intro height from the design */
+  padding-block: var(--spacing-96) var(--spacing-64);
 }
-.article-page .articles-hero__title { width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); text-wrap: balance; }
+.article-page .articles-hero__title { flex: none; width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); }
 .article-page .articles-hero__title > span { display: block; }
 .article-page .articles-hero__lead {
-  flex: 0 1 auto;
-  /* Three lines on desktop: one fixed measure (min = max). 620 breaks it into four; 680 holds three at
-     every desktop width, beside the title from 1440 up and under it below that. Phones: the full width. */
-  --lead-measure: 680px; /* ds-allow: three-line measure for the 20px lead */
-  width: min(100%, var(--lead-measure));
-  min-width: min(100%, var(--lead-measure));
-  max-width: var(--lead-measure);
+  flex: 0 1 560px; /* ds-allow: three-line measure for the 18px lead */
+  max-width: 560px; /* ds-allow: same */
   margin: 0;
-  font-size: var(--text-lead);
-  line-height: var(--text-lead--line-height);
-  font-weight: var(--text-lead--font-weight);
-  color: var(--color-text-secondary);
+  font-size: var(--text-article);
+  line-height: var(--text-article--line-height);
+  color: var(--color-muted-foreground);
   text-wrap: pretty;
 }
 
 /* Filters ----------------------------------------------------------------- */
 .article-page .articles-filters { display: flex; flex-direction: column; gap: var(--gap-group); }
 
-/* Category chips on the left; keyword, count, date and sort on the right */
+/* Category chips on the left; date and search on the right */
 .article-page .articles-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -68,19 +65,12 @@
   justify-content: space-between;
   gap: var(--gap-group);
 }
-.article-page .articles-toolbar .articles-chips { flex: 1 1 320px; min-width: 0; }
-.article-page .articles-toolbar__side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-group); }
+.article-page .articles-toolbar .articles-chips { flex: 1 1 540px; min-width: 0; } /* the five chips on one line */
+.article-page .articles-toolbar__side { display: flex; flex: 0 1 503px; gap: var(--gap-group); } /* ds-allow: width from the design */
+.article-page .articles-toolbar__side .ui-input-wrap { flex: 1 1 auto; }
+.article-page .articles-toolbar__side .ui-input { text-overflow: ellipsis; }
 
-/* Native <select> styled as a pill, with a Lucide chevron on top */
-.article-page .articles-select { flex: none; }
-
-.article-page .articles-count {
-  margin: 0; /* follows the selects (Figma), not pushed to the far edge */
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  color: var(--color-muted-foreground);
-}
+.article-page .articles-select { flex: 0 0 184px; } /* ds-allow: width from the design */
 
 .article-page .articles-range { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
 
@@ -95,6 +85,7 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+  margin-inline: calc(var(--spacing-2) * -1); /* the first chip still lines up with the page */
   padding: var(--spacing-2); /* room for the focus ring */
   -webkit-mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
   mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
@@ -132,7 +123,9 @@
    40 above/below, so the photos get the width.
    Each cell draws its right and bottom line; the wrapper clips the outer edge so lines only sit
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
-.article-page .articles-results { padding-bottom: var(--spacing-4); }
+/* Artikel (Figma 23-721): 32 under the toolbar, cards 24 apart and 40 between rows */
+.article-page .articles-results { margin-top: calc(var(--spacing-32) - var(--gap-block)); }
+.article-page .articles-results .articles-grid { --articles-gap: var(--gap-cards); row-gap: var(--spacing-40); }
 .article-page .articles-grid {
   /* three equal columns, white space between them and more between rows; a card is at most 462 wide,
      so the row stops growing past three of them */
@@ -179,14 +172,18 @@
   .article-page .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two per row: each card keeps ≥ 280 wide down to 600 */
 }
 @media (max-width: 900px) {
-  .article-page .articles-hero { padding-block: var(--spacing-40); }
+  .article-page .articles-hero { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--gap-group); min-height: 0; padding-block: var(--spacing-64); }
+  .article-page .articles-hero__lead { flex: none; }
+  .article-page .articles-toolbar__side { flex-basis: 100%; }
 }
 @media (max-width: 600px) {
   .article-page .articles-grid { row-gap: var(--spacing-56); }
 }
 @media (max-width: 600px) {
   .article-page .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
-  .article-page .articles-select { flex: none; } /* natural width; wraps to its own line when two don't fit */
+  .article-page .articles-toolbar__side { flex-direction: column-reverse; } /* search first, then the date */
+  .article-page .articles-select { flex: none; }
+  .article-page .articles-hero { padding-block: var(--spacing-40); }
 }
 /* Article detail */
 .article-page .post-page {

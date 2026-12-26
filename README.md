@@ -9,7 +9,7 @@ npm run build    # hasil statik di out/
 ```
 
 - `app/`: halaman, layout dan `globals.css` (token warna ikut nama variable Figma)
-- `components/`: komponen laman utama, daripada Figma (Portal, "opt 1")
+- `components/`: komponen laman utama, daripada Figma (Portal, "opt 2")
 - `components/about/`: halaman Tentang Kami (`/about-us/`) dan kod animasinya. Teks di `lib/about-content.js`
 - `components/claim/`: borang "Salur Kepada Kami" (demo, `sendReport` belum menghantar apa-apa)
 - `components/aifa/`: chatbot Tanya AIFA (mencari artikel ikut kata kunci, tanpa AI sebenar)
@@ -18,7 +18,7 @@ npm run build    # hasil statik di out/
   Kedua-dua halaman dan pustaka UI dipindahkan dari dm3f/sebenarnya.my
 - `lib/content.ts`: kandungan laman utama; `slug` menautkan setiap kad ke halaman artikelnya
 - `scripts/images.mjs`: menjana saiz WebP ke `public/_img/` sebelum setiap `dev` dan `build`
-- `lib/content.ts`: artikel, slaid dan carian popular
+- `lib/content.ts`: artikel, semakan pilihan dan carian popular
 - `public/assets/`: imej dan ikon daripada Figma
 - `public/v1/`, `public/aae-mockup/`: prototaip terdahulu, masih boleh dibuka di `/v1/` dan `/aae-mockup/`
 

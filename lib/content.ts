@@ -1,15 +1,19 @@
 export type Kind = "palsu" | "penjelasan" | "waspada" | "makluman";
 
-export type Slide = { image: string; slug: string; kind: Kind; label: string; agency: string; title: [string, string]; cta: string };
+/** A check in the strip under the hero. */
+export type Featured = { slug: string; kind: Kind; label: string; agency: string; title: string; text: string };
 
 export type Article = { id: string; slug: string; logo: string; agency: string; date: string; title: string };
 
 export type Category = { id: Kind; label: string; name: string; articles: Article[] };
 
-export const slides: Slide[] = [
-  { image: "hero-ron95.jpg", slug: "harga-petrol-ron95-naik-20-sen-palsu", kind: "palsu", label: "Palsu", agency: "KPDN", title: ["RON95 tidak naik", "20 sen esok."], cta: "Baca makluman" },
-  { image: "hero-kebakaran.jpg", slug: "gambar-kebakaran-hutan-pahang-gambar-lama", kind: "palsu", label: "Palsu", agency: "JBPM", title: ["Gambar kebakaran hutan", "itu gambar lama."], cta: "Baca semakan" },
-  { image: "hero-lesen.png", slug: "pembaharuan-lesen-memandu-dalam-talian", kind: "makluman", label: "Makluman", agency: "JPJ", title: ["Perbaharui lesen", "terus dalam talian."], cta: "Baca semakan" },
+export const featured: Featured[] = [
+  { slug: "pembaharuan-lesen-memandu-dalam-talian", kind: "makluman", label: "Makluman", agency: "JPJ", title: "Perbaharui lesen terus dalam talian.", text: "Pembaharuan lesen memandu hanya melalui portal rasmi JPJ, bukan pautan dalam mesej." },
+  { slug: "pautan-bantuan-tunai-whatsapp-palsu", kind: "palsu", label: "Palsu", agency: "MCMC", title: "Pautan bantuan tunai di WhatsApp itu palsu.", text: "Laman tiruan itu meminta butiran kad pengenalan dan akaun bank anda. Jangan isi." },
+  { slug: "amaran-hujan-lebat-pantai-timur-november", kind: "waspada", label: "Waspada", agency: "METMalaysia", title: "Hujan lebat tiga hari di Pantai Timur.", text: "Amaran hujan lebat dari 12 hingga 14 November 2026. Ikuti kemas kini rasmi." },
+  { slug: "harga-petrol-ron95-naik-20-sen-palsu", kind: "palsu", label: "Palsu", agency: "KPDN", title: "RON95 tidak naik 20 sen esok.", text: "Mesej yang tular itu palsu. Harga bahan api diumumkan secara rasmi setiap minggu." },
+  { slug: "pengujian-siren-sistem-amaran-awal-tsunami-malaysia-pada-28", kind: "makluman", label: "Makluman", agency: "METMalaysia", title: "Ujian siren amaran tsunami pada 28 Okt.", text: "Bunyi siren hari itu ialah ujian berjadual. Tiada tindakan diperlukan." },
+  { slug: "sekolah-selangor-beroperasi-seperti-biasa", kind: "penjelasan", label: "Penjelasan", agency: "KPM", title: "Sekolah di Selangor dibuka seperti biasa.", text: "Tiada arahan penutupan sekolah. Rujuk kenyataan rasmi di portal KPM." },
 ];
 
 /** Achievement carousel. Posters are shown whole; photos fill the frame. */

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { Button, Chip, IconButton, Input, Pagination, Select } from '@/components/ui';
 import { articles, articleStatus } from '@/lib/article-content';
 import { matchesQuery } from '@/lib/searchArticles';
@@ -23,14 +23,6 @@ const DATE_OPTIONS = [
   { id: 'custom', label: 'Pilih tarikh' },
 ];
 
-// Result order. Titles compare in Malay so A–Z follows the alphabet, ignoring case.
-const SORT_OPTIONS = [
-  { id: 'newest', label: 'Terkini dahulu', compare: (a, b) => b.date.localeCompare(a.date) },
-  { id: 'oldest', label: 'Terawal dahulu', compare: (a, b) => a.date.localeCompare(b.date) },
-  { id: 'az', label: 'Tajuk A–Z', compare: (a, b) => a.title.localeCompare(b.title, 'ms', { sensitivity: 'base' }) },
-  { id: 'za', label: 'Tajuk Z–A', compare: (a, b) => b.title.localeCompare(a.title, 'ms', { sensitivity: 'base' }) },
-];
-
 // Category chips: the four verdicts
 const CHIP_IDS = ['palsu', 'penjelasan', 'waspada', 'makluman'];
 
@@ -50,21 +42,20 @@ function dateBounds(range, from, to) {
   return { min: toISO(start) };
 }
 
-function filterArticles(query, category, range, from, to, sort) {
+function filterArticles(query, category, range, from, to) {
   const { min, max } = dateBounds(range, from, to);
-  const { compare } = SORT_OPTIONS.find((o) => o.id === sort) || SORT_OPTIONS[0];
   return articles
     .filter((a) => matchesQuery(a, query))
     .filter((a) => category === 'all' || a.status === category || a.categories.includes(category))
     .filter((a) => (!min || a.date >= min) && (!max || a.date <= max))
-    .sort(compare);
+    .sort((a, b) => b.date.localeCompare(a.date)); // newest first
 }
 
 /**
  * Artikel page.
  * Hero: title on the left, lead on the right.
- * Filters: category chips on the left; result count, date range and sort on the right.
- *   A keyword from the Utama search (?q=) shows as a removable chip.
+ * Filters: category chips on the left; date range and search on the right.
+ *   A keyword from the Utama search (?q=) fills the search field.
  * Results: a 3-column card grid, 12 per page, with pagination under it.
  */
 export default function Articles() {
@@ -73,7 +64,6 @@ export default function Articles() {
   const [range, setRange] = useState('all');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
-  const [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
   const [ready, setReady] = useState(false); // URL state (?q=, ?page=) has been read
   const gridRef = useRef(null);
@@ -103,7 +93,7 @@ export default function Articles() {
 
   // Keyword from the hero search (/article?q=...) and the page (?page=2), so a page can be shared or reloaded
   const restored = useRef(false);
-  const lastFilters = useRef(JSON.stringify(['', 'all', 'all', '', '', 'newest']));
+  const lastFilters = useRef(JSON.stringify(['', 'all', 'all', '', '']));
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q');
@@ -114,7 +104,7 @@ export default function Articles() {
     const jenis = params.get('jenis');
     const kind = jenis && articleStatus[jenis] ? jenis : 'all';
     if (kind !== 'all') setCategory(kind);
-    lastFilters.current = JSON.stringify([q || '', kind, 'all', '', '', 'newest']); // the ?q= / ?jenis= just restored is not a new filter
+    lastFilters.current = JSON.stringify([q || '', kind, 'all', '', '']); // the ?q= / ?jenis= just restored is not a new filter
     restored.current = true;
     setReady(true);
   }, []);
@@ -128,13 +118,13 @@ export default function Articles() {
     window.history.replaceState(null, '', url);
   };
 
-  const list = filterArticles(query, category, range, from, to, sort);
+  const list = filterArticles(query, category, range, from, to);
   const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const current = Math.min(page, pageCount);
   const shown = list.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   // Any filter change starts again from page 1 (compared by value, so restoring ?q= on load keeps ?page=)
-  const filters = JSON.stringify([query, category, range, from, to, sort]);
+  const filters = JSON.stringify([query, category, range, from, to]);
   useEffect(() => {
     if (!ready || filters === lastFilters.current) return;
     lastFilters.current = filters;
@@ -167,7 +157,6 @@ export default function Articles() {
     setRange('all');
     setFrom('');
     setTo('');
-    setSort('newest');
   };
 
   return (
@@ -181,6 +170,8 @@ export default function Articles() {
           penjelasan penuh sebelum anda mempercayai atau menghantar sesuatu.
         </p>
       </header>
+
+      <p className="ui-sr-only" aria-live="polite">{list.length} artikel</p>
 
       <div className="articles-filters">
         <div className="articles-toolbar">
@@ -204,7 +195,6 @@ export default function Articles() {
               {[{ id: 'all', label: 'Semua' }, ...chips].map((c) => (
                 <Chip
                   key={c.id}
-                  dot={articleStatus[c.id] ? c.id : undefined}
                   pressed={category === c.id}
                   onClick={(e) => {
                     setCategory(c.id);
@@ -226,24 +216,22 @@ export default function Articles() {
           </div>
 
           <div className="articles-toolbar__side">
-            {query.trim() && (
-              <Button variant="outline" size="sm" iconEnd={X} onClick={() => changeQuery('')} aria-label={`Padam carian “${query.trim()}”`}>
-                “{query.trim()}”
-              </Button>
-            )}
-            <p className="articles-count" aria-live="polite">{list.length} artikel</p>
-
             <Select pill aria-label="Tapis mengikut tarikh" value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
               {DATE_OPTIONS.map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}
             </Select>
 
-            <Select pill aria-label="Susun mengikut" value={sort} onChange={(e) => setSort(e.target.value)} className="articles-select">
-              {SORT_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </Select>
+            <Input
+              type="search"
+              icon={Search}
+              aria-label="Cari artikel"
+              placeholder="Contoh: bantuan tunai WhatsApp"
+              autoComplete="off"
+              enterKeyHint="search"
+              value={query}
+              onChange={(e) => changeQuery(e.target.value)}
+            />
           </div>
         </div>
 
@@ -266,7 +254,7 @@ export default function Articles() {
       {list.length > 0 ? (
         <div className="articles-results" ref={gridRef}>
           {/* Keyed by page so a new page's cards enter together (a short staggered rise) */}
-          <ul className="articles-grid" key={`${current}-${category}-${range}-${sort}-${query}`}>
+          <ul className="articles-grid" key={`${current}-${category}-${range}`}>
             {shown.map((a, i) => (
               <li key={a.slug} style={{ '--i': i }}>
                 <ArticleCard article={a} />

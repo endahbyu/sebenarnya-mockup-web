@@ -35,7 +35,6 @@ h1,h2,h3{font-weight:500}
 .btn-filled{background:var(--color-foreground);color:#fff}
 .btn-sm{height:36px;padding:0 16px;font-size:14px;line-height:21px}
 .btn-secondary{height:48px;padding:0 24px;background:var(--color-muted)}
-.btn-media{background:var(--color-background);color:var(--color-foreground)}
 .btn-white{background:#fff}
 .page-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--color-muted);transition:background-color .15s}
 
@@ -89,20 +88,32 @@ h1,h2,h3{font-weight:500}
   .menu-reveal,[data-menu-open] .menu-reveal{opacity:1;filter:none;translate:none;transition:none}
 }
 
-/* Intro and search */
-/* --search-room: the open Suggestions panel below the bar, so it never covers the carousel */
-.intro{--search-room:239px;display:flex;flex-direction:column;align-items:center;gap:40px;padding:96px var(--page-x) calc(var(--search-room) + 32px)}
-.intro-text{display:grid;gap:12px;text-align:center}
-.intro h1{font-size:48px;line-height:58px}
-.intro-text p{font-size:20px;line-height:30px;color:var(--color-muted-foreground)}
-/* SearchField xl at rest; while active it becomes the Suggestions card, in the room .intro keeps below it */
-.search{position:relative;z-index:20;width:100%;max-width:656px;height:56px}
-.search-box{position:absolute;inset:0 0 auto;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-card);box-shadow:var(--shadow-search)}
-.search-field{display:flex;align-items:center;gap:12px;height:54px;padding:0 4px 0 20px}
-.search.open .search-box{top:-1px;border-radius:var(--radius-card-lg);box-shadow:var(--shadow-tile)}
-.search.open .search-field{height:56px}
+/* Hero: photo card with the title and the search over it */
+/* --search-room: the open Suggestions panel below the bar. The text slides up by --lift to make room for it,
+   so the panel stays on the photo and nothing below the hero moves */
+.intro{--search-room:239px;--below:126px;--lift:calc(var(--search-room) + 24px - var(--below));position:relative;isolation:isolate;height:680px;margin-inline:16px;border-radius:var(--radius-card-lg);overflow:hidden;background:var(--color-foreground);color:#fff;text-align:center}
+.intro-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1d1d1fe0 0%,#1d1d1f73 55%,#1d1d1f00 85%)}
+/* the text rises to the lighter part of the photo, so the photo darkens with it */
+.intro::before{transition:background-color .3s var(--ease-out)}
+.intro:has(.search.open)::before{background-color:#1d1d1f73}
+.intro-in{position:absolute;inset:auto 0 var(--below);display:flex;flex-direction:column;align-items:center;gap:12px;padding-inline:20px;transition:transform .3s var(--ease-out)}
+.intro-in:has(.search.open){transform:translateY(calc(var(--lift)*-1))}
+.intro h1{font-size:clamp(40px,4vw,57.6px);line-height:1.05;letter-spacing:-.03em}
+.intro-in>p{font-size:20px;line-height:30px;color:var(--color-text-secondary-inverse)}
+/* SearchField on the photo: glass at rest; while active it becomes the white Suggestions card */
+.search{position:relative;width:100%;max-width:590px;height:56px;margin-top:24px;text-align:left}
+.search-box{position:absolute;inset:0 0 auto;border:1px solid #ffffff3d;border-radius:var(--radius-control);background:#ffffff24;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.search-field{display:flex;align-items:center;gap:12px;height:54px;padding:0 5px 0 19px}
+.search-field .btn{background:var(--color-muted);color:var(--color-foreground)}
 .search-field input{flex:1;min-width:0;height:44px;outline:0;text-overflow:ellipsis}
-.search-field input::placeholder{color:var(--color-muted-foreground);opacity:1}
+.search-field input::placeholder{color:#ffffffb8;opacity:1}
+.search .in-use,.search.open .at-rest{display:none}
+.search.open .in-use{display:block}
+.search.open .search-box{border-color:var(--color-border);border-radius:var(--radius-card-lg);background:var(--color-card);color:var(--color-foreground);box-shadow:var(--shadow-tile)}
+.search.open input::placeholder{color:var(--color-muted-foreground)}
+.search.open .btn{background:var(--color-foreground);color:#fff}
+.search:not(.open) .btn:focus-visible{outline-color:#fff}
 .search-body{border-top:1px solid var(--color-border);padding:0 8px 8px}
 .search-label{padding:12px 20px 4px;font-size:14px;line-height:21px;color:var(--color-muted-foreground)}
 #q-list li{display:flex;align-items:center;gap:12px;height:48px;padding:0 20px;border-radius:var(--radius-control);cursor:pointer}
@@ -111,26 +122,29 @@ h1,h2,h3{font-weight:500}
 #q-list li[aria-selected=true]{background:var(--color-accent)}
 #q-list li[aria-selected=true] .go{visibility:visible}
 
-/* Hero carousel */
-.hero{position:relative;--slide-w:min(960px,calc(100vw - 128px));--gap:20px;height:516px;overflow:hidden;touch-action:pan-y}
-.hero-track{display:flex;gap:var(--gap);width:max-content;margin-left:calc((100vw - var(--slide-w))/2);transform:translate3d(calc(var(--i)*-1*(var(--slide-w) + var(--gap)) + var(--drag,0px)),0,0);transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.hero-track.still,.hero-track.still .slide>img{transition:none}
-.slide{position:relative;flex:none;width:var(--slide-w);height:480px;border-radius:var(--radius-card);overflow:hidden;background:#1d1d1f;color:#fff;cursor:pointer;user-select:none}
-.slide.on{cursor:auto}
-.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease-out;pointer-events:none}
-.slide.on>img{transform:none}
-.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1d1d1fc7 0%,#1d1d1f73 45%,#1d1d1f0d 85%)}
-.slide-c{position:absolute;z-index:2;left:64px;top:50%;transform:translateY(-50%);width:484px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.slide-v{display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;line-height:20px}
-.slide-v img{width:10px;height:10px;margin:0 -1px}
-.slide h2{font-size:36px;line-height:43px}
-.slide:not(.on) .btn{pointer-events:none}
-/* controls sit still over the centre slide while the track moves underneath */
-.hero-controls{position:absolute;z-index:3;top:0;bottom:36px;left:calc((100vw - var(--slide-w))/2);width:var(--slide-w);border-radius:var(--radius-card);overflow:hidden;pointer-events:none}
-.hero-controls button{pointer-events:auto}
-.slide-pause{position:absolute;z-index:2;top:16px;right:16px;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control);background:var(--color-background)}
-.slide-pause:focus-visible,.slide .btn:focus-visible{outline-color:#fff}
+/* Semakan fakta pilihan: a strip of text cards between two full-width lines. The first card starts on the
+   page gutter, with the end of the previous one showing before it */
+.featured{padding-block:64px 40px}
+.featured-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-inline:calc(var(--gutter) + 24px)}
+.featured-head h2{font-size:28px;line-height:33.6px;letter-spacing:-.01em}
+.featured-strip{display:flex;margin-top:32px;border-block:1px solid var(--color-border);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+.featured-strip::-webkit-scrollbar{display:none}
+.featured-strip li{flex:none;width:300px;border-left:1px solid var(--color-border);scroll-snap-align:start}
+.featured-strip a{display:grid;align-content:start;gap:12px;height:100%;padding:32px 24px;transition:background-color .15s}
+.featured-strip a:focus-visible{outline-offset:-4px}
+.featured-v{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px}
+.featured-v span{font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.featured-v::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--dot) 18%,transparent)}
+.featured-palsu{--dot:#e8302a}
+.featured-penjelasan{--dot:#1fa463}
+.featured-waspada{--dot:#f08c00}
+.featured-makluman{--dot:#3a46f5}
+.featured-strip h3{font-size:20px;line-height:26px;letter-spacing:-.01em}
+.featured-t{font-size:14px;line-height:21px;color:var(--color-muted-foreground)}
 
+/* Pause button and progress of a photo carousel */
+.slide-pause{position:absolute;z-index:2;top:16px;right:16px;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control);background:var(--color-background)}
+.slide-pause:focus-visible{outline-color:#fff}
 /* Slide progress: one line per slide on the bottom edge of the media */
 .slide-progress{--slide-track:var(--color-muted-strong);--slide-hover:#8a8a8e;--slide-fill:var(--color-foreground);--slide-line:4px;--slide-hit:44px;--slide-ms:6000ms;position:absolute;z-index:2;inset:auto 0 0;display:flex;list-style:none}
 .slide-progress li{flex:1}
@@ -250,8 +264,8 @@ h1,h2,h3{font-weight:500}
 .cta .btn:focus-visible{outline-color:#fff}
 
 /* Footer */
-.footer{background:var(--color-card);font-size:14px;line-height:21px}
-.footer-in{display:flex;flex-direction:column;gap:48px;padding-block:56px 32px}
+.footer{background:var(--color-background);font-size:14px;line-height:21px}
+.footer-in{display:flex;flex-direction:column;gap:48px;padding-block:72px 32px}
 .footer-top{display:flex;justify-content:space-between;gap:48px}
 .footer-lead{font-weight:500;font-size:24px;line-height:29px;white-space:nowrap}
 .footer-links{display:flex;gap:64px}
@@ -267,9 +281,10 @@ h1,h2,h3{font-weight:500}
 .footer-legal ul{display:flex;gap:24px}
 
 @media (hover:hover){
+  .featured-strip a:hover{background:var(--color-muted)}
   .btn-filled:hover{background:#3a3a3d}
   .btn-secondary:hover,.page-btn:hover,.lang-btn:hover{background:var(--color-border)}
-  .btn-media:hover,.btn-white:hover,.slide-pause:hover{background:#ececee}
+  .btn-white:hover,.slide-pause:hover{background:#ececee}
   .nav a:hover::after{opacity:1}
   .menu-close:hover,.menu-row button:hover{background:var(--color-muted)}
   .menu-social a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -307,24 +322,29 @@ h1,h2,h3{font-weight:500}
   .wsis-in{grid-template-columns:1fr}
   .footer-top{flex-direction:column}
 }
-/* Phone: values from the Figma frame "opt 1 · Mobile (390)" */
+/* Phone: values from the Figma frame "opt 2 · Mobile (390)" */
 @media (max-width:640px){
   :root{--page-x:24px;--section-y:40px;--gap-stories:32px}
   .header .btn-sm{display:none}
-  .btn-media,.btn-white{padding-inline:16px}
+  .btn-white{padding-inline:16px}
 
-  .intro{gap:24px;padding-block:40px calc(var(--search-room) + 24px)}
-  .intro h1,.slide h2,.row-head h2,.cta h2{font-size:28px;line-height:34px}
-  .intro-text{margin-inline:-8px} /* keeps the title on one line at 390 */
-  .intro-text p{font-size:16px;line-height:24px}
+  .row-head h2,.cta h2{font-size:28px;line-height:34px}
 
-  /* the slide starts on the page gutter; the next one shows at the right edge */
-  .hero{--slide-w:calc(100vw - 63px);--gap:12px;height:auto;padding-bottom:36px}
-  .hero-track{margin-left:var(--page-x)}
-  .hero-controls{left:var(--page-x)}
-  .slide{height:auto;aspect-ratio:343/429;max-height:520px}
-  .slide::before{background:linear-gradient(180deg,#1d1d1f00 25%,#1d1d1f8c 55%,#1d1d1fd9 100%)}
-  .slide-c{left:20px;right:20px;width:auto;top:auto;bottom:48px;transform:none;gap:12px}
+  .intro{--below:57px;height:560px;margin-top:8px}
+  .intro::before{background-image:linear-gradient(180deg,#1d1d1f0d 25%,#1d1d1f73 55%,#1d1d1fc7 100%)}
+  .intro h1{font-size:36px;line-height:40.32px;letter-spacing:-.02em}
+  .intro-in>p{font-size:16px;line-height:24px}
+  .search{margin-top:12px}
+  .search-field{gap:10px;padding-left:16px}
+
+  /* the text of the first card starts on the gutter, its line just outside the strip */
+  .featured{padding-block:64px 32px}
+  .featured-head{align-items:center;padding-inline:var(--page-x)}
+  .featured-head h2{font-size:22px;line-height:30px;letter-spacing:0}
+  .featured-strip{margin:20px 0 0 var(--page-x);scroll-padding-inline:0}
+  .featured-strip li{width:280px;scroll-margin-left:-21px}
+  .featured-strip a{padding:24px 20px 28px}
+
   .slide-pause{width:32px;height:32px}
   .slide-pause::after{content:"";position:absolute;inset:-6px}
 
@@ -371,7 +391,6 @@ h1,h2,h3{font-weight:500}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
-  .slide>img{transform:none}
   .wsis-slide{animation:none!important}
   .wsis-slide.off{visibility:hidden}
   .slide-pause{display:none}
