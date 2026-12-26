@@ -26,7 +26,7 @@ const CHUNKS = [
   '.about-hero-card',
   // Artikel
   '.post-title',
-  '.post-subtitle',
+  '.post-deck',
   '.post-meta',
 ];
 

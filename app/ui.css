@@ -769,6 +769,13 @@
   height: var(--size-control);
   color: var(--color-muted-foreground);
 }
+.ui-scope .ui-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-tight); margin: 0; padding: 0; list-style: none; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
+.ui-scope .ui-breadcrumb__sep { display: inline-flex; color: var(--color-muted-foreground); }
+.ui-scope .ui-breadcrumb__link { position: relative; color: var(--color-muted-foreground); text-decoration: none; transition: color var(--duration-fast) var(--ease-out); }
+.ui-scope .ui-breadcrumb__link::after { content: ""; position: absolute; inset: calc((1lh - var(--size-hit-area)) / 2) calc(var(--spacing-8) * -1); }
+.ui-scope li:last-child > .ui-breadcrumb__link { color: var(--color-foreground); font-weight: var(--font-weight-medium); }
+.ui-scope .ui-breadcrumb__link:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-control); }
+@media (hover: hover) and (pointer: fine) { .ui-scope .ui-breadcrumb__link:hover { color: var(--color-foreground); text-decoration: underline; text-underline-offset: .2em; } }
 /* ── Story card — card · lead · row ──────────────────────────────────────── */
 .ui-scope .ui-story { position: relative; display: flex; flex-direction: column; gap: var(--gap-text); min-width: 0; border-radius: var(--radius-card); transition: scale var(--duration-fast) var(--ease-out); }
 .ui-scope .ui-story:active { scale: var(--press-scale); }

@@ -21,9 +21,11 @@
 /* Under an article: small rows, two across (Figma 270:10543) */
 .article-page .latest-related { --latest-side: max(var(--space-page-x), (100% - 1248px) / 2); } /* ds-allow: the site's content width */
 .article-page .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-40) var(--spacing-48); width: 100%; margin: 0; padding: 0; list-style: none; }
-.article-page .latest-related .latest-checks__head { gap: var(--spacing-12); }
+.article-page .latest-related { gap: var(--spacing-32); }
+.article-page .latest-related .latest-checks__head { align-items: flex-start; gap: var(--spacing-12); margin-inline: 0; text-align: left; }
 .article-page .latest-related .latest-checks__lead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
 @media (max-width: 900px) { .article-page .related-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); } }
+@media (max-width: 600px) { .article-page .latest-related { gap: var(--spacing-24); } }
 
 /* Layout: one side inset for the whole page, like the header and footer */
 .article-page .articles {
@@ -192,10 +194,11 @@
 /* Article detail: layout and type from Figma 23-983, vertical rhythm measured on blog.google.
    Same numbers in both; change them together. */
 .article-page:has(.post-page) {
-  --post-top: var(--spacing-24);     /* header → back link */
-  --post-step: var(--spacing-40);    /* back link → verdict, and meta → photo */
+  --post-top: var(--spacing-24);     /* header → breadcrumb */
+  --post-step: var(--spacing-40);    /* breadcrumb → verdict, and source row → photo */
   --post-media: var(--spacing-80);   /* photo → text */
   --post-section: var(--spacing-80); /* text → related → banner */
+  --post-side: 100px;                /* ds-allow: date column; subtitle and text share the edge after it */
 }
 .ui-scope.ui-scope.article-page > .post-page.post-page { padding-block: var(--post-top) 0; }
 .ui-scope.ui-scope.article-page > .latest-related.latest-related { padding-block: var(--post-section); }
@@ -206,39 +209,34 @@
   font-family: var(--font-sans);
 }
 
-/* Head: back link, verdict, title, subtitle, meta, image */
-.article-page .post-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-/* The button's own padding hangs outside, so its icon lines up with the page edge */
-.article-page .post-back { align-self: flex-start; margin: 0 0 var(--post-step) calc(var(--space-control-x-sm) * -1); }
-.article-page .post-tags { margin-bottom: var(--gap-group); }
+/* Head: one 840 column, everything on its left edge */
+.article-page .post-head,
+.article-page .post-body { box-sizing: border-box; max-width: 840px; margin-inline: auto; }
+.article-page .post-crumbs { margin-bottom: var(--post-step); }
+.article-page .post-tags { display: flex; margin-bottom: var(--gap-group); }
 .article-page .post-tags .ui-verdict__word { text-transform: none; letter-spacing: 0; }
 .article-page .post-tags .ui-verdict { --verdict-halo: 0 * var(--border-width); }
-.article-page .post-title {
-  max-width: 840px;
-  margin: 0 0 var(--spacing-24);
-  text-wrap: balance;
-}
-.article-page .post-subtitle {
-  max-width: 840px;
-  margin: 0 0 var(--spacing-24);
-  color: var(--color-muted-foreground);
-  text-wrap: balance;
-}
+.article-page .post-title { margin: 0 0 var(--spacing-24); text-wrap: balance; }
+.article-page .post-deck { display: grid; grid-template-columns: var(--post-side) minmax(0, 1fr); align-items: first baseline; margin-bottom: var(--spacing-24); }
+.article-page .post-deck p,
+.article-page .post-source { margin: 0; }
+.article-page .post-date,
+.article-page .post-source { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
+.article-page .post-date { color: var(--color-muted-foreground); }
+.article-page .post-date time,
+.article-page .post-source span { display: block; white-space: nowrap; }
+.article-page .post-subtitle { color: var(--color-text-secondary); text-wrap: pretty; }
+.article-page .post-source span { color: var(--color-muted-foreground); }
+.article-page .post-source { font-weight: var(--font-weight-medium); }
+.article-page .post-source span { font-weight: var(--font-weight-regular); }
 .article-page .post-meta {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--gap-inline) var(--gap-group);
+  gap: var(--gap-group);
   margin-bottom: var(--post-step);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  color: var(--color-muted-foreground);
+  padding-block: var(--spacing-16);
+  border-block: var(--border-width) solid var(--color-border);
 }
 .article-page .post-image {
   display: block;
@@ -252,29 +250,27 @@
 /* Share button + menu (components/ShareButton.js) */
 .article-page .share { position: relative; }
 .article-page .share-menu {
-  left: 50%;
+  left: auto;
+  right: 0;
   display: flex;
   flex-direction: column;
   min-width: var(--size-menu);
   text-align: left;
-  translate: -50% 0;
-  transform-origin: top center; /* pops from the Kongsi button above it */
+  transform-origin: top right; /* pops from the Kongsi button above it */
 }
-/* Icon-only share on a card photo: menu opens from the button's right edge */
-.article-page .share--compact .share-menu { left: auto; right: 0; translate: none; transform-origin: top right; }
 
 /* Body: one reading column, 24 between paragraphs, 48 above a heading */
-.article-page .post-body {
-  max-width: 640px;
-  margin: var(--post-media) auto 0;
-}
-.article-page .post-body > * { margin: 0; text-wrap: pretty; }
+.article-page .post-body { margin-top: var(--post-media); padding-left: var(--post-side); }
+.article-page .post-body > * { max-width: 640px; margin: 0; text-wrap: pretty; }
 .article-page .post-body > * + * { margin-top: var(--spacing-24); }
 .article-page .post-body > h2 { margin-top: var(--spacing-48); }
 
 @media (max-width: 600px) {
   .article-page:has(.post-page) { --post-media: var(--spacing-48); --post-section: var(--spacing-56); }
   .article-page .post-image { aspect-ratio: 16 / 9; }
+  .article-page .post-deck { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8); }
+  .article-page .post-date time { display: inline; }
+  .article-page .post-body { padding-left: 0; }
 }
 
 /* ═══ Type roles ═══════════════════════════════════════════════════════════

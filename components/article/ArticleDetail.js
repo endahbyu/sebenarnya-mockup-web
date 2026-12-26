@@ -1,13 +1,12 @@
-import Link from 'next/link';
 import ShareButton from './ShareButton';
 import { agencyParts, formatDate } from '@/lib/articles';
-import { ChevronLeft } from 'lucide-react';
-import { Button, Verdict } from '@/components/ui';
+import { articleStatus } from '@/lib/article-content';
+import { Breadcrumb, Verdict } from '@/components/ui';
 import { img } from '@/lib/img';
 
 /**
- * Article detail.
- * Back link, verdict pill, title, subtitle, meta + share, wide image, then the reading column.
+ * Article detail, in blog.google's order: breadcrumb, verdict, title, date beside the subtitle,
+ * a ruled row with source and share, wide image, then the text lined up under the subtitle.
  */
 export default function ArticleDetail({ article }) {
   const { short, full } = agencyParts(article.agency.name);
@@ -15,26 +14,37 @@ export default function ArticleDetail({ article }) {
   return (
     <article className="post-page">
       <header className="post-head">
-        <Button as={Link} href="/article" variant="quiet" size="sm" icon={ChevronLeft} className="post-back">
-          Semua artikel
-        </Button>
+        <Breadcrumb
+          className="post-crumbs"
+          items={[
+            { label: 'Utama', href: '/' },
+            { label: 'Artikel', href: '/article' },
+            { label: articleStatus[article.status].label, href: `/article?jenis=${article.status}` },
+          ]}
+        />
 
         <div className="post-tags">
           <Verdict type={article.status} />
         </div>
 
         <h1 className="post-title">{article.title}</h1>
-        <p className="post-subtitle">Penjelasan rasmi daripada {full} ({short}).</p>
 
-        <div className="post-meta">
-          <span>
-            Tular <time dateTime={article.date}>{formatDate(article.date)}</time>, sumber {short}
-          </span>
-          <ShareButton title={article.title} />
+        <div className="post-deck">
+          <p className="post-date">
+            Tular <time dateTime={article.date}>{formatDate(article.date)}</time>
+          </p>
+          <p className="post-subtitle">Penjelasan rasmi daripada {full} ({short}).</p>
         </div>
 
-        <img className="post-image" {...img(article.image, '(max-width: 1440px) 100vw, 1248px')} alt={article.alt} width="1248" height="620" fetchPriority="high" />
+        <div className="post-meta">
+          <p className="post-source">
+            <span>Sumber</span> {short}
+          </p>
+          <ShareButton title={article.title} />
+        </div>
       </header>
+
+      <img className="post-image" {...img(article.image, '(max-width: 1440px) 100vw, 1248px')} alt={article.alt} width="1248" height="620" fetchPriority="high" />
 
       <div className="post-body">
         <p>{article.lead}</p>
