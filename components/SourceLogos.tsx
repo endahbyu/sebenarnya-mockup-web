@@ -13,7 +13,6 @@ const logos = [
   { alt: "JPWP Kuala Lumpur", width: 28.594 },
   { alt: "Jabatan Pendidikan Pulau Pinang", width: 26.672 },
   { alt: "Jabatan Pendaftaran Negara", width: 39.844 },
-  { alt: "Caltex", width: 34.703 },
   { alt: "Negeri Pahang", width: 29.891 },
 ];
 

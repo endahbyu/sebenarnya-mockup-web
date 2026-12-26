@@ -9,22 +9,31 @@ import { Icon } from "./Icon";
 /** `text` is everything the article can be found by, already normalised. */
 export type SearchItem = { title: string; slug: string; text: string };
 
-type Option = { text: string; href?: string };
+type Option = { text: string; href: string };
 
 const MAX = 3; // rows the panel has room for (--search-room in globals.css)
 
+const matches = (items: SearchItem[], words: string[]) => items.filter((a) => words.every((w) => a.text.includes(w)));
+const articleHref = (a: SearchItem) => `/article/${a.slug}/`;
+const resultsHref = (query: string) => `/article/?q=${encodeURIComponent(query.trim())}`;
+
+/** Every row is a destination: an article, or the list of results when there are several. */
 function optionsFor(items: SearchItem[], query: string): Option[] {
   const words = keywords(query);
-  if (!words.length) return popularSearches.map((text) => ({ text }));
+  if (!words.length) {
+    return popularSearches.map((text) => {
+      const found = matches(items, keywords(text));
+      return { text, href: found.length === 1 ? articleHref(found[0]) : resultsHref(text) };
+    });
+  }
   const inTitle = (a: SearchItem) => words.every((w) => normalize(a.title).includes(w));
   // Title matches first; the sort is stable, so each group stays newest first
-  const found = items
-    .filter((a) => words.every((w) => a.text.includes(w)))
+  const found = matches(items, words)
     .sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
   const all = found.length > MAX;
   return [
-    ...found.slice(0, all ? MAX - 1 : MAX).map((a) => ({ text: a.title, href: `/article/${a.slug}/` })),
-    ...(all ? [{ text: `Lihat semua ${found.length} artikel`, href: `/article/?q=${encodeURIComponent(query.trim())}` }] : []),
+    ...found.slice(0, all ? MAX - 1 : MAX).map((a) => ({ text: a.title, href: articleHref(a) })),
+    ...(all ? [{ text: `Lihat semua ${found.length} artikel`, href: resultsHref(query) }] : []),
   ];
 }
 
@@ -50,8 +59,7 @@ export function Search({ items }: { items: SearchItem[] }) {
   };
 
   const choose = (option?: Option) => {
-    if (option?.href) return window.location.assign(page(option.href));
-    if (option) type(option.text);
+    if (option) return window.location.assign(page(option.href));
     setOpen(true);
     input.current?.focus();
   };
@@ -108,7 +116,7 @@ export function Search({ items }: { items: SearchItem[] }) {
           <ul id="q-list" role="listbox" aria-labelledby="q-label">
             {options.map((option, i) => (
               <li
-                key={option.href ?? option.text}
+                key={option.text + option.href}
                 id={`opt-${i}`}
                 role="option"
                 aria-selected={i === active}
