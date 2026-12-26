@@ -3,14 +3,14 @@ import Verdict from './Verdict';
 /**
  * StoryCard — one fact-check story, in the three shapes the site uses. The title link stretches
  * over the whole story, so the story is one target; the ring shows on the story, not the link.
- *   variant: card (default) · a framed card, photo on top (Artikel grid, "terkait")
+ *   variant: card (default) · an open card, photo on top (Artikel grid, "terkait")
  *            lead · large 3:2 photo, title in heading size, a 3-line summary (Utama's newest check)
  *            row  · a 4:3 thumbnail beside meta and title (Utama's list)
  *   href · title · image: <img> props ({ src, srcSet, sizes, width, height }) · alt
  *   verdict: { type, label } · date (ISO) · dateLabel ("29 Okt 2026") · source ("KPM", shown before the date)
  *   summary (lead only) · mediaExtra: a node over the photo (e.g. the agency avatar)
  *   headingLevel: 3 (default) · linkAs: the link component (e.g. next/link), default <a>
- * Titles stop at 2 lines on phones (…); the full title stays in the link text.
+ * Titles stop at 2 lines at every size (…); the full title stays in the link text.
  */
 export default function StoryCard({
   variant = 'card', href, title, image, alt = '', verdict, date, dateLabel, source, summary, mediaExtra,

@@ -155,7 +155,8 @@
 
 /* Pagination under the grid: centred; the library draws the compact tiles (current page in ink, never red) */
 .article-page .articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
-.article-page .ui-story__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
+.article-page .ui-story__media .agency-avatar { position: absolute; left: var(--spacing-12); bottom: var(--spacing-12); border-radius: var(--radius-8); }
+.article-page .ui-story__media .agency-avatar img { width: 24px; height: 24px; border-radius: var(--radius-sm); object-fit: contain; }
 
 .article-page .articles-empty {
   display: flex;
