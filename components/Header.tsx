@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, Search as SearchIcon, X } from "lucide-react";
 import { asset, page } from "@/lib/asset";
 import { socialLinks } from "@/lib/social-links";
 import { Icon } from "./Icon";
+import { Search, type SearchItem } from "./Search";
 
 type Page = "home" | "article" | "about";
 
@@ -29,6 +30,10 @@ export function Header({ current }: { current?: Page }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
   const [sub, setSub] = useState(current === "about");
+  const [search, setSearch] = useState(false);
+  const [items, setItems] = useState<SearchItem[]>();
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const searchPanel = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const langButton = useRef<HTMLButtonElement>(null);
@@ -72,10 +77,37 @@ export function Header({ current }: { current?: Page }) {
     };
   }, [menu]);
 
+  // The search bar under the header is modal in the same way
+  useEffect(() => {
+    if (!search || !items) return;
+    const behind = document.querySelectorAll<HTMLElement>("main, .footer, .skip");
+    const opener = searchButton.current;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSearch(false);
+    document.documentElement.style.overflow = "hidden";
+    behind.forEach((el) => { el.inert = true; });
+    searchPanel.current?.querySelector("input")?.focus({ preventScroll: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      behind.forEach((el) => { el.inert = false; });
+      window.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [search, items]);
+
+  // Utama already has a search bar in its hero: go to that one instead of opening a second
+  const onSearch = async () => {
+    const hero = document.querySelector<HTMLInputElement>(".intro .search input");
+    if (hero) return hero.focus();
+    setLang(false);
+    setSearch(!search);
+    if (!items) setItems((await import("@/lib/searchItems")).searchItems);
+  };
+
   const onMenuClick = (e: ReactMouseEvent) => (e.target as Element).closest("a") && setMenu(false);
 
   return (
-    <header className="header" id="atas" data-menu-open={menu || undefined}>
+    <header className="header" id="atas" data-menu-open={menu || undefined} data-search-open={search || undefined}>
       <div className="header-in">
         <a className="logo" inert={menu} href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
@@ -86,6 +118,9 @@ export function Header({ current }: { current?: Page }) {
           ))}
         </nav>
         <div className="actions" inert={menu}>
+          <button ref={searchButton} className="search-btn" type="button" aria-expanded={search} aria-controls="header-search" aria-label={search ? "Tutup carian" : "Cari"} onClick={onSearch}>
+            {search ? <X size={24} strokeWidth={1.5} aria-hidden="true" /> : <SearchIcon size={24} strokeWidth={1.5} aria-hidden="true" />}
+          </button>
           <div className="lang">
             <button ref={langButton} className="lang-btn" type="button" aria-expanded={lang} aria-controls="lang-menu" aria-label="Bahasa: BM" onClick={() => setLang(!lang)}>
               BM <Icon name="chevron-down" />
@@ -98,10 +133,15 @@ export function Header({ current }: { current?: Page }) {
             </ul>
           </div>
           <a className="btn btn-filled btn-sm" href={page("/submit-claim/")}>Salur Kepada Kami</a>
-          <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => setMenu(true)}>
+          <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => { setSearch(false); setMenu(true); }}>
             <Icon name="menu" />
           </button>
         </div>
+      </div>
+
+      <div className="search-scrim" onClick={() => setSearch(false)} />
+      <div className="header-search" id="header-search" ref={searchPanel} hidden={!search}>
+        {search && items && <Search items={items} />}
       </div>
 
       {/* Phone and tablet menu: grows out of the top-right corner over a scrim, then its parts rise in one by one */}

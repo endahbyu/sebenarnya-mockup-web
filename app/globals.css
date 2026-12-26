@@ -47,6 +47,16 @@ h1,h2,h3{font-weight:500}
 .nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--color-foreground);opacity:0;transition:opacity .15s}
 .nav a[aria-current]::after{opacity:1}
 .actions{display:flex;align-items:center;gap:8px}
+.search-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--radius-control);background:var(--color-muted);transition:background-color .15s}
+/* Search bar that opens under the header, over a scrim */
+.header[data-search-open]{z-index:60}
+.search-scrim{position:fixed;inset:0;z-index:-1;background:#1d1d1f99;opacity:0;visibility:hidden;transition:opacity .2s var(--ease-out),visibility 0s .2s}
+[data-search-open] .search-scrim{opacity:1;visibility:visible;transition:opacity .2s var(--ease-out)}
+[data-search-open] .header-in{position:relative}
+[data-search-open]::before{content:"";position:absolute;inset:0;background:var(--color-background)}
+.header-search{position:absolute;inset:100% 0 auto;display:flex;justify-content:center;min-height:88px;padding:8px var(--page-x) 24px;background:var(--color-background)}
+.header-search[hidden]{display:none}
+.header-search .search{margin-top:0}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:44px;width:60px;padding:0 10px 0 12px;border-radius:var(--radius-control);font-weight:500}
 .lang-btn[aria-expanded=true]{background:var(--color-muted)}
@@ -282,7 +292,7 @@ h1,h2,h3{font-weight:500}
 @media (hover:hover){
   .featured-strip a:hover,.sources button:hover{background:var(--color-muted)}
   .btn-filled:hover{background:#3a3a3d}
-  .btn-secondary:hover,.page-btn:hover,.lang-btn:hover{background:var(--color-border)}
+  .btn-secondary:hover,.page-btn:hover,.lang-btn:hover,.search-btn:hover{background:var(--color-border)}
   .btn-white:hover,.slide-pause:hover{background:#ececee}
   .nav a:hover::after{opacity:1}
   .menu-close:hover,.menu-row button:hover{background:var(--color-muted)}
@@ -322,7 +332,7 @@ h1,h2,h3{font-weight:500}
 /* Phone: values from the Figma frame "opt 2 · Mobile (390)" */
 @media (max-width:640px){
   :root{--page-x:24px;--section-y:40px;--gap-stories:32px}
-  .header .btn-sm{display:none}
+  .header .btn-sm,.header .lang{display:none}
   .btn-white{padding-inline:16px}
 
   .row-head h2,.cta h2{font-size:28px;line-height:34px}
