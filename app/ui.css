@@ -137,6 +137,8 @@
   --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));
   --text-title--line-height: var(--leading-heading);
   --text-title--font-weight: var(--font-weight-semibold);
+  --text-card-title: var(--text-20);
+  --text-card-title--line-height: 1.4;
   --text-lead: var(--text-20);
   --text-lead--line-height: var(--leading-body);
   --text-lead--font-weight: var(--font-weight-regular);
@@ -188,11 +190,13 @@
   --space-inline-tight: var(--spacing-6);
   --space-stack: var(--spacing-8);
   --space-page-x: var(--spacing-96);
-  --space-section-y: clamp(var(--spacing-32), 22.06px + 2.652vw, var(--spacing-56));
+  --space-section-y: clamp(var(--spacing-40), 28.1px + 3.05vw, var(--spacing-72));
   --space-page-top: var(--spacing-40);
   --gap-inline: var(--spacing-8);
   --gap-text: var(--spacing-8);
   --gap-group: var(--spacing-16);
+  --gap-section-head: var(--spacing-56);
+  --gap-stories: var(--spacing-48);
   --gap-cards: clamp(var(--spacing-16), 12.69px + 0.884vw, var(--spacing-24));
   --gap-block: clamp(var(--spacing-24), 14.06px + 2.652vw, var(--spacing-48));
   --pad-card-sm: var(--spacing-16);
@@ -223,7 +227,7 @@
 }
 @media (max-width: 1280px) { .ui-scope { --space-page-x: var(--spacing-48); } }
 @media (max-width: 900px) { .ui-scope { --space-page-x: var(--spacing-24); } }
-@media (max-width: 600px) { .ui-scope { --space-page-x: var(--spacing-16); } }
+@media (max-width: 600px) { .ui-scope { --space-page-x: var(--spacing-24); --gap-stories: var(--spacing-32); } }
 @media (max-width: 600px) { .ui-scope { --space-page-top: var(--spacing-24); } }
 
 /* ── Rangka halaman ── */
@@ -795,19 +799,18 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
-/* card: open, no frame (same as the homepage card), a 280-high photo inside an 8px inset; fills its grid cell */
+/* card: open, no frame or inset (same as the homepage card), so photo and text sit on the page gutter; fills its grid cell */
 .ui-scope .ui-story--card {
   flex: 1;
-  gap: var(--gap-group);
-  padding: var(--spacing-8) var(--spacing-8) var(--pad-card);
-  border-radius: var(--radius-card-lg);
+  gap: var(--spacing-24);
 }
+.ui-scope .ui-story--card:has(.ui-story__link:focus-visible) { outline-offset: var(--spacing-8); } /* no inset, so the ring keeps clear of the text */
 .ui-scope .ui-story--card .ui-story__media { height: 280px; }
 /* ds-allow: card photo height from the design */
-.ui-scope .ui-story--card .ui-story__body { gap: var(--gap-group); padding-inline: var(--spacing-8); }
+.ui-scope .ui-story--card .ui-story__body { gap: var(--spacing-12); }
 .ui-scope .ui-story--card .ui-story__meta { gap: var(--space-inline-tight); }
 .ui-scope .ui-story--card .ui-story__meta > span { white-space: nowrap; }
-.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-20); line-height: var(--text-title--line-height); font-weight: var(--font-weight-heading); } /* 20px on phones too */
+.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-card-title); line-height: var(--text-card-title--line-height); font-weight: var(--font-weight-heading); } /* 20px on phones too */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ui-scope .ui-story__media > img { transition: transform var(--duration-slow) var(--ease-out); }
   .ui-scope .ui-story:hover .ui-story__media > img { transform: scale(1.03); } /* ds-allow: photo eases in */

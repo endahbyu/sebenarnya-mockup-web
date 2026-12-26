@@ -5,7 +5,7 @@
   --latest-side: var(--space-page-x); /* title and controls inset; the card row bleeds past it */
   display: flex;
   flex-direction: column;
-  gap: var(--gap-block);
+  gap: var(--gap-section-head);
   padding: 0 var(--latest-side);
 }
 
@@ -132,15 +132,15 @@
    40 above/below, so the photos get the width.
    Each cell draws its right and bottom line; the wrapper clips the outer edge so lines only sit
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
-.article-page .articles-results { overflow: hidden; padding-bottom: var(--spacing-4); } /* room for the pagination focus ring */
+.article-page .articles-results { padding-bottom: var(--spacing-4); }
 .article-page .articles-grid {
-  /* Figma 212-10922: three equal columns, 32 between rows and columns (white space); a card is at most 462 wide,
+  /* three equal columns, white space between them and more between rows; a card is at most 462 wide,
      so the row stops growing past three of them */
   --card-max: 462px; /* ds-allow: card width from the design */
-  --articles-gap: var(--spacing-32);
+  --articles-gap: var(--gap-stories);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--articles-gap);
+  gap: var(--spacing-72) var(--articles-gap);
   max-width: calc(3 * var(--card-max) + 2 * var(--articles-gap));
   margin: 0;
   padding: 0;
@@ -182,7 +182,7 @@
   .article-page .articles-hero { padding-block: var(--spacing-40); }
 }
 @media (max-width: 600px) {
-  .article-page .articles-grid { --articles-gap: var(--spacing-24); }
+  .article-page .articles-grid { row-gap: var(--spacing-56); }
 }
 @media (max-width: 600px) {
   .article-page .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
