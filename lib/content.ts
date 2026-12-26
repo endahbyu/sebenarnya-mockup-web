@@ -82,7 +82,7 @@ export const categories: Category[] = [
   },
 ];
 
-export const popularSearches = ["Bantuan tunai", "RON95", "Hujan lebat", "Lesen memandu"];
+export const popularSearches = ["Bantuan tunai", "RON95", "Hujan lebat"];
 
 /** The design repeats shorter categories until the row holds nine cards. */
 export const ROW_LENGTH = 9;

@@ -11,7 +11,7 @@ export type SearchItem = { title: string; slug: string; text: string };
 
 type Option = { text: string; href?: string };
 
-const MAX = 4; // rows the panel has room for (--search-room in globals.css)
+const MAX = 3; // rows the panel has room for (--search-room in globals.css)
 
 function optionsFor(items: SearchItem[], query: string): Option[] {
   const words = keywords(query);
