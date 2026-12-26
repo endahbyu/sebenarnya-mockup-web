@@ -114,7 +114,7 @@ export function Header({ current }: { current?: Page }) {
         <div className="actions" inert={menu}>
           {search ? (
             <form ref={searchForm} className="header-field" role="search" action={page("/article/")} onSubmit={(e) => !query.current.trim() && e.preventDefault()}>
-              <Icon name="search" />
+              <Search size={16} strokeWidth={1.75} aria-hidden="true" />
               <input
                 name="q"
                 type="text"

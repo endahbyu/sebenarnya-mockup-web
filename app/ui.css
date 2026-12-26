@@ -621,6 +621,9 @@
 .ui-scope .ui-input:focus-visible,
 .ui-scope .ui-textarea:focus-visible,
 .ui-scope .ui-select__control:focus-visible { --field-border: var(--focus-ring-color); --field-ring: var(--focus-ring-color); }
+/* SearchField: the light edge at rest and in use, like the search bar on Utama */
+.ui-scope .ui-input[type='search'],
+.ui-scope .ui-input[type='search']:focus-visible { --field-border: var(--color-border); --field-ring: transparent; }
 .ui-scope .ui-input[aria-invalid='true'],
 .ui-scope .ui-textarea[aria-invalid='true'],
 .ui-scope .ui-select__control[aria-invalid='true'] { --field-border: var(--color-destructive); }

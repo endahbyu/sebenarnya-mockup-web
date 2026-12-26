@@ -50,7 +50,7 @@ h1,h2,h3{font-weight:500}
 .search-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--radius-control);background:var(--color-muted);transition:background-color .15s}
 /* The same button once pressed: SearchField xs, in the button's place */
 .header-field{display:flex;align-items:center;gap:8px;width:258px;height:36px;padding:0 12px;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-card);animation:header-field .25s var(--ease-out)}
-.header-field:focus-within{border-color:var(--color-foreground)}
+.header-field svg{flex:none;color:var(--color-muted-foreground)}
 .header-field input{flex:1;min-width:0;height:100%;outline:0;text-overflow:ellipsis}
 .header-field input::placeholder{color:var(--color-muted-foreground);opacity:1}
 @keyframes header-field{from{width:44px}}
