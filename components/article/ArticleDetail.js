@@ -1,12 +1,12 @@
 import ShareButton from './ShareButton';
-import { agencyParts } from '@/lib/articles';
+import { agencyParts, formatDate } from '@/lib/articles';
 import { articleStatus } from '@/lib/article-content';
-import { Breadcrumb, Verdict } from '@/components/ui';
+import { Breadcrumb } from '@/components/ui';
 import { img } from '@/lib/img';
 
 /**
- * Article detail, in blog.google's order: breadcrumb, verdict, title, a ruled row with source and
- * share, wide image, then the reading column.
+ * Article detail, in blog.google's order: breadcrumb (it carries the verdict), title, a ruled row
+ * with date, source and share, wide image, then the reading column.
  */
 export default function ArticleDetail({ article }) {
   const { short, full } = agencyParts(article.agency.name);
@@ -23,15 +23,11 @@ export default function ArticleDetail({ article }) {
           ]}
         />
 
-        <div className="post-tags">
-          <Verdict type={article.status} />
-        </div>
-
         <h1 className="post-title">{article.title}</h1>
 
         <div className="post-meta">
           <p className="post-source">
-            <span>Sumber</span> Penjelasan rasmi daripada {full === short ? full : `${full} (${short})`}.
+            <span>Tular <time dateTime={article.date}>{formatDate(article.date)}</time></span> Penjelasan rasmi daripada {full === short ? full : `${full} (${short})`}.
           </p>
           <ShareButton title={article.title} />
         </div>

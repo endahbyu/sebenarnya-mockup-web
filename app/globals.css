@@ -178,6 +178,7 @@ h1,h2,h3{font-weight:500}
 .row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-inline:var(--gutter);height:43px}
 .row-head h2{font-size:36px;line-height:43px}
 .row-btns{display:flex;gap:8px}
+.row-btns[hidden]{display:none}
 .scroller{display:flex;gap:var(--gap-stories);padding:var(--section-head) var(--gutter) 48px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
 .scroller::-webkit-scrollbar{display:none}
 .row-more{display:flex;justify-content:flex-end;padding-inline:var(--gutter);position:relative}

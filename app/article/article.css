@@ -1,32 +1,5 @@
 /* Artikel (/article/ dan /article/<slug>/). Token dan komponen bersama ada di app/ui.css. */
 
-/* Semakan fakta terkini — components/Latest.js (under an article) and LatestGrid.js (Utama) */
-.article-page .latest-checks {
-  --latest-side: var(--space-page-x); /* title and controls inset; the card row bleeds past it */
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-section-head);
-  padding: 0 var(--latest-side);
-}
-
-.article-page .latest-checks__title {
-  margin: 0;
-  font-family: var(--font-sans);
-  color: var(--color-foreground);
-}
-/* Centred title + one-line lead, the same head as Kenali Sebenarnya.my and Berita */
-.article-page .latest-checks__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); max-width: var(--measure-head); margin-inline: auto; text-align: center; }
-.article-page .latest-checks__title { text-wrap: balance; }
-.article-page .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
-/* Under an article: small rows, two across (Figma 270:10543) */
-.article-page .latest-related { --latest-side: max(var(--space-page-x), (100% - 1248px) / 2); } /* ds-allow: the site's content width */
-.article-page .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-40) var(--spacing-48); width: 100%; margin: 0; padding: 0; list-style: none; }
-.article-page .latest-related { gap: var(--spacing-32); }
-.article-page .latest-related .latest-checks__head { align-items: flex-start; gap: var(--spacing-12); margin-inline: 0; text-align: left; }
-.article-page .latest-related .latest-checks__lead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
-@media (max-width: 900px) { .article-page .related-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); } }
-@media (max-width: 600px) { .article-page .latest-related { gap: var(--spacing-24); } }
-
 /* Layout: one side inset for the whole page, like the header and footer */
 .article-page .articles {
   --articles-side: var(--space-page-x);
@@ -195,14 +168,25 @@
    Same numbers in both; change them together. */
 .article-page:has(.post-page) {
   --post-top: var(--spacing-24);     /* header → breadcrumb */
-  --post-step: var(--spacing-40);    /* breadcrumb → verdict, and source row → photo */
+  --post-step: var(--spacing-40);    /* breadcrumb → title, and source row → photo */
   --post-media: var(--spacing-80);   /* photo → text */
-  --post-section: var(--spacing-80); /* text → related → banner */
+  --post-section: 104px;              /* ds-allow: text → related strip, from the design */
   --post-side: 100px;                /* ds-allow: the text sits in from the title, as on blog.google */
 }
 .ui-scope.ui-scope.article-page > .post-page.post-page { padding-block: var(--post-top) 0; }
-.ui-scope.ui-scope.article-page > .latest-related.latest-related { padding-block: var(--post-section); }
-.article-page:has(.post-page) + .cta { padding-top: 0; }
+.article-page:has(.post-page) { padding-bottom: var(--post-section); }
+/* Same-verdict strip (components/ArticleRow.tsx): tighter than on Utama, and no line above it */
+.row.related { --gap-stories: 24px; padding: 0 0 80px; border-top: 0; }
+.row.related .scroller { padding-block: 32px 76px; }
+.row.related .card { width: 400px; }
+.row.related + .cta { padding-top: 0; }
+@media (max-width: 600px) {
+  .row.related { padding-bottom: 56px; }
+  .row.related .row-head { height: auto; }
+  .row.related .row-btns { display: none; } /* swiped by hand; the heading keeps one line */
+  .row.related .scroller { padding-block: 24px 40px; }
+  .row.related .card { width: 288px; }
+}
 .article-page .post-page {
   padding-inline: max(var(--space-page-x), (100% - 1248px) / 2); /* ds-allow: the site's content width */
   color: var(--color-foreground);
@@ -213,9 +197,6 @@
 .article-page .post-head,
 .article-page .post-body { box-sizing: border-box; max-width: 840px; margin-inline: auto; }
 .article-page .post-crumbs { margin-bottom: var(--post-step); }
-.article-page .post-tags { display: flex; margin-bottom: var(--gap-group); }
-.article-page .post-tags .ui-verdict__word { text-transform: none; letter-spacing: 0; }
-.article-page .post-tags .ui-verdict { --verdict-halo: 0 * var(--border-width); }
 .article-page .post-title { margin: 0 0 var(--spacing-24); text-wrap: balance; }
 .article-page .post-source { margin: 0; min-width: 0; color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
 .article-page .post-source span { display: block; color: var(--color-muted-foreground); }
@@ -272,16 +253,6 @@
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
   font-weight: var(--text-display--font-weight);
-}
-.article-page .latest-checks__title {
-  font-size: var(--text-heading-lg);
-  line-height: var(--text-heading-lg--line-height);
-  font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
-}
-.article-page .latest-checks__lead {
-  font-size: var(--text-lead);
-  line-height: var(--text-lead--line-height);
-  font-weight: var(--text-lead--font-weight);
 }
 .article-page .post-body p {
   font-size: var(--text-article);

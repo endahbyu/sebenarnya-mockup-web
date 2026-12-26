@@ -23,21 +23,18 @@ function AgencyAvatar({ agency }) {
 
 // The library StoryCard (card): the title link covers the whole card. `headingLevel` follows the
 // page outline (h3 under a section h2 by default).
-// `variant="row"` is the small one under an article: no agency mark, thumbnail beside the text.
-export default function ArticleCard({ article, headingLevel = 3, variant = 'card' }) {
-  const row = variant === 'row';
+export default function ArticleCard({ article, headingLevel = 3 }) {
   return (
     <StoryCard
-      variant={variant}
       href={articleHref(article)}
       linkAs={Link}
       title={article.title}
-      image={img(article.image, row ? '184px' : '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px')}
+      image={img(article.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px')}
       alt={article.alt}
       verdict={{ type: article.status, label: articleStatus[article.status]?.label }}
       date={article.date}
       dateLabel={formatDate(article.date)}
-      mediaExtra={!row && <AgencyAvatar agency={article.agency} />}
+      mediaExtra={<AgencyAvatar agency={article.agency} />}
       headingLevel={headingLevel}
     />
   );

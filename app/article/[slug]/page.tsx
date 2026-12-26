@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleDetail from "@/components/article/ArticleDetail";
-import Latest from "@/components/article/Latest";
 import PageEnter from "@/components/PageEnter";
 import SmoothScroll from "@/components/SmoothScroll";
+import { ArticleRow } from "@/components/ArticleRow";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { articles } from "@/lib/article-content";
+import { articles, articleStatus } from "@/lib/article-content";
 import { getArticle } from "@/lib/articles";
+import { categories } from "@/lib/content";
 import "../article.css";
 import "../../ui.css";
 import ClaimForm from "@/components/claim/ClaimForm";
@@ -33,6 +34,14 @@ export default async function ArticlePage({ params }: Props) {
   const article = getArticle((await params).slug);
   if (!article) notFound();
 
+  // The same verdict's strip as on Utama, without the article being read
+  const category = categories.find((c) => c.id === article.status)!;
+  const related = {
+    ...category,
+    name: articleStatus[category.id].related,
+    articles: category.articles.filter((a) => a.slug !== article.slug),
+  };
+
   return (
     <>
       <a className="skip" href="#utama">Terus ke kandungan</a>
@@ -41,8 +50,8 @@ export default async function ArticlePage({ params }: Props) {
         <div className="ui-scope article-page">
           <SmoothScroll />
           <ArticleDetail article={article} />
-          <Latest key={article.slug} status={article.status} exclude={article.slug} />
         </div>
+        <ArticleRow key={article.slug} category={related} related />
         <CtaBanner />
       </main>
       <Footer />
