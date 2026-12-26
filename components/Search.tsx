@@ -33,7 +33,6 @@ export function Search({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(false);
-  const openedAt = useRef(0);
   const input = useRef<HTMLInputElement>(null);
 
   const options = optionsFor(items, query);
@@ -42,12 +41,6 @@ export function Search({ items }: { items: SearchItem[] }) {
     : options.length
       ? "Artikel berkaitan"
       : "Tiada artikel sepadan. Salurkan kepada kami untuk disemak.";
-
-  // The bar slides up as the panel opens, so the second tap of a double tap would land on a suggestion
-  const show = () => {
-    if (!open) openedAt.current = performance.now();
-    setOpen(true);
-  };
 
   const type = (text: string) => {
     setOpen(true);
@@ -90,8 +83,7 @@ export function Search({ items }: { items: SearchItem[] }) {
     >
       <div className="search-box">
         <div className="search-field">
-          <Icon name="search-20-inverse" size={20} className="at-rest" />
-          <Icon name="search-20" size={20} className="in-use" />
+          <Icon name="search-20" size={20} />
           <input
             ref={input}
             type="text"
@@ -106,8 +98,8 @@ export function Search({ items }: { items: SearchItem[] }) {
             value={query}
             onChange={(e) => type(e.target.value)}
             onKeyDown={onKeyDown}
-            onFocus={show}
-            onClick={show}
+            onFocus={() => setOpen(true)}
+            onClick={() => setOpen(true)}
           />
           <button className="btn btn-filled" type="submit">Semak</button>
         </div>
@@ -122,7 +114,7 @@ export function Search({ items }: { items: SearchItem[] }) {
                 aria-selected={i === active}
                 onPointerMove={() => i !== active && setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => performance.now() - openedAt.current > 400 && choose(option)}
+                onClick={() => choose(option)}
               >
                 <Icon name="search" />
                 <span>{option.text}</span>
