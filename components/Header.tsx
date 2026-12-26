@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import { ChevronDown, Search as SearchIcon, X } from "lucide-react";
+import { flushSync } from "react-dom";
+import { ChevronDown, Search, X } from "lucide-react";
 import { asset, page } from "@/lib/asset";
 import { socialLinks } from "@/lib/social-links";
 import { Icon } from "./Icon";
-import { Search, type SearchItem } from "./Search";
 
 type Page = "home" | "article" | "about";
 
@@ -31,9 +31,9 @@ export function Header({ current }: { current?: Page }) {
   const [lang, setLang] = useState(false);
   const [sub, setSub] = useState(current === "about");
   const [search, setSearch] = useState(false);
-  const [items, setItems] = useState<SearchItem[]>();
   const searchButton = useRef<HTMLButtonElement>(null);
-  const searchPanel = useRef<HTMLDivElement>(null);
+  const searchForm = useRef<HTMLFormElement>(null);
+  const query = useRef("");
   const closeButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const langButton = useRef<HTMLButtonElement>(null);
@@ -77,32 +77,26 @@ export function Header({ current }: { current?: Page }) {
     };
   }, [menu]);
 
-  // The search bar under the header is modal in the same way
+  // The icon turns into a field in place; Escape or a click elsewhere turns it back
   useEffect(() => {
-    if (!search || !items) return;
-    const behind = document.querySelectorAll<HTMLElement>("main, .footer, .skip");
-    const opener = searchButton.current;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSearch(false);
-    document.documentElement.style.overflow = "hidden";
-    behind.forEach((el) => { el.inert = true; });
-    searchPanel.current?.querySelector("input")?.focus({ preventScroll: true });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = "";
-      behind.forEach((el) => { el.inert = false; });
-      window.removeEventListener("keydown", onKey);
-      opener?.focus({ preventScroll: true });
+    if (!search) return;
+    searchForm.current?.querySelector("input")?.focus();
+    const onClick = (e: MouseEvent) => {
+      const el = e.target as Element;
+      if (el.isConnected && !searchForm.current?.contains(el)) setSearch(false);
     };
-  }, [search, items]);
-
-  // Utama already has a search bar in its hero: go to that one instead of opening a second
-  const onSearch = async () => {
-    const hero = document.querySelector<HTMLInputElement>(".intro .search input");
-    if (hero) return hero.focus();
-    setLang(false);
-    setSearch(!search);
-    if (!items) setItems((await import("@/lib/searchItems")).searchItems);
-  };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      flushSync(() => setSearch(false));
+      searchButton.current?.focus();
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [search]);
 
   const onMenuClick = (e: ReactMouseEvent) => (e.target as Element).closest("a") && setMenu(false);
 
@@ -118,9 +112,25 @@ export function Header({ current }: { current?: Page }) {
           ))}
         </nav>
         <div className="actions" inert={menu}>
-          <button ref={searchButton} className="search-btn" type="button" aria-expanded={search} aria-controls="header-search" aria-label={search ? "Tutup carian" : "Cari"} onClick={onSearch}>
-            {search ? <X size={24} strokeWidth={1.5} aria-hidden="true" /> : <SearchIcon size={24} strokeWidth={1.5} aria-hidden="true" />}
-          </button>
+          {search ? (
+            <form ref={searchForm} className="header-field" role="search" action={page("/article/")} onSubmit={(e) => !query.current.trim() && e.preventDefault()}>
+              <Icon name="search" />
+              <input
+                name="q"
+                type="text"
+                autoComplete="off"
+                enterKeyHint="search"
+                aria-label="Cari tajuk atau dakwaan"
+                placeholder="Cari tajuk atau dakwaan"
+                defaultValue={query.current}
+                onChange={(e) => { query.current = e.target.value; }}
+              />
+            </form>
+          ) : (
+            <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => setSearch(true)}>
+              <Search size={24} strokeWidth={1.5} aria-hidden="true" />
+            </button>
+          )}
           <div className="lang">
             <button ref={langButton} className="lang-btn" type="button" aria-expanded={lang} aria-controls="lang-menu" aria-label="Bahasa: BM" onClick={() => setLang(!lang)}>
               BM <Icon name="chevron-down" />
@@ -133,15 +143,10 @@ export function Header({ current }: { current?: Page }) {
             </ul>
           </div>
           <a className="btn btn-filled btn-sm" href={page("/submit-claim/")}>Salur Kepada Kami</a>
-          <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => { setSearch(false); setMenu(true); }}>
+          <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => setMenu(true)}>
             <Icon name="menu" />
           </button>
         </div>
-      </div>
-
-      <div className="search-scrim" onClick={() => setSearch(false)} />
-      <div className="header-search" id="header-search" ref={searchPanel} hidden={!search}>
-        {search && items && <Search items={items} />}
       </div>
 
       {/* Phone and tablet menu: grows out of the top-right corner over a scrim, then its parts rise in one by one */}

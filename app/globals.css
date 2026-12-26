@@ -48,15 +48,20 @@ h1,h2,h3{font-weight:500}
 .nav a[aria-current]::after{opacity:1}
 .actions{display:flex;align-items:center;gap:8px}
 .search-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--radius-control);background:var(--color-muted);transition:background-color .15s}
-/* Search bar that opens under the header, over a scrim */
-.header[data-search-open]{z-index:60}
-.search-scrim{position:fixed;inset:0;z-index:-1;background:#1d1d1f99;opacity:0;visibility:hidden;transition:opacity .2s var(--ease-out),visibility 0s .2s}
-[data-search-open] .search-scrim{opacity:1;visibility:visible;transition:opacity .2s var(--ease-out)}
-[data-search-open] .header-in{position:relative}
-[data-search-open]::before{content:"";position:absolute;inset:0;background:var(--color-background)}
-.header-search{position:absolute;inset:100% 0 auto;display:flex;justify-content:center;min-height:88px;padding:8px var(--page-x) 24px;background:var(--color-background)}
-.header-search[hidden]{display:none}
-.header-search .search{margin-top:0}
+/* The same button once pressed: SearchField xs, in the button's place */
+.header-field{display:flex;align-items:center;gap:8px;width:258px;height:36px;padding:0 12px;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-card);animation:header-field .25s var(--ease-out)}
+.header-field:focus-within{border-color:var(--color-foreground)}
+.header-field input{flex:1;min-width:0;height:100%;outline:0;text-overflow:ellipsis}
+.header-field input::placeholder{color:var(--color-muted-foreground);opacity:1}
+@keyframes header-field{from{width:44px}}
+@media (prefers-reduced-motion:reduce){.header-field{animation:none}}
+/* Not enough room for everything: the links step aside, and on phones the logo too */
+@media (max-width:1099px){.header[data-search-open] .nav{display:none}}
+@media (max-width:767px){
+  .header[data-search-open] .logo{display:none}
+  .header[data-search-open] .actions{flex:1;min-width:0}
+  .header-field{flex:1;width:auto;min-width:0;height:44px;animation:none}
+}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:44px;width:60px;padding:0 10px 0 12px;border-radius:var(--radius-control);font-weight:500}
 .lang-btn[aria-expanded=true]{background:var(--color-muted)}
