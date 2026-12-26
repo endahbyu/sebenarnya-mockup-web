@@ -67,7 +67,7 @@ export default function ShareButton({ title, href, compact = false, className = 
         <IconButton icon={Share} label={`Kongsi: ${title}`} variant="media" size="icon-sm" className="share-btn" aria-expanded={open} onClick={share} />
       ) : (
         <Button variant="secondary" size="sm" icon={Share2} className="share-btn" aria-expanded={open} onClick={share}>
-          Kongsi artikel
+          <span className="share-label">Kongsi artikel</span>
         </Button>
       )}
 
