@@ -45,8 +45,8 @@
 .article-page .articles-hero__title { flex: none; width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); }
 .article-page .articles-hero__title > span { display: block; }
 .article-page .articles-hero__lead {
-  flex: 0 1 560px; /* ds-allow: three-line measure for the 18px lead */
-  max-width: 560px; /* ds-allow: same */
+  flex: 0 1 576px; /* ds-allow: 560 in Figma; browsers set the text slightly wider and need this for three lines */
+  max-width: 576px; /* ds-allow: same */
   margin: 0;
   font-size: var(--text-article);
   line-height: var(--text-article--line-height);
