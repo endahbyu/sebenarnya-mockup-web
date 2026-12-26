@@ -1,7 +1,7 @@
 import ArticleCard from './ArticleCard';
 import { articles, articleStatus } from '@/lib/article-content';
 
-const COUNT = 6; // two rows of three on desktop, like each block on Utama
+const COUNT = 6; // three rows of two on desktop
 
 const DEFAULT_HEAD = {
   title: 'Semakan fakta terkini',
@@ -10,7 +10,7 @@ const DEFAULT_HEAD = {
 
 /**
  * Fact-checks under an article (`status` + `exclude`): the newest ones with the same verdict,
- * headed by `articleStatus[status].related`, in the same card grid as Utama and Artikel.
+ * headed by `articleStatus[status].related`, as small rows, two across.
  */
 export default function Latest({ status, exclude }) {
   const list = articles
@@ -26,10 +26,10 @@ export default function Latest({ status, exclude }) {
         <h2 id="latest-checks-title" className="latest-checks__title">{head.title}</h2>
         <p className="latest-checks__lead">{head.lead}</p>
       </div>
-      <ul className="articles-grid">
+      <ul className="related-grid">
         {list.map((a) => (
           <li key={a.slug}>
-            <ArticleCard article={a} />
+            <ArticleCard article={a} variant="row" />
           </li>
         ))}
       </ul>

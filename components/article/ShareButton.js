@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Share } from 'lucide-react';
+import { Check, Share, Share2 } from 'lucide-react';
 import { Icon } from '@/components/ui';
 import { Button, IconButton } from '@/components/ui';
 
@@ -66,8 +66,8 @@ export default function ShareButton({ title, href, compact = false, className = 
       {compact ? (
         <IconButton icon={Share} label={`Kongsi: ${title}`} variant="media" size="icon-sm" className="share-btn" aria-expanded={open} onClick={share} />
       ) : (
-        <Button variant="outline" icon={Share} className="share-btn" aria-expanded={open} onClick={share}>
-          Kongsi
+        <Button variant="secondary" size="sm" icon={Share2} className="share-btn" aria-expanded={open} onClick={share}>
+          Kongsi artikel
         </Button>
       )}
 

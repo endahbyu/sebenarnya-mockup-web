@@ -102,7 +102,7 @@ h1,h2,h3{font-weight:500}
 /* SearchField: solid white; while active the same box grows into the Suggestions card */
 .search{position:relative;width:100%;max-width:590px;height:56px;margin-top:24px;text-align:left}
 .search-box{position:absolute;inset:0 0 auto;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-card);color:var(--color-foreground)}
-.search.open .search-box{border-radius:var(--radius-card-lg);box-shadow:var(--shadow-tile)}
+.search.open .search-box{box-shadow:var(--shadow-tile)}
 .search-field{display:flex;align-items:center;gap:12px;height:54px;padding:0 5px 0 19px}
 .search-field input{flex:1;min-width:0;height:44px;outline:0;text-overflow:ellipsis}
 .search-field input::placeholder{color:var(--color-muted-foreground);opacity:1}

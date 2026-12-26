@@ -18,8 +18,12 @@
 .article-page .latest-checks__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); max-width: var(--measure-head); margin-inline: auto; text-align: center; }
 .article-page .latest-checks__title { text-wrap: balance; }
 .article-page .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
-/* Under an article: the same card grid as Artikel, centred under the head */
-.article-page .latest-related .articles-grid { width: 100%; margin-inline: auto; }
+/* Under an article: small rows, two across (Figma 270:10543) */
+.article-page .latest-related { --latest-side: max(var(--space-page-x), (100% - 1248px) / 2); } /* ds-allow: the site's content width */
+.article-page .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-40) var(--spacing-48); width: 100%; margin: 0; padding: 0; list-style: none; }
+.article-page .latest-related .latest-checks__head { gap: var(--spacing-12); }
+.article-page .latest-related .latest-checks__lead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
+@media (max-width: 900px) { .article-page .related-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-24); } }
 
 /* Layout: one side inset for the whole page, like the header and footer */
 .article-page .articles {
@@ -185,77 +189,64 @@
   .article-page .articles-select { flex: none; }
   .article-page .articles-hero { padding-block: var(--spacing-40); }
 }
-/* Article detail */
+/* Article detail: layout and type from Figma 23-983, vertical rhythm measured on blog.google.
+   Same numbers in both; change them together. */
+.article-page:has(.post-page) {
+  --post-top: var(--spacing-24);     /* header → back link */
+  --post-step: var(--spacing-40);    /* back link → verdict, and meta → photo */
+  --post-media: var(--spacing-80);   /* photo → text */
+  --post-section: var(--spacing-80); /* text → related → banner */
+}
+.ui-scope.ui-scope.article-page > .post-page.post-page { padding-block: var(--post-top) 0; }
+.ui-scope.ui-scope.article-page > .latest-related.latest-related { padding-block: var(--post-section); }
+.article-page:has(.post-page) + .cta { padding-top: 0; }
 .article-page .post-page {
-  padding: var(--space-page-top) var(--space-page-x) 0;
+  padding-inline: max(var(--space-page-x), (100% - 1248px) / 2); /* ds-allow: the site's content width */
   color: var(--color-foreground);
   font-family: var(--font-sans);
 }
 
-/* Head: back link, tags, title, subtitle, meta, image */
+/* Head: back link, verdict, title, subtitle, meta, image */
 .article-page .post-head {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
-
-.article-page .post-back {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: var(--gap-inline);
-  min-height: var(--size-hit-area);
-  margin-bottom: var(--gap-block);
-  font-size: var(--text-label);
-  line-height: var(--text-label--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground);
-  text-decoration: none;
-}
-.article-page .post-back:hover { text-decoration: underline; text-underline-offset: var(--underline-offset); }
-
-.article-page .post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap-inline);
-  margin-bottom: var(--gap-group);
-}
+/* The button's own padding hangs outside, so its icon lines up with the page edge */
+.article-page .post-back { align-self: flex-start; margin: 0 0 var(--post-step) calc(var(--space-control-x-sm) * -1); }
+.article-page .post-tags { margin-bottom: var(--gap-group); }
+.article-page .post-tags .ui-verdict__word { text-transform: none; letter-spacing: 0; }
+.article-page .post-tags .ui-verdict { --verdict-halo: 0 * var(--border-width); }
 .article-page .post-title {
-  max-width: 820px;
-  margin: 0 0 var(--gap-group);
-  font-weight: var(--text-display--font-weight);
+  max-width: 840px;
+  margin: 0 0 var(--spacing-24);
   text-wrap: balance;
 }
-
 .article-page .post-subtitle {
-  max-width: var(--measure-text);
-  margin: 0 0 var(--gap-group);
-  color: var(--color-text-secondary);
+  max-width: 840px;
+  margin: 0 0 var(--spacing-24);
+  color: var(--color-muted-foreground);
+  text-wrap: balance;
 }
-
 .article-page .post-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--gap-inline) var(--gap-group);
-  margin-bottom: var(--gap-block);
-  font-size: var(--text-label-sm);
-  line-height: var(--text-label-sm--line-height);
+  margin-bottom: var(--post-step);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
   color: var(--color-muted-foreground);
-  font-weight: var(--font-weight-medium);
 }
-
 .article-page .post-image {
   display: block;
   width: 100%;
   height: auto; /* the width/height attributes reserve the box; CSS keeps it fluid */
-  max-width: 1100px;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 1248 / 620;
   object-fit: cover;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card-lg);
 }
 
 /* Share button + menu (components/ShareButton.js) */
@@ -272,25 +263,18 @@
 /* Icon-only share on a card photo: menu opens from the button's right edge */
 .article-page .share--compact .share-menu { left: auto; right: 0; translate: none; transform-origin: top right; }
 
-.article-page .post-back:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-
-/* Body: 514px reading column */
+/* Body: one reading column, 24 between paragraphs, 48 above a heading */
 .article-page .post-body {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 514px;
-  margin: 0 auto;
-  padding-top: var(--spacing-56);
-  font-size: var(--text-article);
-  line-height: var(--text-article--line-height);
-  color: var(--color-text-secondary);
+  max-width: 640px;
+  margin: var(--post-media) auto 0;
 }
-.article-page .post-body p { margin: 0; text-wrap: pretty; }
-.article-page .post-body p + p { margin-top: var(--gap-group); }
+.article-page .post-body > * { margin: 0; text-wrap: pretty; }
+.article-page .post-body > * + * { margin-top: var(--spacing-24); }
+.article-page .post-body > h2 { margin-top: var(--spacing-48); }
 
 @media (max-width: 600px) {
-  .article-page .post-image { aspect-ratio: 4 / 3; }
-  .article-page .post-body { padding-top: var(--spacing-40); }
+  .article-page:has(.post-page) { --post-media: var(--spacing-48); --post-section: var(--spacing-56); }
+  .article-page .post-image { aspect-ratio: 16 / 9; }
 }
 
 /* ═══ Type roles ═══════════════════════════════════════════════════════════
@@ -306,16 +290,17 @@
   line-height: var(--text-heading-lg--line-height);
   font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
 }
-.article-page .latest-checks__lead,
-.article-page .post-subtitle {
+.article-page .latest-checks__lead {
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
   font-weight: var(--text-lead--font-weight);
 }
+.article-page .post-subtitle,
 .article-page .post-body p {
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
+  font-size: var(--text-article);
+  line-height: var(--text-article--line-height);
 }
+.article-page .post-body h2 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-heading); }
 
 /* Phones: the category chips scroll by swipe, so their arrow buttons go */
 @media (max-width: 600px) {
