@@ -222,17 +222,8 @@
   border-radius: var(--radius-card-lg);
 }
 
-/* Share button + menu (components/ShareButton.js) */
+/* Share button; its menu is .share-panel in globals.css */
 .article-page .share { position: relative; }
-.article-page .share-menu {
-  left: auto;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  min-width: var(--size-menu);
-  text-align: left;
-  transform-origin: top right; /* pops from the Kongsi button above it */
-}
 
 /* Body: the title's 840 column, 24 between paragraphs, 48 above a heading */
 .article-page .post-body { margin-top: var(--post-media); }
@@ -248,7 +239,7 @@
   .article-page .post-meta { flex-direction: column; align-items: stretch; gap: var(--spacing-24); padding: 0; border: 0; }
   .article-page .post-source { padding-block: var(--spacing-16); border-block: var(--border-width) solid var(--color-border); }
   .article-page .post-meta .share { align-self: flex-start; }
-  .article-page .share-menu { right: auto; left: 0; transform-origin: top left; }
+  .article-page .share .share-panel { right: auto; left: 0; }
 }
 
 /* ═══ Type roles ═══════════════════════════════════════════════════════════

@@ -79,10 +79,16 @@ h1,h2,h3{font-weight:500}
 .header-progress{position:absolute;inset:auto 0 0;height:2px;background:var(--color-border);opacity:0;transition:opacity .15s}
 .header-progress span{display:block;height:100%;background:var(--color-foreground);transform:scaleX(0);transform-origin:0 50%}
 .header[data-scrolled] .header-progress{opacity:1}
-.share-bar .lang-menu{top:56px} /* clear of the progress line */
+/* Share menu (ShareButton): opens under the header's share button and under "Kongsi artikel" */
+.share .share-panel,.share-bar .share-panel{box-sizing:border-box} /* over the content-box default inside .ui-scope */
+.share-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;gap:8px;width:244px;padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-card-lg);background:var(--color-card);box-shadow:var(--shadow-tile)}
+.share-panel :is(a,button){box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 14px;border-radius:var(--radius-control);background:var(--color-muted);color:var(--color-foreground);font-size:16px;line-height:24px;font-weight:500;text-align:left;text-decoration:none;transition:background-color .15s}
+.share-panel svg{flex:none}
+.share-panel .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.share-bar .share-panel{top:62px} /* 8 clear of the progress line */
 @media (min-width:900px){
-  .share-bar .lang-menu{top:60px}
-  .share-bar svg{stroke-width:1.5}
+  .share-bar .share-panel{top:66px}
+  .share-bar .search-btn svg{stroke-width:1.5}
   .header[data-scrolled] :is(.logo,.nav,.lang-switch,.btn-sm){display:none}
   .header[data-scrolled] .header-in{gap:32px}
   .header[data-scrolled] .header-title{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;animation:header-title .2s var(--ease-out)}
@@ -303,7 +309,7 @@ h1,h2,h3{font-weight:500}
 @media (hover:hover){
   .featured-strip a:hover,.sources button:hover{background:var(--color-muted)}
   .btn-filled:hover{background:#3a3a3d}
-  .btn-secondary:hover,.page-btn:hover,.lang-btn:hover,.search-btn:hover{background:var(--color-border)}
+  .btn-secondary:hover,.page-btn:hover,.lang-btn:hover,.search-btn:hover,.share-panel :is(a,button):hover{background:var(--color-border)}
   .btn-white:hover,.slide-pause:hover{background:#ececee}
   .nav a:hover::after{opacity:1}
   .cats a:not([aria-current]):hover{background:var(--color-border)}
