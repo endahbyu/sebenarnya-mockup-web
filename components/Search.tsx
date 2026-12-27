@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { page } from "@/lib/asset";
 import { popularSearches } from "@/lib/content";
 import { keywords, normalize } from "@/lib/keywords";
@@ -42,7 +42,17 @@ export function Search({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(false);
+  const [placeholder, setPlaceholder] = useState("Cari tajuk, dakwaan atau agensi");
   const input = useRef<HTMLInputElement>(null);
+
+  // The full hint is cut off on phones; the field's aria-label keeps it
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 640px)");
+    const update = () => setPlaceholder(phone.matches ? "Cari dakwaan" : "Cari tajuk, dakwaan atau agensi");
+    update();
+    phone.addEventListener("change", update);
+    return () => phone.removeEventListener("change", update);
+  }, []);
 
   const options = optionsFor(items, query);
   const label = !keywords(query).length
@@ -102,7 +112,7 @@ export function Search({ items }: { items: SearchItem[] }) {
             aria-autocomplete="list"
             aria-activedescendant={open && options.length ? `opt-${active}` : undefined}
             aria-label="Cari tajuk, dakwaan atau agensi"
-            placeholder="Cari tajuk, dakwaan atau agensi"
+            placeholder={placeholder}
             value={query}
             onChange={(e) => type(e.target.value)}
             onKeyDown={onKeyDown}
