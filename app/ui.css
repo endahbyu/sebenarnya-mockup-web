@@ -229,6 +229,21 @@
 @media (max-width: 1280px) { .ui-scope { --space-page-x: var(--spacing-48); } }
 @media (max-width: 900px) { .ui-scope { --space-page-x: var(--spacing-24); } }
 @media (max-width: 640px) { .ui-scope { --space-page-x: var(--spacing-16); } }
+/* Phones: ai.google's sizes, a step smaller because Inter runs about 9% wider than Google Sans */
+@media (max-width: 640px) {
+  .ui-scope {
+    --text-display: var(--text-28);
+    --text-display--line-height: calc(32 / 28);
+    --text-heading-lg: var(--text-24);
+    --text-stat: var(--text-28);
+    --text-card-title: var(--text-16);
+    --text-card-title--line-height: 1.5;
+    --text-lead: var(--text-16);
+    --text-label: var(--text-14);
+    --text-badge: var(--text-12);
+    --text-verdict: var(--text-12);
+  }
+}
 @media (max-width: 600px) { .ui-scope { --gap-stories: var(--spacing-32); } }
 @media (max-width: 600px) { .ui-scope { --space-page-top: var(--spacing-24); } }
 
