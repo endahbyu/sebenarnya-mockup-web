@@ -338,7 +338,7 @@ h1,h2,h3{font-weight:500}
 }
 /* Phone: values from the Figma frame "opt 2 · Mobile (390)" */
 @media (max-width:640px){
-  :root{--page-x:24px;--section-y:40px;--gap-stories:16px}
+  :root{--page-x:16px;--section-y:40px;--gap-stories:16px}
   .header .btn-sm,.header .lang{display:none}
   .btn-white{padding-inline:16px}
 

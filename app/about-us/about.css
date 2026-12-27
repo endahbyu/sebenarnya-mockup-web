@@ -809,8 +809,8 @@
 }
 
 @media (max-width: 600px) {
-  .about-page .about-hero { padding: var(--spacing-8) var(--spacing-12); }
-  .about-page .about-handoff { padding: 0 var(--spacing-12) var(--spacing-8); }
+  .about-page .about-hero { padding: var(--spacing-8) var(--side); }
+  .about-page .about-handoff { padding: 0 var(--side) var(--spacing-8); }
   .about-page .about-hero-card { min-height: 520px; }
   .about-page .marquee { --card-h: 220px; --marquee-duration: 63s; }
 }
