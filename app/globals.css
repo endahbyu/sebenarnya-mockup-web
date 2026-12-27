@@ -343,7 +343,7 @@ h1,h2,h3{font-weight:500}
   .btn-white{padding-inline:16px}
 
   /* type: ai.google's sizes, a step smaller because Inter runs about 9% wider than Google Sans */
-  .btn,.lang-btn,.cats a{font-size:14px;line-height:21px}
+  .btn,.cats a{font-size:14px;line-height:21px}
   .verdict,.featured-v{font-size:12px;line-height:18px}
   .card h3,.featured-strip h3{font-size:16px;line-height:24px}
   .menu-links a{font-size:18px}
