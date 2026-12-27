@@ -109,10 +109,12 @@ h1,h2,h3{font-weight:500}
 .intro h1{font-size:clamp(40px,4vw,57.6px);line-height:1.05;letter-spacing:-.03em}
 .intro-in>p{font-size:20px;line-height:30px;color:var(--color-text-secondary-inverse)}
 /* SearchField: solid white; while active the same box grows into the Suggestions card */
-.search{position:relative;width:100%;max-width:590px;height:56px;margin-top:24px;text-align:left}
+.search{position:relative;width:100%;max-width:590px;height:48px;margin-top:24px;text-align:left}
 .search-box{position:absolute;inset:0 0 auto;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-card);color:var(--color-foreground)}
 .search.open .search-box{box-shadow:var(--shadow-tile)}
-.search-field{display:flex;align-items:center;gap:12px;height:54px;padding:0 5px 0 19px}
+.search-field{display:flex;align-items:center;gap:12px;height:46px;padding:0 5px 0 15px}
+.search-field .btn{position:relative}
+.search-field .btn::after{content:"";position:absolute;inset:-6px} /* the whole height of the bar takes the tap */
 .search-field input{flex:1;min-width:0;height:44px;outline:0;text-overflow:ellipsis}
 .search-field input::placeholder{color:var(--color-muted-foreground);opacity:1}
 .search-body{border-top:1px solid var(--color-border);padding:0 8px 8px}
@@ -354,7 +356,7 @@ h1,h2,h3{font-weight:500}
   .intro h1{font-size:28px;line-height:32px;letter-spacing:-.02em}
   .intro-in>p{font-size:16px;line-height:24px}
   .search{margin-top:12px}
-  .search-field{gap:10px;padding-left:16px}
+  .search-field{gap:10px}
 
   /* the text of the first card starts on the gutter, its line just outside the strip */
   .featured{padding-block:64px 32px}

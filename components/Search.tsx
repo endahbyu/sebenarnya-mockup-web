@@ -109,7 +109,7 @@ export function Search({ items }: { items: SearchItem[] }) {
             onFocus={() => setOpen(true)}
             onClick={() => setOpen(true)}
           />
-          <button className="btn btn-filled" type="submit">Semak</button>
+          <button className="btn btn-filled btn-sm" type="submit">Semak</button>
         </div>
         <div className="search-body" hidden={!open}>
           <p className="search-label" id="q-label" aria-live="polite">{label}</p>
