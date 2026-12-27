@@ -172,7 +172,6 @@
   --post-step: var(--spacing-40);    /* breadcrumb → title, and source row → photo */
   --post-media: var(--spacing-80);   /* photo → text */
   --post-section: 104px;              /* ds-allow: text → related strip, from the design */
-  --post-side: 100px;                /* ds-allow: the text sits in from the title, as on blog.google */
 }
 .ui-scope.ui-scope.article-page > .post-page.post-page { padding-block: var(--post-top) 0; }
 .article-page:has(.post-page) { padding-bottom: var(--post-section); }
@@ -201,8 +200,9 @@
 .article-page .post-body { box-sizing: border-box; max-width: 840px; margin-inline: auto; }
 .article-page .post-crumbs { margin-bottom: var(--post-step); }
 .article-page .post-title { margin: 0 0 var(--spacing-24); text-wrap: balance; }
-.article-page .post-source { margin: 0; min-width: 0; color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
-.article-page .post-source span { display: block; color: var(--color-muted-foreground); }
+.article-page .post-source { display: grid; gap: var(--spacing-4); min-width: 0; color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
+.article-page .post-source p { margin: 0; }
+.article-page .post-source .post-date { display: flex; align-items: center; gap: var(--spacing-8); color: var(--color-muted-foreground); }
 .article-page .post-meta .share { flex: none; }
 .article-page .post-meta {
   display: flex;
@@ -234,16 +234,15 @@
   transform-origin: top right; /* pops from the Kongsi button above it */
 }
 
-/* Body: one reading column, 24 between paragraphs, 48 above a heading */
-.article-page .post-body { margin-top: var(--post-media); padding-left: var(--post-side); }
-.article-page .post-body > * { max-width: 640px; margin: 0; text-wrap: pretty; }
+/* Body: the title's 840 column, 24 between paragraphs, 48 above a heading */
+.article-page .post-body { margin-top: var(--post-media); }
+.article-page .post-body > * { margin: 0; text-wrap: pretty; }
 .article-page .post-body > * + * { margin-top: var(--spacing-24); }
 .article-page .post-body > h2 { margin-top: var(--spacing-48); }
 
 @media (max-width: 600px) {
   .article-page:has(.post-page) { --post-media: var(--spacing-48); --post-section: var(--spacing-56); }
   .article-page .post-image { aspect-ratio: 16 / 9; }
-  .article-page .post-body { padding-left: 0; }
   /* Icon only beside the source line; the label stays for screen readers */
   .article-page .post-meta .share-btn { width: var(--ctl-height); padding-inline: 0; }
   .article-page .post-meta .share-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
