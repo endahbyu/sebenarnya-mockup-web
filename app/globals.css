@@ -217,7 +217,7 @@ h1,h2,h3{font-weight:500}
 .verdict-waspada{background:var(--verdict-waspada)}
 .verdict-makluman{background:var(--verdict-makluman)}
 .verdict img{width:8px;height:8px}
-.card h3{font-weight:400;font-size:20px;line-height:28px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card h3{font-weight:400;font-size:20px;line-height:28px}
 
 /* About */
 .about{padding-top:var(--section-y);border-top:1px solid var(--color-hairline)}

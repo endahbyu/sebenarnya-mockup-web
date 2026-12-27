@@ -10,7 +10,7 @@ import Verdict from './Verdict';
  *   verdict: { type, label } · date (ISO) · dateLabel ("29 Okt 2026") · source ("KPM", shown before the date)
  *   summary (lead only) · mediaExtra: a node over the photo (e.g. the agency avatar)
  *   headingLevel: 3 (default) · linkAs: the link component (e.g. next/link), default <a>
- * Titles stop at 2 lines at every size (…); the full title stays in the link text.
+ * Titles show in full, however many lines they take.
  */
 export default function StoryCard({
   variant = 'card', href, title, image, alt = '', verdict, date, dateLabel, source, summary, mediaExtra,

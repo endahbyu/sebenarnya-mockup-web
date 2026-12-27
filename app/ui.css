@@ -815,7 +815,7 @@
   line-height: var(--text-body-sm--line-height);
   font-variant-numeric: tabular-nums;
 }
-.ui-scope .ui-story__title { margin: 0; color: var(--color-foreground); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-heading); display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: wrap; } /* 2 lines at every size, then … */
+.ui-scope .ui-story__title { margin: 0; color: var(--color-foreground); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-heading); text-wrap: wrap; }
 .ui-scope .ui-story__summary {
   display: -webkit-box;
   margin: 0;
