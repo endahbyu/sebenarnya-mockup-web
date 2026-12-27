@@ -73,17 +73,27 @@ h1,h2,h3{font-weight:500}
 .lang-menu [disabled]{color:var(--color-muted-foreground);cursor:not-allowed}
 .menu-btn{display:none;position:relative;place-items:center;width:44px;height:44px;border-radius:var(--radius-control)}
 
-/* How far the reader is in an article; phones and tablets only */
-.header-progress,.share-bar{display:none}
+/* Article pages: the header stays on screen, with a line for how far the reader is */
+.header[data-share]{position:sticky;top:0}
+.header-title{display:none}
+.header-progress{position:absolute;inset:auto 0 0;height:2px;background:var(--color-border);opacity:0;transition:opacity .15s}
+.header-progress span{display:block;height:100%;background:var(--color-foreground);transform:scaleX(0);transform-origin:0 50%}
+.header[data-scrolled] .header-progress{opacity:1}
+.share-bar .lang-menu{top:56px} /* clear of the progress line */
+@media (min-width:900px){
+  .share-bar .lang-menu{top:60px}
+  .share-bar svg{stroke-width:1.5}
+  .header[data-scrolled] :is(.logo,.nav,.lang-switch,.btn-sm){display:none}
+  .header[data-scrolled] .header-in{gap:32px}
+  .header[data-scrolled] .header-title{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;animation:header-title .2s var(--ease-out)}
+}
+@keyframes header-title{from{opacity:0;translate:0 8px}}
+@media (prefers-reduced-motion:reduce){.header .header-title{animation:none}}
 
 /* Phone and tablet menu: a full screen that opens under the bar, its rows rising in one after another */
 .menu{display:none}
 @media (max-width:899px){
-  .header[data-share]{position:sticky;top:0}
   .header[data-menu-open]{position:sticky;top:0;z-index:60}
-  .header-progress{display:block;position:absolute;inset:auto 0 0;height:2px;background:var(--color-border);opacity:0;transition:opacity .15s}
-  .header-progress span{display:block;height:100%;background:var(--color-foreground);transform:scaleX(0);transform-origin:0 50%}
-  .header[data-scrolled] .header-progress{opacity:1}
   .header[data-menu-open] .header-progress{opacity:0}
   .menu{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;height:calc(100dvh - var(--header-h));padding:25px var(--page-x) max(32px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:var(--color-background);opacity:0;visibility:hidden;transition:opacity .2s var(--ease-out),visibility 0s .2s}
   .menu::before{content:"";position:absolute;inset:0 var(--page-x) auto;height:1px;background:var(--color-border)}
@@ -318,8 +328,6 @@ h1,h2,h3{font-weight:500}
   .lang-switch .lang-btn{justify-content:center;width:44px;padding:0;background:var(--color-muted)}
   .lang-switch .lang-btn img{display:none}
   /* the share button stands where BM was; an open search field takes both places */
-  .share-bar{display:block}
-  .share-bar .lang-menu{top:56px} /* clear of the progress line */
   .header[data-menu-open] .actions .btn{display:none} /* the open menu has its own */
   .share-bar + .lang-switch,.header[data-search-open] .lang{display:none}
   .nav{display:none}

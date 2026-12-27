@@ -26,8 +26,10 @@ const links: { id: Page; label: string; href: string; children?: { label: string
 /** Order in which the menu's parts rise in. */
 const nth = (d: number) => ({ "--d": d }) as CSSProperties;
 
-/** `share`: title of the article being read. On phones and tablets the header then stays on screen,
-    and once the title has scrolled away it shows how far the reader is and swaps BM for a share button. */
+/** `share`: title of the article being read. The header then has the search button and stays on screen, and
+    once the title has scrolled away it shows how far the reader is and a share button. On phones and tablets
+    that takes the place of BM; on desktop only the title, search and share are left, and scrolling up brings
+    the full header back. */
 export function Header({ current, share }: { current?: Page; share?: string }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
@@ -60,8 +62,16 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
     const title = document.querySelector(".post-title");
     const body = document.querySelector(".post-body");
     if (!share || !title || !body) return;
+    const wide = window.matchMedia("(min-width: 900px)");
+    let last = window.scrollY;
+    let up = false;
     const onScroll = () => {
-      const past = title.getBoundingClientRect().bottom < 64;
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 4) {
+        up = y < last;
+        last = y;
+      }
+      const past = title.getBoundingClientRect().bottom < 64 && !(up && wide.matches);
       setScrolled(past);
       if (past) setLang(false);
       const end = body.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
@@ -137,13 +147,15 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
         <a className="logo" onClick={onMenuClick} href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
         </a>
+        {share && <p className="header-title" aria-hidden="true">{share}</p>}
         <nav className="nav" aria-label="Utama">
           {links.map((l) => (
             <a key={l.id} href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>{l.label}</a>
           ))}
         </nav>
         <div className="actions">
-          {search ? (
+          {/* Only on article pages; everywhere else the button is left out */}
+          {share && (search ? (
             <form
               ref={searchForm}
               className="header-search"
@@ -176,7 +188,7 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
             <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => { setMenu(false); setSearch(true); }}>
               <Search size={24} strokeWidth={1.5} aria-hidden="true" />
             </button>
-          )}
+          ))}
           {share && scrolled && !menu && <ShareButton title={share} bar />}
           <div className="lang lang-switch">
             <button ref={langButton} className="lang-btn" type="button" aria-expanded={lang} aria-controls="lang-menu" aria-label="Bahasa: BM" onClick={() => setLang(!lang)}>
