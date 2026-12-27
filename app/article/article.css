@@ -243,9 +243,11 @@
 @media (max-width: 600px) {
   .article-page:has(.post-page) { --post-media: var(--spacing-48); --post-section: var(--spacing-56); }
   .article-page .post-image { aspect-ratio: 16 / 9; }
-  /* Icon only beside the source line; the label stays for screen readers */
-  .article-page .post-meta .share-btn { width: var(--ctl-height); padding-inline: 0; }
-  .article-page .post-meta .share-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The rules close around the source; the share button sits under them */
+  .article-page .post-meta { flex-direction: column; align-items: stretch; gap: var(--spacing-24); padding: 0; border: 0; }
+  .article-page .post-source { padding-block: var(--spacing-16); border-block: var(--border-width) solid var(--color-border); }
+  .article-page .post-meta .share { align-self: flex-start; }
+  .article-page .share-menu { right: auto; left: 0; transform-origin: top left; }
 }
 
 /* ═══ Type roles ═══════════════════════════════════════════════════════════
