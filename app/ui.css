@@ -652,7 +652,6 @@
   appearance: none;
   -webkit-appearance: none;
   padding-right: calc(var(--space-field-x) + var(--size-icon) + var(--space-inline));
-  font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 .ui-scope .ui-select > .ui-icon {
