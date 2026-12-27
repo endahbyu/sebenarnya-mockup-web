@@ -237,6 +237,7 @@
 /* Body: the title's 840 column, 24 between paragraphs, 48 above a heading */
 .article-page .post-body { margin-top: var(--post-media); }
 .article-page .post-body > * { margin: 0; text-wrap: pretty; }
+.article-page .post-body > p { color: var(--color-text-secondary); } /* a step under the title and headings */
 .article-page .post-body > * + * { margin-top: var(--spacing-24); }
 .article-page .post-body > h2 { margin-top: var(--spacing-48); }
 

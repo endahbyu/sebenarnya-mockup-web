@@ -45,7 +45,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <a className="skip" href="#utama">Terus ke kandungan</a>
-      <Header current="article" />
+      <Header current="article" share={article.title} />
       <main id="utama">
         <div className="ui-scope article-page">
           <SmoothScroll />

@@ -651,7 +651,7 @@
   max-width: 36em;
   margin: 0;
   padding-block-start: var(--gap-text);
-  color: var(--color-muted-foreground);
+  color: var(--color-text-secondary);
   text-wrap: pretty;
 }
 

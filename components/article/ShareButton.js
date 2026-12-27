@@ -15,8 +15,8 @@ const TARGETS = [
 
 // "Kongsi" button: uses the phone's share sheet when there is one, otherwise a menu.
 // `href` shares another page (e.g. an article from a card); default is the current page.
-// `compact` draws an icon-only disc for use over a photo.
-export default function ShareButton({ title, href, compact = false, className = '' }) {
+// `compact` draws an icon-only disc for use over a photo; `bar` the icon tile of the site header.
+export default function ShareButton({ title, href = undefined, compact = false, bar = false, className = '' }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [url, setUrl] = useState('');
@@ -60,6 +60,24 @@ export default function ShareButton({ title, href, compact = false, className = 
   };
 
   const fill = (href) => href.replace('{url}', encodeURIComponent(url)).replace('{text}', encodeURIComponent(title));
+
+  if (bar) {
+    return (
+      <div className="lang share-bar" ref={wrapRef}>
+        <button type="button" className="search-btn" aria-label="Kongsi artikel" aria-expanded={open} onClick={share}>
+          <Share2 size={24} strokeWidth={2} aria-hidden="true" />
+        </button>
+        {open && (
+          <ul className="lang-menu">
+            {TARGETS.map((t) => (
+              <li key={t.label}><a href={fill(t.href)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{t.label}</a></li>
+            ))}
+            <li><button type="button" onClick={copy}><span role="status">{copied ? 'Pautan disalin' : 'Salin pautan'}</span></button></li>
+          </ul>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={`share${compact ? ' share--compact' : ''} ${className}`.trim()} ref={wrapRef}>

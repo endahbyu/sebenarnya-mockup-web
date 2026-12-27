@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { asset, page } from "@/lib/asset";
-import { socialLinks } from "@/lib/social-links";
+import ShareButton from "./article/ShareButton";
 import { Icon } from "./Icon";
 
 type Page = "home" | "article" | "about";
@@ -26,15 +26,17 @@ const links: { id: Page; label: string; href: string; children?: { label: string
 /** Order in which the menu's parts rise in. */
 const nth = (d: number) => ({ "--d": d }) as CSSProperties;
 
-export function Header({ current }: { current?: Page }) {
+/** `share`: title of the article being read. On phones and tablets the header then stays on screen,
+    and once the title has scrolled away it shows how far the reader is and swaps BM for a share button. */
+export function Header({ current, share }: { current?: Page; share?: string }) {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState(false);
-  const [sub, setSub] = useState(current === "about");
+  const [scrolled, setScrolled] = useState(false);
+  const progress = useRef<HTMLSpanElement>(null);
   const [search, setSearch] = useState(false);
   const searchButton = useRef<HTMLButtonElement>(null);
   const searchForm = useRef<HTMLFormElement>(null);
   const query = useRef("");
-  const closeButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const langButton = useRef<HTMLButtonElement>(null);
 
@@ -54,6 +56,27 @@ export function Header({ current }: { current?: Page }) {
     };
   }, [lang]);
 
+  useEffect(() => {
+    const title = document.querySelector(".post-title");
+    const body = document.querySelector(".post-body");
+    if (!share || !title || !body) return;
+    const onScroll = () => {
+      const past = title.getBoundingClientRect().bottom < 64;
+      setScrolled(past);
+      if (past) setLang(false);
+      const end = body.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      const read = end > 0 ? Math.min(window.scrollY / end, 1) : 1;
+      if (progress.current) progress.current.style.transform = `scaleX(${read})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [share]);
+
   // The open menu is modal: the page behind it neither scrolls nor takes focus.
   useEffect(() => {
     if (!menu) return;
@@ -65,7 +88,6 @@ export function Header({ current }: { current?: Page }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     page.style.overflow = "hidden";
     behind.forEach((el) => { el.inert = true; });
-    closeButton.current?.focus({ preventScroll: true });
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", close);
     return () => {
@@ -103,9 +125,16 @@ export function Header({ current }: { current?: Page }) {
   const onMenuClick = (e: ReactMouseEvent) => (e.target as Element).closest("a") && setMenu(false);
 
   return (
-    <header className="header" id="atas" data-menu-open={menu || undefined} data-search-open={search || undefined}>
+    <header className="header" id="atas" data-menu-open={menu || undefined} data-search-open={search || undefined} data-share={share ? "" : undefined} data-scrolled={scrolled || undefined}>
       <div className="header-in">
-        <a className="logo" inert={menu} href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
+        <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => setMenu(!menu)}>
+          {menu ? (
+            <X size={24} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+          )}
+        </button>
+        <a className="logo" onClick={onMenuClick} href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
         </a>
         <nav className="nav" aria-label="Utama">
@@ -113,7 +142,7 @@ export function Header({ current }: { current?: Page }) {
             <a key={l.id} href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>{l.label}</a>
           ))}
         </nav>
-        <div className="actions" inert={menu}>
+        <div className="actions">
           {search ? (
             <form
               ref={searchForm}
@@ -144,11 +173,12 @@ export function Header({ current }: { current?: Page }) {
               </button>
             </form>
           ) : (
-            <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => setSearch(true)}>
+            <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => { setMenu(false); setSearch(true); }}>
               <Search size={24} strokeWidth={1.5} aria-hidden="true" />
             </button>
           )}
-          <div className="lang">
+          {share && scrolled && !menu && <ShareButton title={share} bar />}
+          <div className="lang lang-switch">
             <button ref={langButton} className="lang-btn" type="button" aria-expanded={lang} aria-controls="lang-menu" aria-label="Bahasa: BM" onClick={() => setLang(!lang)}>
               BM <Icon name="chevron-down" />
             </button>
@@ -160,47 +190,23 @@ export function Header({ current }: { current?: Page }) {
             </ul>
           </div>
           <a className="btn btn-filled btn-sm" href={page("/submit-claim/")}>Salur Kepada Kami</a>
-          <button ref={menuButton} className="menu-btn" type="button" aria-expanded={menu} aria-controls="menu" aria-label="Menu" onClick={() => setMenu(true)}>
-            <Icon name="menu" />
-          </button>
         </div>
       </div>
+      {share && <div className="header-progress" aria-hidden="true"><span ref={progress} /></div>}
 
-      {/* Phone and tablet menu: grows out of the top-right corner over a scrim, then its parts rise in one by one */}
-      <div className="menu-scrim" onClick={() => setMenu(false)} />
+      {/* Phone and tablet menu: a full screen under the bar, every page in one list */}
       <nav className="menu" id="menu" aria-label="Menu" onClick={onMenuClick}>
-        <button ref={closeButton} className="menu-close" type="button" aria-label="Tutup menu" onClick={() => setMenu(false)}>
-          <X size={16} strokeWidth={1.75} aria-hidden="true" />
-        </button>
         <ul className="menu-links">
-          {links.map((l, i) => (
-            <li key={l.id} className="menu-reveal" style={nth(i)}>
-              <div className="menu-row">
-                <a href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>{l.label}</a>
-                {l.children && (
-                  <button type="button" aria-label={`Pautan ${l.label}`} aria-expanded={sub} aria-controls="menu-sub" onClick={() => setSub(!sub)}>
-                    <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-              {l.children && (
-                <ul id="menu-sub" hidden={!sub}>
-                  {l.children.map((c) => <li key={c.href}><a href={page(c.href)}>{c.label}</a></li>)}
-                </ul>
-              )}
+          {links.flatMap((l) => [{ ...l, sub: false }, ...(l.children ?? []).map((c) => ({ ...c, id: "", sub: true }))]).map((l, i) => (
+            <li key={l.href} className="menu-reveal" style={nth(i)}>
+              <a className={l.sub ? "is-sub" : undefined} href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>
+                {l.label}
+                <ArrowRight size={24} strokeWidth={2} aria-hidden="true" />
+              </a>
             </li>
           ))}
         </ul>
-        <div className="menu-claim menu-reveal" style={nth(links.length)}>
-          <p>Terima mesej yang meragukan?<br />Salurkan kepada kami untuk disemak</p>
-          <a className="btn btn-filled" href={page("/submit-claim/")}>Salur Kepada Kami</a>
-        </div>
-        <div className="menu-social menu-reveal" style={nth(links.length + 1)}>
-          <p>Media sosial kami</p>
-          <ul>
-            {socialLinks.map((s) => <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
-          </ul>
-        </div>
+        <a className="btn btn-filled" href={page("/submit-claim/")}>Salur Kepada Kami</a>
       </nav>
     </header>
   );
