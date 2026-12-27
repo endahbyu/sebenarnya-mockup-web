@@ -180,9 +180,10 @@
 .row.related { --gap-stories: 24px; padding: 0 0 80px; border-top: 0; }
 .row.related .scroller { padding-block: 32px 80px; }
 .row.related .card { width: 400px; }
-.row.related + .cta { padding-top: 0; }
+.row.related + .cta { padding-top: 40px; }
 @media (max-width: 600px) {
   .row.related { padding-bottom: 56px; }
+  .row.related + .cta { padding-top: 0; }
   .row.related .row-head { height: auto; }
   .row.related .row-btns { display: none; } /* swiped by hand; the heading keeps one line */
   .row.related { --gap-stories: 16px; }
