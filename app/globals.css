@@ -383,7 +383,7 @@ h1,h2,h3{font-weight:500}
   .about{padding:var(--section-y) 0}
   .about h2{font-size:24px;line-height:29px;letter-spacing:-.24px}
   .stats dt{font-size:28px;line-height:34px;letter-spacing:-.56px}
-  .about .about-intro p{font-size:15px;line-height:23.25px}
+  .about .about-intro p{font-size:16px;line-height:24px}
   /* phones show the logos only; the heading stays for screen readers and the pause button shows on keyboard focus */
   .sources{position:relative;gap:0;border-bottom:1px solid var(--color-border)}
   .sources-head:not(:focus-within){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
@@ -396,8 +396,8 @@ h1,h2,h3{font-weight:500}
   .wsis-photo{height:260px}
   .wsis-slide:first-child::after{height:auto;inset:0;background:linear-gradient(0deg,#1d1d1fe0 0%,#1d1d1f9e 45%,#1d1d1f4d 70%,#1d1d1f00 100%)}
   .wsis-cap{padding:20px}
-  .wsis-cap-t{font-size:20px;line-height:26px;letter-spacing:-.4px}
-  .wsis-text h2{font-size:20px;line-height:26px}
+  .wsis-cap-t{font-size:20px;line-height:24px;letter-spacing:-.4px}
+  .wsis-text h2{font-size:20px;line-height:24px}
   .thumbs li{flex:1 1 0;width:auto}
 
   .cta-in{height:440px;padding:24px}
