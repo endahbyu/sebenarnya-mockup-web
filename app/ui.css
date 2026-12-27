@@ -818,10 +818,10 @@
 .ui-scope .ui-story--card:has(.ui-story__link:focus-visible) { outline-offset: var(--spacing-8); } /* no inset, so the ring keeps clear of the text */
 .ui-scope .ui-story--card .ui-story__media { height: 280px; }
 /* ds-allow: card photo height from the design */
-.ui-scope .ui-story--card .ui-story__body { gap: var(--spacing-12); }
+.ui-scope .ui-story--card .ui-story__body { gap: var(--spacing-8); }
 .ui-scope .ui-story--card .ui-story__meta { gap: var(--space-inline-tight); }
 .ui-scope .ui-story--card .ui-story__meta > span { white-space: nowrap; }
-.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-card-title); line-height: var(--text-card-title--line-height); font-weight: var(--font-weight-heading); } /* 20px on phones too */
+.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-card-title); line-height: var(--text-card-title--line-height); font-weight: var(--font-weight-regular); } /* 20px on phones too */
 /* row: thumbnail beside the title, verdict and date under it (Figma RelatedCarousel) */
 .ui-scope .ui-story--row { display: grid; grid-template-columns: 184px minmax(0, 1fr); align-items: center; gap: var(--spacing-24); border-radius: var(--radius-card-lg); }
 .ui-scope .ui-story--row:has(.ui-story__link:focus-visible) { outline-offset: var(--spacing-8); }

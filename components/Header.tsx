@@ -77,7 +77,13 @@ export function Header({ current }: { current?: Page }) {
     };
   }, [menu]);
 
-  // The icon turns into a field in place; Escape or a click elsewhere turns it back
+  const dismissSearch = () => {
+    query.current = "";
+    flushSync(() => setSearch(false));
+    searchButton.current?.focus();
+  };
+
+  // The icon turns into a field in place. The X and Escape clear and close it; a click elsewhere only closes it
   useEffect(() => {
     if (!search) return;
     searchForm.current?.querySelector("input")?.focus();
@@ -85,11 +91,7 @@ export function Header({ current }: { current?: Page }) {
       const el = e.target as Element;
       if (el.isConnected && !searchForm.current?.contains(el)) setSearch(false);
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      flushSync(() => setSearch(false));
-      searchButton.current?.focus();
-    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && dismissSearch();
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -113,18 +115,33 @@ export function Header({ current }: { current?: Page }) {
         </nav>
         <div className="actions" inert={menu}>
           {search ? (
-            <form ref={searchForm} className="header-field" role="search" action={page("/article/")} onSubmit={(e) => !query.current.trim() && e.preventDefault()}>
-              <Search size={16} strokeWidth={1.75} aria-hidden="true" />
-              <input
-                name="q"
-                type="text"
-                autoComplete="off"
-                enterKeyHint="search"
-                aria-label="Cari tajuk atau dakwaan"
-                placeholder="Cari tajuk atau dakwaan"
-                defaultValue={query.current}
-                onChange={(e) => { query.current = e.target.value; }}
-              />
+            <form
+              ref={searchForm}
+              className="header-search"
+              role="search"
+              action={page("/article/")}
+              onSubmit={(e) => {
+                if (query.current.trim()) return;
+                e.preventDefault();
+                e.currentTarget.querySelector("input")?.focus();
+              }}
+            >
+              <div className="header-field">
+                <button type="submit" aria-label="Cari"><Search size={16} strokeWidth={1.75} aria-hidden="true" /></button>
+                <input
+                  name="q"
+                  type="text"
+                  autoComplete="off"
+                  enterKeyHint="search"
+                  aria-label="Cari tajuk atau dakwaan"
+                  placeholder="Cari tajuk atau dakwaan"
+                  defaultValue={query.current}
+                  onChange={(e) => { query.current = e.target.value; }}
+                />
+              </div>
+              <button className="search-btn" type="button" aria-label="Tutup carian" onClick={dismissSearch}>
+                <X size={24} strokeWidth={1.5} aria-hidden="true" />
+              </button>
             </form>
           ) : (
             <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => setSearch(true)}>
