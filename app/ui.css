@@ -122,7 +122,7 @@
   --text-display--line-height: var(--leading-heading);
   --text-display--font-weight: var(--font-weight-medium);
   --text-heading-lg: var(--text-28);
-  --text-heading-lg--line-height: calc(43 / 28);
+  --text-heading-lg--line-height: calc(34 / 28);
   --text-heading-lg--font-weight: var(--font-weight-heading);
   --text-heading: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));
   --text-heading--line-height: var(--leading-heading);
