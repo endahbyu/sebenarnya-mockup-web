@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import { asset } from "@/lib/asset";
-import { Icon } from "./Icon";
 
 const logos = [
   { alt: "Kerajaan Malaysia", width: 45.953 },
@@ -18,15 +14,9 @@ const logos = [
 
 /** Agency logos gliding left without end: three equal sets, moved by exactly one set per loop. */
 export function SourceLogos() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className={`sources${paused ? " is-paused" : ""}`}>
-      <div className="sources-head">
-        <h3>Sumber kenyataan rasmi daripada agensi kerajaan</h3>
-        <button type="button" aria-label={paused ? "Gerakkan logo agensi" : "Jeda logo agensi"} onClick={() => setPaused(!paused)}>
-          <Icon name={paused ? "play" : "pause"} />
-        </button>
-      </div>
+    <div className="sources">
+      <h3>Sumber kenyataan rasmi daripada agensi kerajaan</h3>
       <div className="sources-row">
         {[0, 1, 2].map((set) => (
           <ul key={set} aria-hidden={set > 0 || undefined}>
