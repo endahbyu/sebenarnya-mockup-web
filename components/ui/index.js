@@ -3,6 +3,7 @@ export { default as Breadcrumb } from './Breadcrumb';
 export { default as Icon } from './Icon';
 export { default as Button, IconButton } from './Button';
 export { default as Chip } from './Chip';
+export { default as CopyLink } from './CopyLink';
 export { Field, Input, Select, Textarea } from './Field';
 export { default as FileDrop } from './FileDrop';
 export { default as Pagination } from './Pagination';

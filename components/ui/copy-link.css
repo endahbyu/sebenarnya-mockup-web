@@ -1,0 +1,9 @@
+/* CopyLink: used inside and outside .ui-scope, so it leans only on tokens both have */
+.ui-copy-link { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 4px; color: var(--color-foreground); white-space: nowrap; } /* above the story's stretched link */
+.ui-copy-link__btn { position: relative; display: block; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--color-muted-foreground); cursor: pointer; }
+.ui-copy-link__btn::before { content: ""; position: absolute; inset: -12px; } /* 44px touch target, without a taller row */
+.ui-copy-link__btn > svg { display: block; width: 20px; height: 20px; }
+.ui-copy-link__btn:has(.ui-icon) { color: var(--color-foreground); }
+.ui-copy-link__btn:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+@media (hover: hover) { .ui-copy-link__btn:hover { color: var(--color-foreground); } }
+@media (prefers-reduced-motion: no-preference) { .ui-copy-link__btn { transition: color 150ms; } }

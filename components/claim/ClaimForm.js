@@ -47,6 +47,7 @@ export default function ClaimForm() {
   const formHref = href(CLAIM_HREF);
   const dialogRef = useRef(null);
   const pressedOnBackdrop = useRef(false);
+  const prefilled = useRef(''); // the message put in from a search, so a new search may replace it
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
@@ -79,6 +80,12 @@ export default function ClaimForm() {
       if (!link) return;
       e.preventDefault();
       open();
+      // Coming from a search with no result: start the message with what was searched for
+      const text = link.dataset.message?.trim();
+      if (!text) return;
+      const last = prefilled.current;
+      setValues((v) => (!v.message.trim() || v.message === last ? { ...v, message: text } : v));
+      prefilled.current = text;
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

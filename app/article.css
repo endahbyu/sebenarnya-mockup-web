@@ -260,3 +260,35 @@
   .article-page .articles-chips .articles-chips__arrow,
   .article-page .articles-chips.has-overflow .articles-chips__arrow { display: none; }
 }
+
+/* ═══ Search results (?q=): one 840 column, the same as an article ═══ */
+.article-page .articles--search { gap: 0; padding-inline: max(var(--articles-side), (100% - 840px) / 2); } /* ds-allow: the article column */
+.ui-scope.ui-scope.article-page > section.articles.articles--search { padding-block: var(--spacing-64) var(--spacing-40); }
+.article-page .articles-search { position: relative; }
+.article-page .articles-search .ui-input { padding-right: var(--spacing-56); }
+.article-page .articles-search .ui-input::-webkit-search-cancel-button { display: none; }
+.article-page .articles-search .articles-search__clear { position: absolute; top: 50%; right: var(--spacing-2); translate: 0 -50%; }
+.article-page .articles--search .articles-toolbar { flex-wrap: nowrap; margin-top: var(--spacing-24); }
+.article-page .articles--search .articles-chips { flex: 1 1 auto; }
+.article-page .articles--search .articles-range { margin-top: var(--gap-group); }
+.article-page .articles-count { margin: var(--spacing-40) 0 0; color: var(--color-muted-foreground); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-regular); }
+.article-page .articles-list { margin: 0; padding: 0; list-style: none; }
+.article-page .articles-list > li { padding-block: var(--spacing-24); }
+.article-page .articles-list > li + li { border-top: var(--border-width) solid var(--color-border); }
+.article-page .articles--search .articles-empty h1 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-heading); }
+.article-page .articles--search .articles-empty { gap: var(--spacing-12); margin-top: var(--spacing-40); padding-block: var(--spacing-120); flex: 1; justify-content: center; }
+/* one screen high with the header, on any device; longer only when the words need it */
+.ui-scope.article-page > section.articles--search.is-empty { display: flex; flex-direction: column; min-height: calc(100dvh - var(--header-h)); }
+.article-page .articles-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-inline); margin-top: var(--spacing-12); }
+@media (max-width: 600px) {
+  .ui-scope.ui-scope.article-page > section.articles.articles--search { padding-top: var(--spacing-24); }
+  /* date and chips in one row that swipes to the edge of the screen */
+  .article-page .articles--search .articles-toolbar { justify-content: flex-start; gap: var(--gap-inline); margin: var(--spacing-16) calc(var(--articles-side) * -1) 0; padding-inline: var(--articles-side); overflow-x: auto; scrollbar-width: none; }
+  .article-page .articles--search .articles-toolbar::-webkit-scrollbar { display: none; }
+  .article-page .articles--search .articles-select { order: -1; flex: none; }
+  .article-page .articles--search .articles-chips { flex: none; }
+  .article-page .articles--search .articles-chips__bar { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .article-page .articles-count { margin-top: var(--spacing-24); font-size: var(--text-body-sm); }
+}
+/* Nothing found: the message already offers "Salur Kepada Kami", so the banner that repeats it goes */
+.article-page:has(.articles-empty) + .cta { display: none; }

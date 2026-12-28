@@ -48,7 +48,7 @@ export function Search({ items }: { items: SearchItem[] }) {
   const shortHint = t("Cari dakwaan", "Search claims");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1); // the row under the pointer or arrow keys; none until then
   const [moved, setMoved] = useState(false);
   const [placeholder, setPlaceholder] = useState(hint);
   const input = useRef<HTMLInputElement>(null);
@@ -72,7 +72,7 @@ export function Search({ items }: { items: SearchItem[] }) {
   const type = (text: string) => {
     setOpen(true);
     setQuery(text);
-    setActive(0);
+    setActive(-1);
     setMoved(false);
   };
 
@@ -91,13 +91,15 @@ export function Search({ items }: { items: SearchItem[] }) {
     e.preventDefault();
     if (!open) return setOpen(true);
     setMoved(true);
-    setActive((active + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
+    const down = e.key === "ArrowDown";
+    setActive(active < 0 ? (down ? 0 : options.length - 1) : (active + (down ? 1 : -1) + options.length) % options.length);
   };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!query.trim() && !moved) return choose();
-    choose(options[active]);
+    if (moved && options[active]) return choose(options[active]);
+    if (!query.trim()) return choose();
+    window.location.assign(href(resultsHref(query))); // Enter and "Semak" always open the results
   };
 
   return (
@@ -118,7 +120,7 @@ export function Search({ items }: { items: SearchItem[] }) {
             aria-expanded={open && options.length > 0}
             aria-controls="q-list"
             aria-autocomplete="list"
-            aria-activedescendant={open && options.length ? `opt-${active}` : undefined}
+            aria-activedescendant={open && options[active] ? `opt-${active}` : undefined}
             aria-label={hint}
             placeholder={placeholder}
             value={query}

@@ -790,7 +790,7 @@
 @media (hover: hover) and (pointer: fine) { .ui-scope .ui-breadcrumb__link:hover { color: var(--color-foreground); text-decoration: underline; text-underline-offset: .2em; } }
 /* ── Story card — card · lead · row ──────────────────────────────────────── */
 .ui-scope .ui-story { position: relative; display: flex; flex-direction: column; gap: var(--gap-text); min-width: 0; border-radius: var(--radius-card); transition: scale var(--duration-fast) var(--ease-out); }
-.ui-scope .ui-story:active { scale: var(--press-scale); }
+.ui-scope .ui-story:active:not(:has(.ui-copy-link:active)) { scale: var(--press-scale); }
 .ui-scope .ui-story:has(.ui-story__link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .ui-scope .ui-story__link { color: inherit; text-decoration: none; }
 .ui-scope .ui-story__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
@@ -846,3 +846,17 @@
   .ui-scope .ui-story:hover .ui-story__media > img { transform: scale(1.03); } /* ds-allow: photo eases in */
 }
 @media (prefers-reduced-motion: reduce) { .ui-scope .ui-story:active { scale: none; } }
+
+/* StoryCard result: one search result */
+.ui-scope .ui-story--result { display: grid; grid-template-columns: 306px minmax(0, 1fr); align-items: start; gap: var(--spacing-24); } /* ds-allow: photo width from blog.google's results */
+.ui-scope .ui-story--result:has(.ui-story__link:focus-visible) { outline-offset: var(--spacing-8); }
+.ui-scope .ui-story--result .ui-story__media { aspect-ratio: 3 / 2; }
+.ui-scope .ui-story--result .ui-story__meta { gap: var(--space-inline-tight); }
+.ui-scope .ui-story--result .ui-story__title { font-size: var(--text-heading); line-height: calc(32 / 24); }
+.ui-scope .ui-story--result .ui-story__agency { margin: 0; color: var(--color-muted-foreground); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
+/* phones: words only, so the verdict and title lead */
+@media (max-width: 600px) {
+  .ui-scope .ui-story--result { grid-template-columns: minmax(0, 1fr); }
+  .ui-scope .ui-story--result .ui-story__media { display: none; }
+  .ui-scope .ui-story--result .ui-story__title { line-height: calc(28 / 20); }
+}

@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { Button, Chip, IconButton, Input, Pagination, Select } from '@/components/ui';
 import { articlesFor, statusFor } from '@/lib/articles';
+import { keywords, normalize } from '@/lib/keywords';
 import { matchesQuery } from '@/lib/searchArticles';
 import { useLang } from '@/lib/useLang';
 import ArticleCard from './ArticleCard';
@@ -45,28 +46,34 @@ function dateBounds(range, from, to) {
 
 function filterArticles(lang, query, category, range, from, to) {
   const { min, max } = dateBounds(range, from, to);
+  const words = keywords(query);
+  const has = (text) => words.every((w) => normalize(text).includes(w));
+  // 2: in the title, 1: in the text, 0: only in the photo description, agency or category
+  const rank = (a) => (has(a.title) ? 2 : has(`${a.title} ${a.lead}`) ? 1 : 0);
   return articlesFor(lang)
     .filter((a) => matchesQuery(a, query, lang))
     .filter((a) => category === 'all' || a.status === category || a.categories.includes(category))
     .filter((a) => (!min || a.date >= min) && (!max || a.date <= max))
-    .sort((a, b) => b.date.localeCompare(a.date)); // newest first
+    // best match first, then newest first
+    .sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date));
 }
 
 /**
  * Artikel page.
  * Hero: title on the left, lead on the right.
  * Filters: category chips on the left; date range and search on the right.
- *   A keyword from the Utama search (?q=) fills the search field.
+ * Search results (?q=, or Enter in the search field): the search box on top, then a list, best match first.
  * Results: a 3-column card grid, 12 per page, with pagination under it.
  */
 export default function Articles() {
-  const { lang, t } = useLang();
+  const { lang, t, href } = useLang();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [range, setRange] = useState('all');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [page, setPage] = useState(1);
+  const [searching, setSearching] = useState(false);
   const [ready, setReady] = useState(false); // URL state (?q=, ?page=) has been read
   const gridRef = useRef(null);
 
@@ -91,7 +98,7 @@ export default function Articles() {
     const observer = new ResizeObserver(updateScroll);
     observer.observe(barRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [searching]);
 
   // Keyword from the hero search (/article?q=...) and the page (?page=2), so a page can be shared or reloaded
   const restored = useRef(false);
@@ -99,7 +106,7 @@ export default function Articles() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q');
-    if (q) setQuery(q);
+    if (q) { setQuery(q); setSearching(true); }
     const n = parseInt(params.get('page'), 10);
     if (n > 1) setPage(n);
     // ?jenis=palsu from Utama's "Lihat lagi": open with that kind of check selected
@@ -153,13 +160,141 @@ export default function Articles() {
   };
   const chips = CHIP_IDS.map((id) => ({ id, label: statusFor(lang)[id].label }));
 
-  const reset = () => {
-    changeQuery('');
+  const resetFilters = () => {
     setCategory('all');
     setRange('all');
     setFrom('');
     setTo('');
   };
+
+  const reset = () => {
+    changeQuery('');
+    resetFilters();
+  };
+
+  // Out of the results, back to the page with every article
+  const showAll = () => {
+    reset();
+    setSearching(false);
+    scrollPage(0, { immediate: true });
+  };
+
+  // Enter in the page's own search field opens the results, like every other search field
+  const searchRef = useRef(null);
+  const openResults = (e) => {
+    if (e.key !== 'Enter' || !query.trim()) return;
+    setSearching(true);
+    requestAnimationFrame(() => searchRef.current?.querySelector('input').focus());
+  };
+
+  const term = query.trim();
+  if (searching) {
+    const filtered = category !== 'all' || range !== 'all';
+    const others = filtered ? filterArticles(lang, query, 'all', 'all', '', '').length : 0; // found, but hidden by the filters
+    return (
+      <section className={`articles articles--search${list.length ? '' : ' is-empty'}`}>
+        <div className="articles-search" ref={searchRef}>
+          <Input
+            size="lg"
+            type="search"
+            icon={Search}
+            aria-label={t('Cari artikel', 'Search articles')}
+            placeholder={t('Cari tajuk, dakwaan atau agensi', 'Search titles, claims or agencies')}
+            autoComplete="off"
+            enterKeyHint="search"
+            value={query}
+            onChange={(e) => changeQuery(e.target.value)}
+          />
+          {query && <IconButton icon={X} variant="ghost" label={t('Padam carian', 'Clear search')} className="articles-search__clear" onClick={(e) => { changeQuery(''); searchRef.current.querySelector('input').focus(); }} />}
+        </div>
+        <div className="articles-toolbar">
+          {/* Category chips: one line, scrolls sideways with the arrows when it overflows */}
+          <div className={`articles-chips${scroll.overflow ? ' has-overflow' : ''}`}>
+            <IconButton
+              icon={ChevronLeft}
+              label={t('Kategori sebelumnya', 'Previous category')}
+              className="articles-chips__arrow"
+              disabled={!scroll.prev}
+              onClick={() => scrollBar(-1)}
+            />
+
+            <div
+              className={`articles-chips__bar${scroll.prev ? ' fade-start' : ''}${scroll.next ? ' fade-end' : ''}`}
+              ref={barRef}
+              role="toolbar"
+              aria-label={t('Tapis mengikut kategori', 'Filter by category')}
+              onScroll={updateScroll}
+            >
+              {[{ id: 'all', label: t('Semua', 'All') }, ...chips].map((c) => (
+                <Chip
+                  key={c.id}
+                  pressed={category === c.id}
+                  onClick={(e) => {
+                    setCategory(c.id);
+                    e.currentTarget.scrollIntoView({ behavior: smoothOrInstant(), block: 'nearest', inline: 'nearest' });
+                  }}
+                >
+                  {c.label}
+                </Chip>
+              ))}
+            </div>
+
+            <IconButton
+              icon={ChevronRight}
+              label={t('Kategori seterusnya', 'Next category')}
+              className="articles-chips__arrow"
+              disabled={!scroll.next}
+              onClick={() => scrollBar(1)}
+            />
+          </div>
+
+            <Select pill aria-label={t('Tapis mengikut tarikh', 'Filter by date')} value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
+              {DATE_OPTIONS.map((o) => (
+                <option key={o.id} value={o.id}>{t(...o.label)}</option>
+              ))}
+            </Select>
+
+        </div>
+        {range === 'custom' && (
+          <div className="articles-range">
+            <label className="ui-field">
+              <span className="ui-label">{t('Dari', 'From')}</span>
+              <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+            </label>
+            <label className="ui-field">
+              <span className="ui-label">{t('Hingga', 'To')}</span>
+              <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+            </label>
+          </div>
+        )}
+
+        {list.length > 0 && (
+          <h1 className="articles-count" aria-live="polite">
+            {t(`${list.length} artikel`, `${list.length} ${list.length === 1 ? 'article' : 'articles'}`)}{term && t(` untuk “${term}”`, ` for “${term}”`)}
+          </h1>
+        )}
+        {list.length > 0 ? (
+          <div ref={gridRef}>
+            <ul className="articles-list">
+              {shown.map((a) => <li key={a.slug}><ArticleCard article={a} variant="result" headingLevel={2} /></li>)}
+            </ul>
+            <Pagination page={current} pageCount={pageCount} onPageChange={goTo} label={t('Halaman artikel', 'Article pages')} className="articles-pagination" />
+          </div>
+        ) : (
+          <div className="articles-empty" role="status">
+            <h1>{term ? t(`Tiada artikel untuk “${term}”`, `No articles for “${term}”`) : t('Tiada artikel untuk tapisan ini', 'No articles for these filters')}</h1>
+            <p>{others > 0
+              ? t(`Ada ${others} artikel tanpa tapisan.`, others === 1 ? 'There is 1 article without the filters.' : `There are ${others} articles without the filters.`)
+              : t('Kami belum ada semakan untuk dakwaan ini. Salurkan kepada kami untuk disemak.', 'We have no check for this claim yet. Send it to us to be checked.')}</p>
+            <div className="articles-empty__actions">
+              <Button href={href('/submit-claim/')} data-message={term}>{t('Salur Kepada Kami', 'Report a Claim')}</Button>
+              <Button variant="outline" onClick={others > 0 ? resetFilters : showAll}>{others > 0 ? t('Set semula tapisan', 'Reset filters') : t('Lihat semua artikel', 'See all articles')}</Button>
+            </div>
+          </div>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section className="articles">
@@ -235,6 +370,7 @@ export default function Articles() {
               enterKeyHint="search"
               value={query}
               onChange={(e) => changeQuery(e.target.value)}
+              onKeyDown={openResults}
             />
           </div>
         </div>
