@@ -65,7 +65,7 @@ export function Wsis() {
         </div>
         <div className="wsis-text">
           <p className="small">WSIS Prizes 2026, Geneva</p>
-          <h2 id="wsis-h">Sebenarnya.my diiktiraf di WSIS Prizes 2026</h2>
+          <h2 id="wsis-h">Sebenarnya.my diiktiraf <br />di WSIS Prizes 2026</h2>
           <p>Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, dinamakan <strong>Champion Project di WSIS Prizes 2026</strong> bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.</p>
           <p>Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui maklumat sahih, semakan fakta yang berwibawa dan kerjasama dengan agensi kerajaan.</p>
           <ul className="thumbs" ref={thumbs} aria-label="Galeri">
