@@ -663,9 +663,15 @@
 .about-page .logo-card { display: flex; flex-direction: column; gap: var(--spacing-24); min-width: 0; padding: var(--pad-card); border-radius: var(--radius-card-lg); background: var(--color-muted); }
 .about-page .logo-card__preview { display: grid; place-items: center; height: 176px; } /* ds-allow: preview height from the design */
 .about-page .logo-card__preview img { display: block; width: auto; max-width: min(100%, 300px); height: auto; max-height: 90px; mix-blend-mode: multiply; } /* ds-allow: file box from the design; multiply drops the white ground of the PNGs */
-.about-page .logo-card__download { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--pad-card-sm); border-radius: var(--radius-card); background: var(--color-card); }
+.about-page .logo-card__download { container: logo-download / inline-size; display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--pad-card-sm); border-radius: var(--radius-card); background: var(--color-card); }
 .about-page .logo-card__title { width: auto; margin: 0; font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: var(--text-label--font-weight); }
-.about-page .logo-card__formats { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
+/* PNG, SVG and JPEG always share one line: on a narrow card they tighten their padding instead of wrapping */
+.about-page .logo-card__formats { display: flex; gap: var(--gap-inline); }
+@container logo-download (max-width: 277px) { .about-page .logo-card__formats .ui-btn { --btn-px: var(--spacing-8); } }
+@container logo-download (max-width: 225px) {
+  .about-page .logo-card__formats { gap: var(--spacing-4); }
+  .about-page .logo-card__formats .ui-btn { --btn-px: var(--spacing-6); gap: var(--spacing-4); }
+}
 /* Logo terms of use (demo copy until MCMC provides the official text) */
 .about-page .logo-terms { display: flex; flex-direction: column; gap: var(--gap-text); min-width: 0; padding: var(--pad-card); color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
 .about-page .logo-terms p { margin: 0; text-wrap: pretty; }
