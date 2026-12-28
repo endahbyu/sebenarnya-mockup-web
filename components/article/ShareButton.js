@@ -7,8 +7,7 @@ import { Button, IconButton } from '@/components/ui';
 
 const brand = (id) => socialLinks.find((l) => l.id === id).icon;
 
-// Share links; {url} and {text} are filled in when the menu opens.
-// Instagram has no share link for the web: `copies` copies the article's link, then the site opens to paste it in
+// Share links; {url} and {text} are filled in when the menu opens
 const TARGETS = [
   {
     label: 'WhatsApp',
@@ -17,7 +16,11 @@ const TARGETS = [
   },
   { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u={url}', icon: brand('facebook') },
   { label: 'X', href: 'https://twitter.com/intent/tweet?text={text}&url={url}', icon: brand('x') },
-  { label: 'Instagram', href: 'https://www.instagram.com/', icon: brand('instagram'), copies: true },
+  {
+    label: 'Telegram',
+    href: 'https://t.me/share/url?url={url}&text={text}',
+    icon: 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',
+  },
 ];
 
 // "Kongsi" button and its menu (UI Library: ShareMenu). The device's own share sheet is never used,
@@ -26,7 +29,7 @@ const TARGETS = [
 // `compact` draws an icon-only disc for use over a photo; `bar` the icon tile of the site header.
 export default function ShareButton({ title, href = undefined, compact = false, bar = false, className = '' }) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(''); // label of the row that copied the link
+  const [copied, setCopied] = useState(false);
   const [url, setUrl] = useState('');
   const wrapRef = useRef(null);
 
@@ -45,27 +48,20 @@ export default function ShareButton({ title, href = undefined, compact = false, 
 
   const share = () => {
     setUrl(href ? new URL(href, window.location.href).href : window.location.href);
-    setCopied('');
+    setCopied(false);
     setOpen((o) => !o);
   };
 
-  const copy = async (label) => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(label);
+      setCopied(true);
     } catch {
       window.prompt('Salin pautan ini:', url);
     }
   };
 
   const fill = (href) => href.replace('{url}', encodeURIComponent(url)).replace('{text}', encodeURIComponent(title));
-
-  const row = (label, icon) => (
-    <>
-      {copied === label ? <Check size={20} strokeWidth={2} aria-hidden="true" /> : icon}
-      {copied === label ? 'Pautan disalin' : label}
-    </>
-  );
 
   const menu = open && (
     <div className="share-panel">
@@ -75,13 +71,15 @@ export default function ShareButton({ title, href = undefined, compact = false, 
           href={fill(t.href)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => (t.copies ? copy(t.label) : setOpen(false))}
+          onClick={() => setOpen(false)}
         >
-          {row(t.label, <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={t.icon} /></svg>)}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={t.icon} /></svg>
+          {t.label}
         </a>
       ))}
-      <button type="button" onClick={() => copy('Salin pautan')}>
-        {row('Salin pautan', <LinkIcon size={20} strokeWidth={2} aria-hidden="true" />)}
+      <button type="button" onClick={copy}>
+        {copied ? <Check size={20} strokeWidth={2} aria-hidden="true" /> : <LinkIcon size={20} strokeWidth={2} aria-hidden="true" />}
+        {copied ? 'Pautan disalin' : 'Salin pautan'}
       </button>
       <span className="sr-only" role="status">{copied && 'Pautan disalin'}</span>
     </div>
