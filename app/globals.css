@@ -145,7 +145,7 @@ h1,h2,h3{font-weight:500}
    page gutter, with the end of the previous one showing before it */
 .featured{padding-block:64px 40px}
 .featured-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-inline:calc(var(--gutter) + 24px)}
-.featured-head h2{font-size:28px;line-height:33.6px;letter-spacing:-.01em}
+.featured-head h2{font-size:36px;line-height:43px}
 .featured-strip{display:flex;margin-top:32px;border-block:1px solid var(--color-border);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
 .featured-strip::-webkit-scrollbar{display:none}
 .featured-strip li{flex:none;width:300px;border-left:1px solid var(--color-border);scroll-snap-align:start}
@@ -374,8 +374,8 @@ h1,h2,h3{font-weight:500}
 
   /* the text of the first card starts on the gutter, its line just outside the strip */
   .featured{padding-block:64px 32px}
-  .featured-head{align-items:center;padding-inline:var(--page-x)}
-  .featured-head h2{font-size:20px;line-height:28px;letter-spacing:0}
+  .featured-head{align-items:center;gap:8px;padding-inline:var(--page-x)}
+  .featured-head h2{font-size:24px;line-height:29px}
   .featured-strip{margin:20px 0 0 var(--page-x);scroll-padding-inline:0}
   .featured-strip li{width:280px;scroll-margin-left:-21px}
   .featured-strip a{padding:24px 20px 28px}
@@ -419,7 +419,7 @@ h1,h2,h3{font-weight:500}
   .cta-in{height:440px;padding:24px}
   .cta-text{max-width:295px}
 
-  .footer-in{gap:32px;padding-block:32px}
+  .footer-in{gap:32px;padding-block:40px 32px}
   .footer-top{gap:32px}
   .footer-lead{font-size:18px;line-height:22px;white-space:normal}
   .footer-lead br{display:none}
