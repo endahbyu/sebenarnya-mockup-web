@@ -121,8 +121,8 @@
   --text-display: clamp(var(--text-32), 25.37px + 1.768vw, var(--text-48));
   --text-display--line-height: var(--leading-heading);
   --text-display--font-weight: var(--font-weight-medium);
-  --text-heading-lg: clamp(var(--text-28), 24.69px + 0.884vw, var(--text-36));
-  --text-heading-lg--line-height: var(--leading-heading);
+  --text-heading-lg: var(--text-28);
+  --text-heading-lg--line-height: calc(43 / 28);
   --text-heading-lg--font-weight: var(--font-weight-heading);
   --text-heading: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));
   --text-heading--line-height: var(--leading-heading);
@@ -228,6 +228,7 @@
     --text-display: var(--text-28);
     --text-display--line-height: calc(32 / 28);
     --text-heading-lg: var(--text-24);
+    --text-heading-lg--line-height: var(--leading-heading);
     --text-stat: var(--text-28);
     --text-card-title: var(--text-16);
     --text-card-title--line-height: 1.5;
@@ -829,7 +830,7 @@
 .ui-scope .ui-story--card .ui-story__body { gap: var(--spacing-8); }
 .ui-scope .ui-story--card .ui-story__meta { gap: var(--space-inline-tight); }
 .ui-scope .ui-story--card .ui-story__meta > span { white-space: nowrap; }
-.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-card-title); line-height: var(--text-card-title--line-height); font-weight: var(--font-weight-regular); } /* 20px on phones too */
+.ui-scope .ui-story--card .ui-story__title { font-size: var(--text-card-title); line-height: var(--text-card-title--line-height); font-weight: var(--font-weight-medium); } /* 20px on phones too */
 /* row: thumbnail beside the title, verdict and date under it (Figma RelatedCarousel) */
 .ui-scope .ui-story--row { display: grid; grid-template-columns: 184px minmax(0, 1fr); align-items: center; gap: var(--spacing-24); border-radius: var(--radius-card-lg); }
 .ui-scope .ui-story--row:has(.ui-story__link:focus-visible) { outline-offset: var(--spacing-8); }
