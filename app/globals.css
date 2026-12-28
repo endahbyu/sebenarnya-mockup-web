@@ -285,7 +285,7 @@ h1,h2,h3{font-weight:500}
 .cta-in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000000b3,#0000001a)}
 .cta-text,.cta-in .btn{position:relative;z-index:2}
 .cta-text{display:grid;gap:16px;width:100%;max-width:380px;color:var(--color-text-secondary-inverse)}
-.cta h2{font-size:48px;line-height:58px;color:#fff}
+.cta h2{font-size:36px;line-height:43px;color:#fff}
 .cta .btn{color:var(--color-foreground)}
 .cta .btn:focus-visible{outline-color:#fff}
 
@@ -363,7 +363,7 @@ h1,h2,h3{font-weight:500}
   .verdict,.featured-v{font-size:12px;line-height:18px}
   .card h3,.featured-strip h3{font-size:16px;line-height:24px}
   .menu-links a{font-size:18px}
-  .row-head h2,.cta h2{font-size:24px;line-height:29px}
+  .row-head h2{font-size:24px;line-height:29px}
 
   .intro{--search-room:179px;height:600px;margin-top:8px}
   #q-list li{height:44px}
@@ -417,6 +417,7 @@ h1,h2,h3{font-weight:500}
   .thumbs li{flex:1 1 0;width:auto}
 
   .cta-in{height:440px;padding:24px}
+  .cta h2{font-size:20px;line-height:24px}
   .cta-text{max-width:295px}
 
   .footer-in{gap:32px;padding-block:40px 32px}

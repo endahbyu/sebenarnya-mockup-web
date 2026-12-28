@@ -183,10 +183,8 @@
 /* Same-verdict strip (components/ArticleRow.tsx): same cards and gap as Utama, and no line above it */
 .row.related { padding: 0 0 80px; border-top: 0; }
 .row.related .scroller { padding-block: 32px 80px; }
-.row.related + .cta { padding-top: 40px; }
 @media (max-width: 600px) {
   .row.related { padding-bottom: 56px; }
-  .row.related + .cta { padding-top: 0; }
   .row.related .row-head { height: auto; }
   .row.related .row-btns { display: none; } /* swiped by hand; the heading keeps one line */
   .row.related .scroller { padding-block: 24px; }

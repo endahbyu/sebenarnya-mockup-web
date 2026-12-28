@@ -6,7 +6,7 @@ export function CtaBanner() {
       <div className="cta-in">
         <img src={asset("img/cta.jpg")} alt="" loading="lazy" />
         <div className="cta-text">
-          <h2 id="cta-h">Tidak pasti?<br />Jangan kongsi.</h2>
+          <h2 id="cta-h">Tidak pasti <br />Jangan kongsi</h2>
           <p>Ragu dengan sesuatu mesej? Hantar kepada kami dan kami semak dengan agensi berkaitan.</p>
         </div>
         <a className="btn btn-white" href={page("/submit-claim/")}>Salur Kepada Kami</a>

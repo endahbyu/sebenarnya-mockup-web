@@ -720,6 +720,3 @@
 
 /* Tablets and phones: the About hero keeps title + "Ikuti kami" only (AIFA cards above 1100) */
 @media (max-width: 1100px) { .about-page .about-hero-aifa { display: none; } }
-
-/* The strip above closes with its own space, so the call to action sits a little closer (Figma: 40) */
-@media (min-width: 901px) { .about-page ~ .cta { padding-top: 40px; } }
