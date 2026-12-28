@@ -103,9 +103,14 @@
    40 above/below, so the photos get the width.
    Each cell draws its right and bottom line; the wrapper clips the outer edge so lines only sit
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
-/* Artikel (Figma 23-721): 32 under the toolbar, cards 24 apart and 40 between rows */
+/* Artikel (Figma 23-721): 32 under the toolbar, cards 48 apart both ways, the same as the strips on Utama */
 .article-page .articles-results { margin-top: calc(var(--spacing-32) - var(--gap-block)); }
-.article-page .articles-results .articles-grid { --articles-gap: var(--gap-cards); row-gap: var(--spacing-40); }
+.article-page .articles-results .articles-grid { --articles-gap: var(--spacing-48); row-gap: var(--spacing-48); }
+@media (max-width: 900px) { .article-page .articles-results .articles-grid { --articles-gap: var(--spacing-24); } }
+@media (max-width: 600px) {
+  .article-page .articles-results .articles-grid { row-gap: var(--spacing-40); }
+  .article-page .articles-pagination.articles-pagination { margin-top: var(--spacing-40); }
+}
 .article-page .articles-grid {
   /* three equal columns, white space between them and more between rows; a card is at most 462 wide,
      so the row stops growing past three of them */
@@ -175,17 +180,15 @@
 }
 .ui-scope.ui-scope.article-page > .post-page.post-page { padding-block: var(--post-top) 0; }
 .article-page:has(.post-page) { padding-bottom: var(--post-section); }
-/* Same-verdict strip (components/ArticleRow.tsx): tighter than on Utama, and no line above it */
-.row.related { --gap-stories: 24px; padding: 0 0 80px; border-top: 0; }
+/* Same-verdict strip (components/ArticleRow.tsx): same cards and gap as Utama, and no line above it */
+.row.related { padding: 0 0 80px; border-top: 0; }
 .row.related .scroller { padding-block: 32px 80px; }
-.row.related .card { width: 400px; }
 .row.related + .cta { padding-top: 40px; }
 @media (max-width: 600px) {
   .row.related { padding-bottom: 56px; }
   .row.related + .cta { padding-top: 0; }
   .row.related .row-head { height: auto; }
   .row.related .row-btns { display: none; } /* swiped by hand; the heading keeps one line */
-  .row.related { --gap-stories: 16px; }
   .row.related .scroller { padding-block: 24px; }
   .row.related .card { width: 288px; }
 }

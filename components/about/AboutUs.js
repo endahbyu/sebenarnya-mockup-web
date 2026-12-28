@@ -1,17 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Plus, X } from 'lucide-react';
-import { Badge, Icon, IconButton } from '@/components/ui';
+import { Minus, Plus, X } from 'lucide-react';
+import { Badge, Button, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/about/LogoKit';
 import CountUp from '@/components/about/CountUp';
 import { scrollPage } from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/about/process-figure/figure';
 
-// One camera group around the whole drawing: on phones it frames the active station and pans
-// along the trace to the next one (app/global.css › .pf-cam). Desktop leaves it untransformed.
-const PROCESS_ART = PROCESS_SVG.replace(/(<svg[^>]*>)/, '$1<g class="pf-cam">').replace(/<\/svg>\s*$/, '</g></svg>');
 import { aboutHero as hero, aboutIntro as intro, aboutNews, aboutProcess as process, aboutRoles as roles, socialLinks } from '@/lib/about-content';
 import { img, imgUrl } from '@/lib/img';
 
@@ -281,13 +278,12 @@ function Intro({ handoff: { refs, on } }) {
 
 // Bagaimana kami menyemak fakta: the head, then a pinned panel. On the left an isometric scene
 // (tools/process-figure/build.mjs): six objects on one circuit trace, one per stage.
-// On the right the six stages; the active one is in ink with a red bar and its text open. The
+// On the right the six stages; the active one is in ink with its text open. The
 // scroll track is six steps long: scrolling through it moves the active stage, the trace draws to
-// that object and its motion plays once. A stage scrolls straight to it; on phones a line on the card's bottom edge shows how far through.
+// that object and its motion plays once. A stage scrolls straight to it.
 // Everything reads without JS: the first stage is active and all texts are in the DOM.
 function Process() {
   const trackRef = useRef(null);
-  const barRef = useRef(null);
   const [step, setStep] = useState(1);
   const n = process.steps.length;
 
@@ -301,7 +297,6 @@ function Process() {
       const travel = Math.max(1, box.height - window.innerHeight);
       const p = Math.min(0.9999, Math.max(0, -box.top / travel));
       setStep(Math.floor(p * n) + 1);
-      barRef.current?.style.setProperty('scale', `${p} 1`);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     // loops run only while the panel is on screen
@@ -346,9 +341,7 @@ function Process() {
           <div className="process-panel">
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
-            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_ART }} />
-            {/* Phones: how far through the six stages, on the card's bottom edge (global.css) */}
-            <div className="process-figure__progress" aria-hidden="true"><div ref={barRef} className="process-figure__bar" /></div>
+            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
           </figure>
 
           <div className="process-side">
@@ -372,70 +365,97 @@ function Process() {
   );
 }
 
-// Peranan Sebenarnya.my (Figma 51-14357): an accordion list, one role open at a time.
-// The open row shows its photo, title and text; closed rows show /0n and the title. With a mouse,
-// pointing at a row opens it (and it stays open when the pointer leaves); click, Enter or Space
-// open it too, so touch and keyboard get the same result. Each title is a real button with
-// aria-expanded, and closed text is hidden from readers. The motion is CSS: the photo slot widens
-// while the row grows, the number fades back in after the photo has gone, the round button flips.
+// Peranan Sebenarnya.my (Figma 28-1120): an accordion, one role open at a time with its photo and
+// text. With a mouse, pointing at a row opens it (and it stays open when the pointer leaves); click,
+// Enter or Space open it too, so touch and keyboard get the same result.
 function Roles() {
   const [open, setOpen] = useState(0);
-  const finePointer = (e) => e.pointerType === 'mouse';
 
   return (
     <section className="about-roles" aria-labelledby="about-roles-title">
       <h2 className="about-title roles-title" id="about-roles-title">{roles.title}</h2>
 
-      <ol className="roles-list">
+      <ul className="roles-list">
         {roles.cards.map((c, i) => {
           const isOpen = open === i;
           return (
-            <li
-              key={c.title}
-              className="role"
-              data-open={isOpen || undefined}
-              onPointerEnter={(e) => finePointer(e) && setOpen(i)}
-            >
-              <span className="role__num" aria-hidden="true">/{String(i + 1).padStart(2, '0')}</span>
-              <span className="role__media" aria-hidden={!isOpen || undefined}>
-                <img {...img(c.image, '(max-width: 900px) 100vw, 400px')} alt={c.alt} loading="lazy" draggable="false" />
-              </span>
+            <li key={c.title} className="role" data-open={isOpen || undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}>
               <h3 className="role__title">
-                <button
-                  type="button"
-                  className="role__trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={`role-text-${i}`}
-                  onClick={() => setOpen(i)}
-                >
-                  {c.title}
+                <button type="button" className="role__trigger" aria-expanded={isOpen} aria-controls={`role-text-${i}`} onClick={() => setOpen(i)}>
+                  <span>{c.title}</span>
+                  <Icon icon={isOpen ? Minus : Plus} size="md" />
                 </button>
               </h3>
-              <div className="role__body" id={`role-text-${i}`} aria-hidden={!isOpen || undefined}>
+              <div className="role__panel" id={`role-text-${i}`}>
                 <div>
-                  <p>{c.text}</p>
+                  <div className="role__content">
+                    <img {...img(c.image, '(max-width: 600px) 100vw, 313px')} alt={c.alt} loading="lazy" draggable="false" />
+                    <p>{c.text}</p>
+                  </div>
                 </div>
               </div>
-              <span className="role__icon" aria-hidden="true">
-                <Icon icon={Plus} size="md" />
-              </span>
             </li>
           );
         })}
-      </ol>
+      </ul>
     </section>
   );
 }
 
-// Berita dan Galeri: two rows of news and gallery photos drifting in opposite directions (top row
-// left, bottom row right). Each row renders its cards twice so the loop is seamless; the copy is
-// hidden from assistive tech and skipped by Tab. Hover pauses it. With reduced motion the rows stop
-// and scroll by hand instead. Every card is a button that opens its photo in the shared modal
-// (image only; Esc, the close button or the backdrop closes it, focus returns to the card).
-function NewsMarquee({ rows }) {
+// Berita dan Galeri: photos in columns, each going to the shortest column so far, so a new batch
+// never moves the ones already shown. 4 columns, 3 up to 1280, 2 up to 900. Shows 12 (8 on phones);
+// "Tunjuk lagi" adds the rest and goes away. Every photo opens in the shared modal (image only; Esc,
+// the close button or the backdrop closes it, focus returns to the photo).
+const ratio = (p) => {
+  const { width = 4, height = 3 } = img(p.image);
+  return height / width;
+};
+function intoColumns(photos, n) {
+  const cols = Array.from({ length: n }, () => ({ h: 0, items: [] }));
+  photos.forEach((p, i) => {
+    const col = cols.reduce((a, b) => (b.h < a.h - 0.001 ? b : a));
+    col.items.push({ ...p, i });
+    col.h += ratio(p) + 0.08; // 0.08 = the 24 gap against a 294 column
+  });
+  return cols;
+}
+
+function Gallery({ photos, more }) {
+  const rootRef = useRef(null);
   const dialogRef = useRef(null);
+  const [cols, setCols] = useState(4);
+  const [first, setFirst] = useState(12);
+  const [all, setAll] = useState(false);
+  const [armed, setArmed] = useState(false); // photos are only hidden once JS runs
+  const [inView, setInView] = useState(false);
   const [selected, setSelected] = useState(null);
 
+  useEffect(() => {
+    const fit = () => {
+      const w = window.innerWidth;
+      setCols(w <= 900 ? 2 : w <= 1280 ? 3 : 4);
+      setFirst(w <= 600 ? 8 : 12);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    setArmed(true);
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setInView(true);
+      seen.disconnect();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    seen.observe(rootRef.current);
+    return () => {
+      window.removeEventListener('resize', fit);
+      seen.disconnect();
+    };
+  }, []);
+
+  const showAll = () => {
+    setAll(true);
+    // the button goes away: keep the keyboard on the first new photo
+    requestAnimationFrame(() => rootRef.current?.querySelector(`[data-photo="${first}"]`)?.focus({ preventScroll: true }));
+  };
   const open = (item) => {
     setSelected(item);
     dialogRef.current?.showModal();
@@ -447,36 +467,25 @@ function NewsMarquee({ rows }) {
   };
 
   return (
-    <div className="marquee">
-      <div className="marquee__rows">
-        {rows.map((row, r) => (
-          <div className="marquee__row" data-dir={r % 2 === 0 ? 'left' : 'right'} key={r}>
-            <div className="marquee__track">
-              {[0, 1].map((copy) => (
-                <ul className="marquee__set" key={copy} aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? `Berita, baris ${r + 1}` : undefined}>
-                  {row.map((n) => (
-                    <li className={`marquee-card marquee-card--${n.title ? 'wide' : 'narrow'}`} key={n.image}>
-                      <button
-                        type="button"
-                        className="marquee-card__button"
-                        aria-haspopup="dialog"
-                        tabIndex={copy === 1 ? -1 : undefined}
-                        onClick={() => open(n)}
-                      >
-                        <img {...img(n.image, '(max-width: 600px) 80vw, 640px')} alt={copy === 0 ? n.alt : ''} loading="lazy" draggable="false" />
-                        <span className="marquee-card__body">
-                          <Badge className="marquee-card__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
-                          {n.title && <span className="marquee-card__title">{n.title}</span>}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
+    <div className="gallery" ref={rootRef} data-armed={armed || undefined} data-inview={inView || undefined}>
+      <div className="gallery__grid" style={{ '--cols': cols }}>
+        {intoColumns(all ? photos : photos.slice(0, first), cols).map((col, c) => (
+          <ul className="gallery__col" key={c}>
+            {col.items.map((p) => (
+              <li className="tile" key={p.image} style={{ '--i': p.i < first ? p.i : p.i - first }}>
+                <button type="button" className="tile__button" aria-haspopup="dialog" data-photo={p.i} onClick={() => open(p)}>
+                  <img {...img(p.image, '(max-width: 900px) 50vw, 420px')} alt={p.alt} loading="lazy" draggable="false" />
+                  <span className="tile__body" aria-hidden="true">
+                    <Badge className="tile__tag">{p.tag}</Badge>
+                    {p.title && <span className="tile__title">{p.title}</span>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
+      {!all && photos.length > first && <Button variant="outline" onClick={showAll}>{more}</Button>}
 
       <dialog
         tabIndex={-1}
@@ -493,20 +502,14 @@ function NewsMarquee({ rows }) {
   );
 }
 
-// Berita dan Galeri: one marquee of news and gallery photos
 function NewsGallery() {
-  const { marquee } = aboutNews;
-
   return (
     <section className="about-news" id="berita-galeri" aria-labelledby="about-news-title">
       <div className="about-news__head">
-        <h2 className="about-title" id="about-news-title">
-          {aboutNews.title}
-        </h2>
+        <h2 className="about-title" id="about-news-title">{aboutNews.title}</h2>
         <p className="about-news-intro">{aboutNews.intro}</p>
       </div>
-
-      <NewsMarquee rows={marquee} />
+      <Gallery photos={aboutNews.photos} more={aboutNews.more} />
     </section>
   );
 }

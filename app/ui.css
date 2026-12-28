@@ -65,9 +65,8 @@
   --color-verdict-waspada-dot: var(--color-amber);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
   --font-weight-heading: var(--font-weight-medium);
-  --font-weight-display: var(--font-weight-semibold);
+  --font-weight-display: var(--font-weight-medium);
   --text-12: 12px;
   --text-13: 13px;
   --text-14: 14px;
@@ -109,14 +108,6 @@
   --radius-full: 9999px;
   --shadow-float: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 20%, transparent), 0 8px 24px color-mix(in srgb, var(--color-ink) 12%, transparent);
   --shadow-overlay: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 20%, transparent), 0 24px 64px color-mix(in srgb, var(--color-ink) 20%, transparent);
-  --color-folder-back: var(--color-border);
-  --color-folder-front: color-mix(in srgb, var(--color-grey-23) 95%, transparent);
-  --color-folder-chip: var(--color-grey-96);
-  --color-folder-edge: color-mix(in srgb, var(--color-foreground-inverse) 15%, transparent);
-  --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
-  --color-folder-label: color-mix(in srgb, var(--color-ink) 55%, transparent);
-  --color-tile: var(--color-card);
-  --shadow-tile: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--color-ink) 14%, transparent);
   --shadow-lift: 0 1px 2px color-mix(in srgb, var(--color-ink) 2%, transparent), 0 6px 16px color-mix(in srgb, var(--color-ink) 3%, transparent), 0 18px 36px color-mix(in srgb, var(--color-ink) 4%, transparent), 0 36px 72px color-mix(in srgb, var(--color-ink) 5%, transparent);
   --lift-distance: -4px;
   --duration-fast: 150ms;
@@ -137,9 +128,11 @@
   --text-heading--line-height: var(--leading-heading);
   --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));
   --text-title--line-height: var(--leading-heading);
-  --text-title--font-weight: var(--font-weight-semibold);
+  --text-title--font-weight: var(--font-weight-medium);
   --text-card-title: var(--text-20);
   --text-card-title--line-height: 1.4;
+  --text-intro: clamp(var(--text-20), 18.4px + 0.4vw, var(--text-24));
+  --text-intro--line-height: calc(34 / 24);
   --text-lead: var(--text-20);
   --text-lead--line-height: var(--leading-body);
   --text-lead--font-weight: var(--font-weight-regular);

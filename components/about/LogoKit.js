@@ -1,47 +1,49 @@
+import { Download } from 'lucide-react';
 import { logoPage } from '@/lib/about-content';
-import FormatFolder from '@/components/about/FormatFolder';
+import { Button } from '@/components/ui';
 
-// Logo section of Tentang Kami (/about-us/#logo): title, intro, a card per file (preview + the
-// format folder with its downloads, no visible text), then the terms of use. Header › Tentang Kami › Logo links here.
+// Logo section of Tentang Kami (/about-us/#logo): title and intro with one download for everything,
+// the terms of use, then a card per file (preview + its three formats). Header › Tentang Kami › Logo links here.
 export default function LogoKit({ headingLevel = 2 }) {
   const Title = `h${headingLevel}`;
   const Name = `h${headingLevel + 1}`;
+  const { title, intro, zip, terms, items } = logoPage;
   return (
     <section className="logo-kit" id="logo" aria-labelledby="logo-kit-title">
       <div className="logo-kit__head">
-        <Title className="logo-kit-title" id="logo-kit-title">
-          {logoPage.title}
-        </Title>
-        <p className="logo-kit-intro">{logoPage.intro}</p>
+        <Title className="logo-kit-title" id="logo-kit-title">{title}</Title>
+        <div className="logo-kit__aside">
+          <p className="logo-kit-intro">{intro}</p>
+          <Button size="sm" href={zip.file} download={zip.filename}>{zip.label}</Button>
+        </div>
       </div>
 
       <div className="logo-kit-grid">
-        {logoPage.items.map((item) => (
-          <article className="logo-card" key={item.name}>
-            {/* Heading kept for screen readers and the page outline; the card shows the file itself */}
-            <Name className="sr-only">{item.name}</Name>
+        <div className="logo-terms">
+          <Name className="logo-terms__title">{terms.title}</Name>
+          <p>{terms.intro}</p>
+          <ol className="logo-terms__list">
+            {terms.items.map((t) => <li key={t}>{t}</li>)}
+          </ol>
+        </div>
 
+        {items.map((item) => (
+          <article className="logo-card" key={item.name}>
             <div className="logo-card__preview">
               <img src={item.src} alt={`${item.name} Sebenarnya.my`} width={item.width} height={item.height} />
             </div>
-
-            <FormatFolder title={item.folderTitle ?? logoPage.formatTitle} subject={item.name} formats={item.formats} />
+            <div className="logo-card__download">
+              <Name className="logo-card__title">{item.folderTitle}</Name>
+              <div className="logo-card__formats">
+                {item.formats.map((f) => (
+                  <Button key={f.label} variant="outline" size="sm" iconEnd={Download} href={f.file} download={f.filename} aria-label={`Muat turun ${item.name} (${f.label})`}>
+                    {f.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
           </article>
         ))}
-
-        {/* Terms: third card on desktop, full width under the two cards below 1100px; titled on screen */}
-        {logoPage.terms && (
-          <div className="logo-terms">
-            <Name className="logo-terms__title">{logoPage.terms.title}</Name>
-            <p>{logoPage.terms.intro}</p>
-            <ol className="logo-terms__list">
-              {logoPage.terms.items.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ol>
-            {logoPage.terms.note && <p>{logoPage.terms.note}</p>}
-          </div>
-        )}
       </div>
     </section>
   );
