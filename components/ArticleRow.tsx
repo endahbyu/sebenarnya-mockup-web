@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { page } from "@/lib/asset";
 import { ROW_LENGTH, type Category } from "@/lib/content";
+import { useLang } from "@/lib/useLang";
 import { Icon } from "./Icon";
 import { StoryCard } from "./StoryCard";
 
@@ -11,6 +11,7 @@ import { StoryCard } from "./StoryCard";
  * under an article (`related`) each card shows once and the arrows go when everything fits.
  */
 export function ArticleRow({ category, related = false }: { category: Category; related?: boolean }) {
+  const { t, href } = useLang();
   const scroller = useRef<HTMLDivElement>(null);
   const [fits, setFits] = useState(false);
   const { id, name, articles } = category;
@@ -48,11 +49,11 @@ export function ArticleRow({ category, related = false }: { category: Category; 
       </div>
       <div className="row-more">
         <div className="row-btns" hidden={fits}>
-          <button className="page-btn" type="button" aria-label={`${name}: sebelumnya`} onClick={() => step(-1)}><Icon name="chevron-left" /></button>
-          <button className="page-btn" type="button" aria-label={`${name}: seterusnya`} onClick={() => step(1)}><Icon name="chevron-right" /></button>
+          <button className="page-btn" type="button" aria-label={t(`${name}: sebelumnya`, `${name}: previous`)} onClick={() => step(-1)}><Icon name="chevron-left" /></button>
+          <button className="page-btn" type="button" aria-label={t(`${name}: seterusnya`, `${name}: next`)} onClick={() => step(1)}><Icon name="chevron-right" /></button>
         </div>
-        <a className="btn btn-secondary" href={page(`/article/?jenis=${id}`)} aria-label={`Lihat lagi ${name.toLowerCase()}`}>
-          Lihat lagi <Icon name="arrow-right-secondary" />
+        <a className="btn btn-secondary" href={href(`/article/?jenis=${id}`)} aria-label={t(`Lihat lagi ${name.toLowerCase()}`, `See more: ${name.toLowerCase()}`)}>
+          {t("Lihat lagi", "See more")} <Icon name="arrow-right-secondary" />
         </a>
       </div>
     </section>

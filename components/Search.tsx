@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { page } from "@/lib/asset";
-import { popularSearches } from "@/lib/content";
 import { keywords, normalize } from "@/lib/keywords";
+import { pick, type Lang } from "@/lib/lang";
+import { useLang } from "@/lib/useLang";
 import { Icon } from "./Icon";
 
 /** `text` is everything the article can be found by, already normalised. */
 export type SearchItem = { title: string; slug: string; text: string };
+
+const popularSearches = {
+  ms: ["Bantuan tunai", "RON95", "Hujan lebat"],
+  en: ["Cash aid", "RON95", "Heavy rain"],
+};
 
 type Option = { text: string; href: string };
 
@@ -18,10 +23,10 @@ const articleHref = (a: SearchItem) => `/article/${a.slug}/`;
 const resultsHref = (query: string) => `/article/?q=${encodeURIComponent(query.trim())}`;
 
 /** Every row is a destination: an article, or the list of results when there are several. */
-function optionsFor(items: SearchItem[], query: string): Option[] {
+function optionsFor(items: SearchItem[], query: string, lang: Lang): Option[] {
   const words = keywords(query);
   if (!words.length) {
-    return popularSearches.map((text) => {
+    return popularSearches[lang].map((text) => {
       const found = matches(items, keywords(text));
       return { text, href: found.length === 1 ? articleHref(found[0]) : resultsHref(text) };
     });
@@ -33,33 +38,36 @@ function optionsFor(items: SearchItem[], query: string): Option[] {
   const all = found.length > MAX;
   return [
     ...found.slice(0, all ? MAX - 1 : MAX).map((a) => ({ text: a.title, href: articleHref(a) })),
-    ...(all ? [{ text: `Lihat semua ${found.length} artikel`, href: resultsHref(query) }] : []),
+    ...(all ? [{ text: pick(lang, `Lihat semua ${found.length} artikel`, `See all ${found.length} articles`), href: resultsHref(query) }] : []),
   ];
 }
 
 export function Search({ items }: { items: SearchItem[] }) {
+  const { lang, t, href } = useLang();
+  const hint = t("Cari tajuk, dakwaan atau agensi", "Search titles, claims or agencies");
+  const shortHint = t("Cari dakwaan", "Search claims");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(false);
-  const [placeholder, setPlaceholder] = useState("Cari tajuk, dakwaan atau agensi");
+  const [placeholder, setPlaceholder] = useState(hint);
   const input = useRef<HTMLInputElement>(null);
 
   // The full hint is cut off on phones; the field's aria-label keeps it
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 640px)");
-    const update = () => setPlaceholder(phone.matches ? "Cari dakwaan" : "Cari tajuk, dakwaan atau agensi");
+    const update = () => setPlaceholder(phone.matches ? shortHint : hint);
     update();
     phone.addEventListener("change", update);
     return () => phone.removeEventListener("change", update);
-  }, []);
+  }, [hint, shortHint]);
 
-  const options = optionsFor(items, query);
+  const options = optionsFor(items, query, lang);
   const label = !keywords(query).length
-    ? "Carian popular"
+    ? t("Carian popular", "Popular searches")
     : options.length
-      ? "Artikel berkaitan"
-      : "Tiada artikel sepadan. Salurkan kepada kami untuk disemak.";
+      ? t("Artikel berkaitan", "Related articles")
+      : t("Tiada artikel sepadan. Salurkan kepada kami untuk disemak.", "No matching articles. Send it to us to be checked.");
 
   const type = (text: string) => {
     setOpen(true);
@@ -69,7 +77,7 @@ export function Search({ items }: { items: SearchItem[] }) {
   };
 
   const choose = (option?: Option) => {
-    if (option) return window.location.assign(page(option.href));
+    if (option) return window.location.assign(href(option.href));
     setOpen(true);
     input.current?.focus();
   };
@@ -111,7 +119,7 @@ export function Search({ items }: { items: SearchItem[] }) {
             aria-controls="q-list"
             aria-autocomplete="list"
             aria-activedescendant={open && options.length ? `opt-${active}` : undefined}
-            aria-label="Cari tajuk, dakwaan atau agensi"
+            aria-label={hint}
             placeholder={placeholder}
             value={query}
             onChange={(e) => type(e.target.value)}
@@ -119,7 +127,7 @@ export function Search({ items }: { items: SearchItem[] }) {
             onFocus={() => setOpen(true)}
             onClick={() => setOpen(true)}
           />
-          <button className="btn btn-filled btn-sm" type="submit">Semak</button>
+          <button className="btn btn-filled btn-sm" type="submit">{t("Semak", "Check")}</button>
         </div>
         <div className="search-body" hidden={!open}>
           <p className="search-label" id="q-label" aria-live="polite">{label}</p>

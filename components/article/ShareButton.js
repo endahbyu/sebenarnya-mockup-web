@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Link as LinkIcon, Share, Share2 } from 'lucide-react';
 import { socialLinks } from '@/lib/social-links';
+import { useLang } from '@/lib/useLang';
 import { Button, IconButton } from '@/components/ui';
 
 const brand = (id) => socialLinks.find((l) => l.id === id).icon;
@@ -28,6 +29,7 @@ const TARGETS = [
 // `href` shares another page (e.g. an article from a card); default is the current page.
 // `compact` draws an icon-only disc for use over a photo; `bar` the icon tile of the site header.
 export default function ShareButton({ title, href = undefined, compact = false, bar = false, className = '' }) {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [url, setUrl] = useState('');
@@ -57,7 +59,7 @@ export default function ShareButton({ title, href = undefined, compact = false, 
       await navigator.clipboard.writeText(url);
       setCopied(true);
     } catch {
-      window.prompt('Salin pautan ini:', url);
+      window.prompt(t('Salin pautan ini:', 'Copy this link:'), url);
     }
   };
 
@@ -65,30 +67,30 @@ export default function ShareButton({ title, href = undefined, compact = false, 
 
   const menu = open && (
     <div className="share-panel">
-      {TARGETS.map((t) => (
+      {TARGETS.map((target) => (
         <a
-          key={t.label}
-          href={fill(t.href)}
+          key={target.label}
+          href={fill(target.href)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setOpen(false)}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={t.icon} /></svg>
-          {t.label}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={target.icon} /></svg>
+          {target.label}
         </a>
       ))}
       <button type="button" onClick={copy}>
         {copied ? <Check size={20} strokeWidth={2} aria-hidden="true" /> : <LinkIcon size={20} strokeWidth={2} aria-hidden="true" />}
-        {copied ? 'Pautan disalin' : 'Salin pautan'}
+        {copied ? t('Pautan disalin', 'Link copied') : t('Salin pautan', 'Copy link')}
       </button>
-      <span className="sr-only" role="status">{copied && 'Pautan disalin'}</span>
+      <span className="sr-only" role="status">{copied && t('Pautan disalin', 'Link copied')}</span>
     </div>
   );
 
   if (bar) {
     return (
       <div className="lang share-bar" ref={wrapRef}>
-        <button type="button" className="search-btn" aria-label="Kongsi artikel" aria-expanded={open} onClick={share}>
+        <button type="button" className="search-btn" aria-label={t('Kongsi artikel', 'Share article')} aria-expanded={open} onClick={share}>
           <Share2 size={24} strokeWidth={2} aria-hidden="true" />
         </button>
         {menu}
@@ -99,10 +101,10 @@ export default function ShareButton({ title, href = undefined, compact = false, 
   return (
     <div className={`share${compact ? ' share--compact' : ''} ${className}`.trim()} ref={wrapRef}>
       {compact ? (
-        <IconButton icon={Share} label={`Kongsi: ${title}`} variant="media" size="icon-sm" className="share-btn" aria-expanded={open} onClick={share} />
+        <IconButton icon={Share} label={t(`Kongsi: ${title}`, `Share: ${title}`)} variant="media" size="icon-sm" className="share-btn" aria-expanded={open} onClick={share} />
       ) : (
         <Button variant="secondary" size="sm" icon={Share2} className="share-btn" aria-expanded={open} onClick={share}>
-          <span className="share-label">Kongsi artikel</span>
+          <span className="share-label">{t('Kongsi artikel', 'Share article')}</span>
         </Button>
       )}
 

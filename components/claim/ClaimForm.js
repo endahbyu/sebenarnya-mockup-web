@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { stripBase, withBase } from '@/lib/basePath';
 import { Check, ChevronDown, Flag, Link, X } from 'lucide-react';
 import { Button, Field, FileDrop, Icon, IconButton, Input, Textarea } from '@/components/ui';
+import { useLang } from '@/lib/useLang';
 import './claim.css';
 import '@/app/ui.css';
 
@@ -23,17 +23,17 @@ const EMPTY = { message: '', source: '', email: '', name: '' };
 // Only these two are required, in the order they appear
 const FIELD_ORDER = ['message', 'email'];
 
-function validate(values) {
+function validate(values, t) {
   const errors = {};
-  if (!values.email.trim()) errors.email = 'Sila masukkan e-mel anda.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Format e-mel tidak sah. Contoh: nama@contoh.com';
-  if (!values.message.trim()) errors.message = 'Sila tampal atau terangkan mesej yang anda terima.';
+  if (!values.email.trim()) errors.email = t('Sila masukkan e-mel anda.', 'Please enter your email.');
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = t('Format e-mel tidak sah. Contoh: nama@contoh.com', 'This email address is not valid. Example: name@example.com');
+  if (!values.message.trim()) errors.message = t('Sila tampal atau terangkan mesej yang anda terima.', 'Please paste or describe the message you received.');
   return errors;
 }
 
-function checkFile(file) {
-  if (!ACCEPTED.includes(file.type)) return 'Hanya fail jpg, png atau pdf diterima.';
-  if (file.size > MAX_SIZE) return 'Fail melebihi 10MB. Sila pilih fail yang lebih kecil.';
+function checkFile(file, t) {
+  if (!ACCEPTED.includes(file.type)) return t('Hanya fail jpg, png atau pdf diterima.', 'Only jpg, png or pdf files are accepted.');
+  if (file.size > MAX_SIZE) return t('Fail melebihi 10MB. Sila pilih fail yang lebih kecil.', 'The file is larger than 10MB. Please choose a smaller file.');
   return '';
 }
 
@@ -43,6 +43,8 @@ function sendReport(_report) {
 }
 
 export default function ClaimForm() {
+  const { t, href } = useLang();
+  const formHref = href(CLAIM_HREF);
   const dialogRef = useRef(null);
   const pressedOnBackdrop = useRef(false);
   const [values, setValues] = useState(EMPTY);
@@ -73,19 +75,19 @@ export default function ClaimForm() {
   useEffect(() => {
     const onClick = (e) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window
-      const link = e.target.closest?.(`a[href="${withBase(CLAIM_HREF)}"]`);
+      const link = e.target.closest?.(`a[href="${formHref}"]`);
       if (!link) return;
       e.preventDefault();
       open();
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, [status]);
+  }, [status, formHref]);
 
   // Visiting /submit-claim/ directly (shared link, new tab) opens the form straight away
   useEffect(() => {
-    if (stripBase(location.pathname) === CLAIM_HREF) open();
-  }, []);
+    if (location.pathname === formHref) open();
+  }, [formHref]);
 
   const update = (e) => {
     const { name, value } = e.target;
@@ -95,7 +97,7 @@ export default function ClaimForm() {
 
   const pickFile = (picked) => {
     if (!picked) return;
-    const problem = checkFile(picked);
+    const problem = checkFile(picked, t);
     setFileError(problem);
     setFile(problem ? null : picked);
   };
@@ -107,7 +109,7 @@ export default function ClaimForm() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const found = validate(values);
+    const found = validate(values, t);
     setErrors(found);
     const firstInvalid = FIELD_ORDER.find((f) => found[f]);
     if (firstInvalid) {
@@ -152,10 +154,10 @@ export default function ClaimForm() {
             <Icon icon={Flag} size="lg" />
           </span>
           <div className="claim-heading">
-            <h2 id="claim-title">Lapor berita tular</h2>
-            <p id="claim-desc">Hantar berita atau mesej yang meragukan supaya pasukan kami boleh menyemaknya.</p>
+            <h2 id="claim-title">{t('Lapor berita tular', 'Report a viral claim')}</h2>
+            <p id="claim-desc">{t('Hantar berita atau mesej yang meragukan supaya pasukan kami boleh menyemaknya.', 'Send us news or a message you doubt so our team can check it.')}</p>
           </div>
-          <IconButton variant="ghost" icon={X} label="Tutup borang" className="claim-close" onClick={close} />
+          <IconButton variant="ghost" icon={X} label={t('Tutup borang', 'Close form')} className="claim-close" onClick={close} />
         </header>
       )}
 
@@ -164,76 +166,79 @@ export default function ClaimForm() {
           <span className="claim-done-icon" aria-hidden="true">
             <Icon icon={Check} size="xl" />
           </span>
-          <h3 id="claim-done-title">{DEMO ? 'Borang anda sudah lengkap.' : 'Laporan anda telah dihantar.'}</h3>
+          <h3 id="claim-done-title">{DEMO ? t('Borang anda sudah lengkap.', 'Your form is complete.') : t('Laporan anda telah dihantar.', 'Your report has been sent.')}</h3>
           {DEMO ? (
             <p>
-              Ini versi demo, jadi laporan anda tidak dihantar. Untuk membuat aduan sebenar, gunakan{' '}
-              <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">Portal Aduan MCMC</a>.
+              {t('Ini versi demo, jadi laporan anda tidak dihantar. Untuk membuat aduan sebenar, gunakan', 'This is a demo, so your report was not sent. To make a real complaint, use the')}{' '}
+              <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">{t('Portal Aduan MCMC', 'MCMC Complaints Portal')}</a>.
             </p>
           ) : (
-            <p>Kami akan menghubungi anda di {values.email.trim()} jika perlu maklumat lanjut.</p>
+            <p>{t(`Kami akan menghubungi anda di ${values.email.trim()} jika perlu maklumat lanjut.`, `We will contact you at ${values.email.trim()} if we need more information.`)}</p>
           )}
           <div className="claim-next">
-            <h4>{DEMO ? 'Apa yang berlaku selepas laporan dihantar' : 'Apa yang berlaku seterusnya'}</h4>
+            <h4>{DEMO ? t('Apa yang berlaku selepas laporan dihantar', 'What happens after a report is sent') : t('Apa yang berlaku seterusnya', 'What happens next')}</h4>
             <ol>
-              <li>Pasukan kami membaca laporan anda.</li>
-              <li>Kami menyemaknya dengan agensi berkaitan.</li>
-              <li>Hasil semakan disiarkan di Sebenarnya.my.</li>
+              <li>{t('Pasukan kami membaca laporan anda.', 'Our team reads your report.')}</li>
+              <li>{t('Kami menyemaknya dengan agensi berkaitan.', 'We check it with the relevant agency.')}</li>
+              <li>{t('Hasil semakan disiarkan di Sebenarnya.my.', 'The result is published on Sebenarnya.my.')}</li>
             </ol>
           </div>
-          <Button variant="outline" onClick={close}>Tutup</Button>
+          <Button variant="outline" onClick={close}>{t('Tutup', 'Close')}</Button>
         </div>
       ) : (
         <form className="claim-form-body" onSubmit={onSubmit} noValidate>
           <div className="claim-scroll">
-            <Field label="Mesej" required error={errors.message} className="claim-field">
+            <Field label={t('Mesej', 'Message')} required error={errors.message} className="claim-field">
               <Textarea
                 id="claim-message"
                 name="message"
                 rows={3}
                 value={values.message}
                 onChange={update}
-                placeholder="Tampal mesej yang anda terima, atau terangkan isinya."
+                placeholder={t('Tampal mesej yang anda terima, atau terangkan isinya.', 'Paste the message you received, or describe what it says.')}
                 maxLength={3000}
               />
             </Field>
 
-            <Field label="Tangkapan skrin" group optional error={fileError} errorLive className="claim-field">
-              <FileDrop file={file} onFile={pickFile} onRemove={removeFile} accept=".jpg,.jpeg,.png,.pdf" formats="jpg, png, pdf · maks. 10MB" />
+            <Field label={t('Tangkapan skrin', 'Screenshot')} group optional error={fileError} errorLive className="claim-field">
+              <FileDrop file={file} onFile={pickFile} onRemove={removeFile} accept=".jpg,.jpeg,.png,.pdf" formats={t('jpg, png, pdf · maks. 10MB', 'jpg, png, pdf · max. 10MB')} />
             </Field>
             <div role="status" className="claim-warning">
-              {file && 'Pastikan tiada nombor telefon, kad pengenalan atau maklumat peribadi lain dalam gambar.'}
+              {file && t('Pastikan tiada nombor telefon, kad pengenalan atau maklumat peribadi lain dalam gambar.', 'Make sure the image shows no phone numbers, identity card numbers or other personal information.')}
             </div>
 
-            {field('source', 'Sumber / URL', { type: 'text', icon: Link, placeholder: 'Pautan atau nama kumpulan', maxLength: 500 })}
+            {field('source', t('Sumber / URL', 'Source / URL'), { type: 'text', icon: Link, placeholder: t('Pautan atau nama kumpulan', 'Link or group name'), maxLength: 500 })}
 
             <div className="claim-grid">
-              {field('email', 'E-mel', { type: 'email', placeholder: 'nama@contoh.com', autoComplete: 'email', inputMode: 'email', maxLength: 160 }, true)}
-              {field('name', 'Nama', { type: 'text', placeholder: 'Nama penuh anda', autoComplete: 'name', maxLength: 120 })}
+              {field('email', t('E-mel', 'Email'), { type: 'email', placeholder: t('nama@contoh.com', 'name@example.com'), autoComplete: 'email', inputMode: 'email', maxLength: 160 }, true)}
+              {field('name', t('Nama', 'Name'), { type: 'text', placeholder: t('Nama penuh anda', 'Your full name'), autoComplete: 'name', maxLength: 120 })}
             </div>
 
             <details className="claim-more">
               <summary>
-                Saluran aduan lain
+                {t('Saluran aduan lain', 'Other ways to complain')}
                 <Icon icon={ChevronDown} />
               </summary>
               <ul>
-                <li>Portal Aduan: <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">aduan.mcmc.gov.my</a></li>
-                <li>Talian Aduan: <a href="tel:1800188030">1800-188-030</a></li>
-                <li>Faksimili: 03-8688 1880</li>
+                <li>{t('Portal Aduan', 'Complaints portal')}: <a href="https://aduan.mcmc.gov.my/#/public/main" target="_blank" rel="noopener noreferrer">aduan.mcmc.gov.my</a></li>
+                <li>{t('Talian Aduan', 'Complaints line')}: <a href="tel:1800188030">1800-188-030</a></li>
+                <li>{t('Faksimili', 'Fax')}: 03-8688 1880</li>
                 <li>WhatsApp: <a href="https://wa.me/60162206262" target="_blank" rel="noopener noreferrer">016-220 6262</a></li>
-                <li>E-mel: <a href="mailto:aduanskmm@mcmc.gov.my">aduanskmm@mcmc.gov.my</a></li>
+                <li>{t('E-mel', 'Email')}: <a href="mailto:aduanskmm@mcmc.gov.my">aduanskmm@mcmc.gov.my</a></li>
               </ul>
             </details>
 
             <p className="claim-privacy">
-              E-mel digunakan untuk menghubungi anda tentang laporan ini. Jangan sekali-kali berikan kata laluan anda.
+              {t(
+                'E-mel digunakan untuk menghubungi anda tentang laporan ini. Jangan sekali-kali berikan kata laluan anda.',
+                'Your email is used to contact you about this report. Never give out your password.',
+              )}
             </p>
           </div>
 
           <div className="claim-foot">
             <Button type="submit" className="claim-submit" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Menghantar…' : 'Hantar laporan'}
+              {status === 'sending' ? t('Menghantar…', 'Sending…') : t('Hantar laporan', 'Send report')}
             </Button>
           </div>
         </form>

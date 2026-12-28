@@ -1,10 +1,14 @@
-import { asset, page } from "@/lib/asset";
+"use client";
+
+import { asset } from "@/lib/asset";
 import type { Article, Category } from "@/lib/content";
+import { useLang } from "@/lib/useLang";
 import { Icon } from "./Icon";
 
 export function StoryCard({ article, category }: { article: Article; category: Category }) {
+  const { href } = useLang();
   return (
-    <a className="card" href={page(`/article/${article.slug}/`)}>
+    <a className="card" href={href(`/article/${article.slug}/`)}>
       <div className="card-m">
         <img src={asset(`img/${article.id}.jpg`)} alt="" loading="lazy" />
         <span className="card-a"><img src={asset(`agency/${article.logo}.png`)} alt={article.agency} /></span>

@@ -3,6 +3,7 @@
 import { cloneElement, isValidElement, useId } from 'react';
 import { ChevronDown } from 'lucide-react';
 import Icon from './Icon';
+import { useLang } from '@/lib/useLang';
 
 /**
  * Form fields, modelled on shadcn/ui's Label / Input / Textarea / Select / Field.
@@ -15,6 +16,7 @@ import Icon from './Icon';
  * `optional` adds "(pilihan)" after the label. Field wires id, aria-invalid and aria-describedby into its single child.
  */
 export function Field({ label, required, optional, hint, error, hideLabel = false, group = false, errorLive = false, className = '', children }) {
+  const { t } = useLang();
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -35,7 +37,7 @@ export function Field({ label, required, optional, hint, error, hideLabel = fals
     <>
       {label}
       {required && <span className="ui-label__required" aria-hidden="true"> *</span>}
-      {optional && <span className="ui-label__optional"> (pilihan)</span>}
+      {optional && <span className="ui-label__optional"> {t('(pilihan)', '(optional)')}</span>}
     </>
   );
   return (

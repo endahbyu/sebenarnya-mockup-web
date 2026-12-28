@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, type FocusEvent } from "react";
-import { page } from "@/lib/asset";
-import { featured } from "@/lib/content";
+import type { Featured } from "@/lib/content";
+import { useLang } from "@/lib/useLang";
 import { Icon } from "./Icon";
 
 // The strip never runs out: the checks are repeated, only the second set is read out and reached
@@ -10,19 +10,21 @@ import { Icon } from "./Icon";
 const SETS = 4;
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function FeaturedStrip() {
+export function FeaturedStrip({ featured }: { featured: Featured[] }) {
+  const { t, href } = useLang();
+  const count = featured.length;
   const strip = useRef<HTMLUListElement>(null);
   const goal = useRef<number | null>(null); // where a button press is scrolling to
 
-  const measure = () => {
+  const measure = useCallback(() => {
     const el = strip.current!;
     const cards = el.children as unknown as HTMLElement[];
     const style = getComputedStyle(cards[0]);
     // Same line the CSS snaps to: the page gutter, or the card's text on a phone
     const inset = parseFloat(getComputedStyle(el).scrollPaddingLeft) + (parseFloat(style.scrollMarginLeft) || 0);
     const size = cards[1].offsetLeft - cards[0].offsetLeft;
-    return { el, size, set: size * featured.length, inset };
-  };
+    return { el, size, set: size * count, inset };
+  }, [count]);
 
   /** Back to the same card in the second set; the picture does not change. */
   const recentre = useCallback(() => {
@@ -33,7 +35,7 @@ export function FeaturedStrip() {
     if (!shift) return;
     if (goal.current !== null) goal.current -= shift;
     el.scrollTo({ left: el.scrollLeft - shift, behavior: "instant" });
-  }, []);
+  }, [measure]);
 
   useBrowserLayoutEffect(() => {
     const { el, set, inset } = measure();
@@ -51,7 +53,7 @@ export function FeaturedStrip() {
       window.clearTimeout(rest);
       el.removeEventListener("scroll", onScroll);
     };
-  }, [recentre]);
+  }, [measure, recentre]);
 
   const step = (dir: 1 | -1) => {
     recentre();
@@ -72,13 +74,13 @@ export function FeaturedStrip() {
   return (
     <section className="featured" aria-labelledby="featured-h">
       <div className="featured-head">
-        <h2 id="featured-h">Semakan fakta pilihan</h2>
+        <h2 id="featured-h">{t("Semakan fakta pilihan", "Featured fact checks")}</h2>
       </div>
       <ul className="featured-strip" ref={strip}>
         {Array.from({ length: SETS }, (_, set) =>
           featured.map((item) => (
             <li key={`${set}-${item.slug}`} aria-hidden={set !== 1 || undefined}>
-              <a href={page(`/article/${item.slug}/`)} tabIndex={set === 1 ? undefined : -1} onFocus={reveal}>
+              <a href={href(`/article/${item.slug}/`)} tabIndex={set === 1 ? undefined : -1} onFocus={reveal}>
                 <p className={`featured-v featured-${item.kind}`}><span>{item.label}</span> · {item.agency}</p>
                 <h3>{item.title}</h3>
                 <p className="featured-t">{item.text}</p>
@@ -88,8 +90,8 @@ export function FeaturedStrip() {
         )}
       </ul>
       <div className="featured-nav row-btns">
-        <button className="page-btn" type="button" aria-label="Semakan pilihan: sebelumnya" onClick={() => step(-1)}><Icon name="chevron-left" /></button>
-        <button className="page-btn" type="button" aria-label="Semakan pilihan: seterusnya" onClick={() => step(1)}><Icon name="chevron-right" /></button>
+        <button className="page-btn" type="button" aria-label={t("Semakan pilihan: sebelumnya", "Featured checks: previous")} onClick={() => step(-1)}><Icon name="chevron-left" /></button>
+        <button className="page-btn" type="button" aria-label={t("Semakan pilihan: seterusnya", "Featured checks: next")} onClick={() => step(1)}><Icon name="chevron-right" /></button>
       </div>
     </section>
   );

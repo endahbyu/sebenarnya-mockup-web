@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { withBase } from '@/lib/basePath';
 import { ArrowRight, MessageSquareText, X } from 'lucide-react';
 import { Chip, Icon, IconButton, Input, Verdict } from '@/components/ui';
+import { pick } from '@/lib/lang';
+import { useLang } from '@/lib/useLang';
 import './aifa.css';
 import '@/app/ui.css';
 
@@ -16,65 +17,73 @@ import '@/app/ui.css';
 export const AIFA_HREF = '#aifa';
 
 const loadArticles = () =>
-  Promise.all([import('@/lib/searchArticles'), import('@/lib/articles'), import('@/lib/article-content')]);
+  Promise.all([import('@/lib/searchArticles'), import('@/lib/articles')]);
 
 const GREETING = {
-  from: 'bot',
-  text: 'Hai, saya AIFA. Tanya saya tentang mesej atau dakwaan yang anda terima, dan saya akan mencari semakan fakta berkaitan di Sebenarnya.my.',
+  ms: 'Hai, saya AIFA. Tanya saya tentang mesej atau dakwaan yang anda terima, dan saya akan mencari semakan fakta berkaitan di Sebenarnya.my.',
+  en: 'Hi, I’m AIFA. Ask me about a message or claim you have received, and I’ll look for related fact checks on Sebenarnya.my.',
 };
 
-const SUGGESTIONS = ['Bantuan tunai WhatsApp', 'Amaran hujan lebat', 'Bagaimana hendak menyalurkan dakwaan?'];
-
-const DISCLAIMER = 'AIFA membantu anda mencari maklumat yang telah diterbitkan. AIFA bukan penentu muktamad sama ada sesuatu dakwaan itu benar.';
+const SUGGESTIONS = {
+  ms: ['Bantuan tunai WhatsApp', 'Amaran hujan lebat', 'Bagaimana hendak menyalurkan dakwaan?'],
+  en: ['WhatsApp cash aid', 'Heavy rain warning', 'How do I report a claim?'],
+};
 
 const has = (text, words) => words.some((w) => text.includes(w));
 
-async function getReply(input) {
+async function getReply(input, lang) {
+  const t = (ms, en) => pick(lang, ms, en);
   const text = input.toLowerCase();
 
   if (/^(hi|hello|hey|hai|helo|salam|assalamualaikum)\b/.test(text)) {
-    return { text: 'Hai! Taip beberapa kata kunci daripada mesej atau dakwaan yang ingin anda semak.' };
+    return { text: t('Hai! Taip beberapa kata kunci daripada mesej atau dakwaan yang ingin anda semak.', 'Hi! Type a few keywords from the message or claim you want to check.') };
   }
 
   if (has(text, ['submit', 'report', 'lapor', 'hantar', 'aduan', 'salur'])) {
     return {
-      text: 'Jika anda tidak menjumpai semakan fakta, salurkan dakwaan itu kepada pasukan kami untuk disemak.',
-      links: [{ label: 'Salur Kepada Kami', href: '/submit-claim/' }],
+      text: t('Jika anda tidak menjumpai semakan fakta, salurkan dakwaan itu kepada pasukan kami untuk disemak.', 'If you can’t find a fact check, send the claim to our team to be checked.'),
+      links: [{ label: t('Salur Kepada Kami', 'Report a Claim'), href: '/submit-claim/' }],
     };
   }
 
   if (has(text, ['thank', 'terima kasih', 'tq'])) {
-    return { text: 'Sama-sama. Ingat, semak dahulu sebelum kongsi!' };
+    return { text: t('Sama-sama. Ingat, semak dahulu sebelum kongsi!', 'You’re welcome. Remember, check before you share!') };
   }
 
-  const [{ rankArticles }, { articleHref, formatDate }, { articleStatus }] = await loadArticles();
-  const found = rankArticles(input).map((a) => ({
+  const [{ rankArticles }, { articleHref, formatDate, statusFor }] = await loadArticles();
+  const found = rankArticles(input, lang).map((a) => ({
     slug: a.slug,
     href: `${articleHref(a)}/`,
     title: a.title,
     status: a.status,
-    label: articleStatus[a.status].label,
-    date: formatDate(a.date),
+    label: statusFor(lang)[a.status].label,
+    date: formatDate(a.date, lang),
   }));
   if (found.length) {
     return {
-      text: found.length === 1 ? 'Saya menemui satu semakan fakta berkaitan:' : `Saya menemui ${found.length} semakan fakta berkaitan:`,
+      text: found.length === 1
+        ? t('Saya menemui satu semakan fakta berkaitan:', 'I found one related fact check:')
+        : t(`Saya menemui ${found.length} semakan fakta berkaitan:`, `I found ${found.length} related fact checks:`),
       articles: found,
     };
   }
 
   return {
-    text: 'Belum ada semakan fakta yang diterbitkan tentang perkara itu. Cuba kata kunci lain, lihat semua semakan fakta, atau salurkan dakwaan itu untuk disemak.',
+    text: t(
+      'Belum ada semakan fakta yang diterbitkan tentang perkara itu. Cuba kata kunci lain, lihat semua semakan fakta, atau salurkan dakwaan itu untuk disemak.',
+      'No fact check has been published on that yet. Try other keywords, see all fact checks, or send in the claim to be checked.',
+    ),
     links: [
-      { label: 'Lihat semakan fakta', href: '/article/' },
-      { label: 'Salur Kepada Kami', href: '/submit-claim/' },
+      { label: t('Lihat semakan fakta', 'See fact checks'), href: '/article/' },
+      { label: t('Salur Kepada Kami', 'Report a Claim'), href: '/submit-claim/' },
     ],
   };
 }
 
 export default function Chatbot() {
+  const { lang, t, href } = useLang();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([GREETING]);
+  const [messages, setMessages] = useState([{ from: 'bot', text: GREETING[lang] }]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const logRef = useRef(null);
@@ -124,7 +133,7 @@ export default function Chatbot() {
     setTyping(true);
     // Short pause so the reply doesn't feel instant/robotic
     const [reply] = await Promise.all([
-      getReply(question).catch(() => ({ text: 'Maaf, semakan fakta tidak dapat dimuatkan. Semak sambungan internet anda dan cuba lagi.' })),
+      getReply(question, lang).catch(() => ({ text: t('Maaf, semakan fakta tidak dapat dimuatkan. Semak sambungan internet anda dan cuba lagi.', 'Sorry, the fact checks could not be loaded. Check your internet connection and try again.') })),
       new Promise((resolve) => setTimeout(resolve, 600)),
     ]);
     setMessages((m) => [...m, { from: 'bot', ...reply }]);
@@ -139,17 +148,17 @@ export default function Chatbot() {
   return (
     <div className="ui-scope aifa-layer">
     <div className={open ? 'aifa open' : 'aifa'}>
-      <section id="aifa-panel" className="aifa-panel" role="dialog" aria-label="Chatbot AIFA" hidden={!open}>
+      <section id="aifa-panel" className="aifa-panel" role="dialog" aria-label={t('Chatbot AIFA', 'AIFA Chatbot')} hidden={!open}>
         <header className="aifa-head">
           <span className="aifa-avatar" aria-hidden="true">AI</span>
           <div className="aifa-title">
-            <strong>Chatbot AIFA</strong>
-            <span>Pembantu fakta pintar</span>
+            <strong>{t('Chatbot AIFA', 'AIFA Chatbot')}</strong>
+            <span>{t('Pembantu fakta pintar', 'Smart fact assistant')}</span>
           </div>
           <IconButton
             variant="ghost"
             icon={X}
-            label="Tutup sembang"
+            label={t('Tutup sembang', 'Close chat')}
             className="aifa-close"
             onClick={() => {
               setOpen(false);
@@ -167,7 +176,7 @@ export default function Chatbot() {
                 <ul className="aifa-results">
                   {m.articles.map((a) => (
                     <li key={a.slug}>
-                      <a href={withBase(a.href)}>
+                      <a href={href(a.href)}>
                         <Verdict type={a.status} variant="plain" label={a.label} className="aifa-status" />
                         <span className="aifa-result-title">{a.title}</span>
                         <span className="aifa-result-date">{a.date}</span>
@@ -180,7 +189,7 @@ export default function Chatbot() {
               {m.links && (
                 <div className="aifa-links">
                   {m.links.map((l) => (
-                    <a key={l.href} href={withBase(l.href)}>
+                    <a key={l.href} href={href(l.href)}>
                       {l.label}
                     </a>
                   ))}
@@ -190,7 +199,7 @@ export default function Chatbot() {
           ))}
 
           {typing && (
-            <div className="aifa-msg bot aifa-typing" aria-label="AIFA sedang menaip">
+            <div className="aifa-msg bot aifa-typing" aria-label={t('AIFA sedang menaip', 'AIFA is typing')}>
               <span />
               <span />
               <span />
@@ -200,7 +209,7 @@ export default function Chatbot() {
 
         {messages.length === 1 && (
           <div className="aifa-suggest">
-            {SUGGESTIONS.map((s) => (
+            {SUGGESTIONS[lang].map((s) => (
               <Chip key={s} wrap onClick={() => send(s)}>
                 {s}
               </Chip>
@@ -215,21 +224,26 @@ export default function Chatbot() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Tanya tentang sesuatu dakwaan…"
-            aria-label="Mesej kepada AIFA"
+            placeholder={t('Tanya tentang sesuatu dakwaan…', 'Ask about a claim…')}
+            aria-label={t('Mesej kepada AIFA', 'Message to AIFA')}
             maxLength={300}
           />
-          <IconButton type="submit" variant="filled" icon={ArrowRight} label="Hantar" disabled={!input.trim() || typing} />
+          <IconButton type="submit" variant="filled" icon={ArrowRight} label={t('Hantar', 'Send')} disabled={!input.trim() || typing} />
         </form>
 
-        <p className="aifa-note">{DISCLAIMER}</p>
+        <p className="aifa-note">
+          {t(
+            'AIFA membantu anda mencari maklumat yang telah diterbitkan. AIFA bukan penentu muktamad sama ada sesuatu dakwaan itu benar.',
+            'AIFA helps you find information that has been published. It does not have the final say on whether a claim is true.',
+          )}
+        </p>
       </section>
 
       <button
         ref={toggleRef}
         type="button"
         className="aifa-toggle"
-        aria-label={open ? 'Tutup Chatbot AIFA' : 'Buka Chatbot AIFA'}
+        aria-label={open ? t('Tutup Chatbot AIFA', 'Close AIFA Chatbot') : t('Buka Chatbot AIFA', 'Open AIFA Chatbot')}
         aria-expanded={open}
         aria-controls="aifa-panel"
         onClick={() => setOpen(!open)}
@@ -238,7 +252,7 @@ export default function Chatbot() {
         <span className="aifa-toggle-orb">
           <Icon icon={open ? X : MessageSquareText} size="lg" />
         </span>
-        {!open && <span className="aifa-toggle-label">Tanya AIFA</span>}
+        {!open && <span className="aifa-toggle-label">{t('Tanya AIFA', 'Ask AIFA')}</span>}
       </button>
     </div>
     </div>

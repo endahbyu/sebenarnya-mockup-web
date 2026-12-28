@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { Button, Chip, IconButton, Input, Pagination, Select } from '@/components/ui';
-import { articles, articleStatus } from '@/lib/article-content';
+import { articlesFor, statusFor } from '@/lib/articles';
 import { matchesQuery } from '@/lib/searchArticles';
+import { useLang } from '@/lib/useLang';
 import ArticleCard from './ArticleCard';
 import { scrollPage } from '@/components/SmoothScroll';
 
@@ -15,12 +16,12 @@ const PAGE_SIZE = 12;
 const smoothOrInstant = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
 
 const DATE_OPTIONS = [
-  { id: 'all', label: 'Semua tarikh' },
-  { id: '7', label: '7 hari lepas' },
-  { id: '30', label: '30 hari lepas' },
-  { id: '90', label: '3 bulan lepas' },
-  { id: 'year', label: 'Tahun ini' },
-  { id: 'custom', label: 'Pilih tarikh' },
+  { id: 'all', label: ['Semua tarikh', 'All dates'] },
+  { id: '7', label: ['7 hari lepas', 'Last 7 days'] },
+  { id: '30', label: ['30 hari lepas', 'Last 30 days'] },
+  { id: '90', label: ['3 bulan lepas', 'Last 3 months'] },
+  { id: 'year', label: ['Tahun ini', 'This year'] },
+  { id: 'custom', label: ['Pilih tarikh', 'Choose dates'] },
 ];
 
 // Category chips: the four verdicts
@@ -42,10 +43,10 @@ function dateBounds(range, from, to) {
   return { min: toISO(start) };
 }
 
-function filterArticles(query, category, range, from, to) {
+function filterArticles(lang, query, category, range, from, to) {
   const { min, max } = dateBounds(range, from, to);
-  return articles
-    .filter((a) => matchesQuery(a, query))
+  return articlesFor(lang)
+    .filter((a) => matchesQuery(a, query, lang))
     .filter((a) => category === 'all' || a.status === category || a.categories.includes(category))
     .filter((a) => (!min || a.date >= min) && (!max || a.date <= max))
     .sort((a, b) => b.date.localeCompare(a.date)); // newest first
@@ -59,6 +60,7 @@ function filterArticles(query, category, range, from, to) {
  * Results: a 3-column card grid, 12 per page, with pagination under it.
  */
 export default function Articles() {
+  const { lang, t } = useLang();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [range, setRange] = useState('all');
@@ -102,7 +104,7 @@ export default function Articles() {
     if (n > 1) setPage(n);
     // ?jenis=palsu from Utama's "Lihat lagi": open with that kind of check selected
     const jenis = params.get('jenis');
-    const kind = jenis && articleStatus[jenis] ? jenis : 'all';
+    const kind = jenis && CHIP_IDS.includes(jenis) ? jenis : 'all';
     if (kind !== 'all') setCategory(kind);
     lastFilters.current = JSON.stringify([q || '', kind, 'all', '', '']); // the ?q= / ?jenis= just restored is not a new filter
     restored.current = true;
@@ -118,7 +120,7 @@ export default function Articles() {
     window.history.replaceState(null, '', url);
   };
 
-  const list = filterArticles(query, category, range, from, to);
+  const list = filterArticles(lang, query, category, range, from, to);
   const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const current = Math.min(page, pageCount);
   const shown = list.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -149,7 +151,7 @@ export default function Articles() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollPage(grid.getBoundingClientRect().top + window.scrollY - head - 24, { immediate: reduce });
   };
-  const chips = CHIP_IDS.map((id) => ({ id, label: articleStatus[id]?.label ?? id }));
+  const chips = CHIP_IDS.map((id) => ({ id, label: statusFor(lang)[id].label }));
 
   const reset = () => {
     changeQuery('');
@@ -163,15 +165,17 @@ export default function Articles() {
     <section className="articles">
       <header className="articles-hero">
         <h1 className="articles-hero__title">
-          <span>Setiap dakwaan tular,</span> <span>ada jawapannya.</span>
+          <span>{t('Setiap dakwaan tular,', 'Every viral claim')}</span> <span>{t('ada jawapannya.', 'has an answer.')}</span>
         </h1>
         <p className="articles-hero__lead">
-          Telusuri semua semakan yang disahkan bersama agensi kerajaan. Tapis mengikut kategori atau tarikh, kemudian baca
-          penjelasan penuh sebelum anda mempercayai atau menghantar sesuatu.
+          {t(
+            'Telusuri semua semakan yang disahkan bersama agensi kerajaan. Tapis mengikut kategori atau tarikh, kemudian baca penjelasan penuh sebelum anda mempercayai atau menghantar sesuatu.',
+            'Browse every check verified with government agencies. Filter by category or date, then read the full explanation before you believe or forward anything.',
+          )}
         </p>
       </header>
 
-      <p className="ui-sr-only" aria-live="polite">{list.length} artikel</p>
+      <p className="ui-sr-only" aria-live="polite">{t(`${list.length} artikel`, `${list.length} ${list.length === 1 ? 'article' : 'articles'}`)}</p>
 
       <div className="articles-filters">
         <div className="articles-toolbar">
@@ -179,7 +183,7 @@ export default function Articles() {
           <div className={`articles-chips${scroll.overflow ? ' has-overflow' : ''}`}>
             <IconButton
               icon={ChevronLeft}
-              label="Kategori sebelumnya"
+              label={t('Kategori sebelumnya', 'Previous category')}
               className="articles-chips__arrow"
               disabled={!scroll.prev}
               onClick={() => scrollBar(-1)}
@@ -189,10 +193,10 @@ export default function Articles() {
               className={`articles-chips__bar${scroll.prev ? ' fade-start' : ''}${scroll.next ? ' fade-end' : ''}`}
               ref={barRef}
               role="toolbar"
-              aria-label="Tapis mengikut kategori"
+              aria-label={t('Tapis mengikut kategori', 'Filter by category')}
               onScroll={updateScroll}
             >
-              {[{ id: 'all', label: 'Semua' }, ...chips].map((c) => (
+              {[{ id: 'all', label: t('Semua', 'All') }, ...chips].map((c) => (
                 <Chip
                   key={c.id}
                   pressed={category === c.id}
@@ -208,7 +212,7 @@ export default function Articles() {
 
             <IconButton
               icon={ChevronRight}
-              label="Kategori seterusnya"
+              label={t('Kategori seterusnya', 'Next category')}
               className="articles-chips__arrow"
               disabled={!scroll.next}
               onClick={() => scrollBar(1)}
@@ -216,17 +220,17 @@ export default function Articles() {
           </div>
 
           <div className="articles-toolbar__side">
-            <Select pill aria-label="Tapis mengikut tarikh" value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
+            <Select pill aria-label={t('Tapis mengikut tarikh', 'Filter by date')} value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
               {DATE_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
+                <option key={o.id} value={o.id}>{t(...o.label)}</option>
               ))}
             </Select>
 
             <Input
               type="search"
               icon={Search}
-              aria-label="Cari artikel"
-              placeholder="Contoh: bantuan tunai WhatsApp"
+              aria-label={t('Cari artikel', 'Search articles')}
+              placeholder={t('Contoh: bantuan tunai WhatsApp', 'Example: WhatsApp cash aid')}
               autoComplete="off"
               enterKeyHint="search"
               value={query}
@@ -238,11 +242,11 @@ export default function Articles() {
         {range === 'custom' && (
           <div className="articles-range">
             <label className="ui-field">
-              <span className="ui-label">Dari</span>
+              <span className="ui-label">{t('Dari', 'From')}</span>
               <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
             </label>
             <label className="ui-field">
-              <span className="ui-label">Hingga</span>
+              <span className="ui-label">{t('Hingga', 'To')}</span>
               <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
             </label>
           </div>
@@ -261,16 +265,19 @@ export default function Articles() {
               </li>
             ))}
           </ul>
-          <Pagination page={current} pageCount={pageCount} onPageChange={goTo} label="Halaman artikel" className="articles-pagination" />
+          <Pagination page={current} pageCount={pageCount} onPageChange={goTo} label={t('Halaman artikel', 'Article pages')} className="articles-pagination" />
         </div>
       ) : (
         <div className="articles-empty" role="status">
           <p>
             {query.trim()
-              ? `Tiada artikel dijumpai untuk “${query.trim()}”. Cuba kata kunci lain atau ubah tapisan.`
-              : 'Tiada artikel untuk tapisan ini.'}
+              ? t(
+                  `Tiada artikel dijumpai untuk “${query.trim()}”. Cuba kata kunci lain atau ubah tapisan.`,
+                  `No articles found for “${query.trim()}”. Try another keyword or change the filters.`,
+                )
+              : t('Tiada artikel untuk tapisan ini.', 'No articles for this filter.')}
           </p>
-          <Button variant="outline" onClick={reset}>Set semula tapisan</Button>
+          <Button variant="outline" onClick={reset}>{t('Set semula tapisan', 'Reset filters')}</Button>
         </div>
       )}
     </section>

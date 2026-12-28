@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CloudUpload } from 'lucide-react';
 import Button from './Button';
 import Icon from './Icon';
+import { useLang } from '@/lib/useLang';
 
 const formatSize = (bytes) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -24,8 +25,6 @@ export default function FileDrop({
   onRemove,
   accept,
   formats,
-  pickLabel = 'Pilih fail',
-  removeLabel = 'Buang',
   icon = CloudUpload,
   className = '',
   'aria-labelledby': labelledBy,
@@ -33,6 +32,7 @@ export default function FileDrop({
   'aria-invalid': invalid,
   id,
 }) {
+  const { t } = useLang();
   const inputRef = useRef(null);
   const removeRef = useRef(null);
   const hadFile = useRef(Boolean(file));
@@ -71,8 +71,8 @@ export default function FileDrop({
           <strong>{file.name}</strong>
           <span>{formatSize(file.size)}</span>
         </div>
-        <Button ref={removeRef} variant="outline" size="sm" onClick={remove} aria-label={`${removeLabel} fail ${file.name}`}>
-          {removeLabel}
+        <Button ref={removeRef} variant="outline" size="sm" onClick={remove} aria-label={t(`Buang fail ${file.name}`, `Remove file ${file.name}`)}>
+          {t('Buang', 'Remove')}
         </Button>
       </div>
     );
@@ -97,7 +97,7 @@ export default function FileDrop({
       <Icon icon={icon} size="lg" />
       <span className="ui-file-drop__formats">{formats}</span>
       <label className="ui-btn ui-btn--outline ui-btn--sm ui-file-drop__pick">
-        {pickLabel}
+        {t('Pilih fail', 'Choose file')}
         <input
           ref={inputRef}
           id={id}

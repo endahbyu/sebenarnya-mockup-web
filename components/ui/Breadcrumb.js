@@ -1,7 +1,10 @@
+'use client';
+
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import Icon from './Icon';
+import { useLang } from '@/lib/useLang';
 
 /**
  * Breadcrumb — where a page sits, above its title. Every step is a link; the last one, the
@@ -9,8 +12,9 @@ import Icon from './Icon';
  *   items: [{ label, href }]
  */
 export default function Breadcrumb({ items, className = '' }) {
+  const { t } = useLang();
   return (
-    <nav className={`ui-breadcrumb ${className}`.trim()} aria-label="Laluan halaman">
+    <nav className={`ui-breadcrumb ${className}`.trim()} aria-label={t('Laluan halaman', 'Breadcrumb')}>
       <ol className="ui-breadcrumb__list">
         {items.map((item, i) => (
           <Fragment key={item.href}>

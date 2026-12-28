@@ -9,8 +9,11 @@ import { scrollPage } from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/about/process-figure/figure';
 
-import { aboutHero as hero, aboutIntro as intro, aboutNews, aboutProcess as process, aboutRoles as roles, socialLinks } from '@/lib/about-content';
+import { aboutContent, socialLinks } from '@/lib/about-content';
 import { img, imgUrl } from '@/lib/img';
+import { useLang } from '@/lib/useLang';
+
+const useAbout = () => aboutContent(useLang().lang);
 
 // "275 juta+" → <CountUp 275/> juta+ ; "1,016" keeps its thousands separator
 function StatValue({ text }) {
@@ -46,6 +49,8 @@ export default function AboutUs() {
 
 // Hero: photo card, social links on top, the title alone at the bottom (two lines on desktop)
 function Hero({ refs }) {
+  const { t } = useLang();
+  const { aboutHero: hero } = useAbout();
   const links = hero.social.map((id) => socialLinks.find((l) => l.id === id)).filter(Boolean);
 
   return (
@@ -58,7 +63,7 @@ function Hero({ refs }) {
           <ul>
             {links.map((l) => (
               <li key={l.id}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label} (tab baharu)`}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={t(`${l.label} (tab baharu)`, `${l.label} (new tab)`)}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d={l.icon} />
                   </svg>
@@ -77,7 +82,7 @@ function Hero({ refs }) {
               href={hero.aifa.reel}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Tonton video AIFA di Instagram (tab baharu)"
+              aria-label={t('Tonton video AIFA di Instagram (tab baharu)', 'Watch the AIFA video on Instagram (new tab)')}
               style={{ backgroundImage: `url(${imgUrl(hero.aifa.poster, 480)})` }} /* reduced motion hides the video and shows this */
             >
               <video src={hero.aifa.video} poster={imgUrl(hero.aifa.poster, 480)} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
@@ -217,6 +222,7 @@ function useHandoff() {
 // The full-screen photo card under the hero (an empty spacer in the flow) and the fixed layer that
 // draws the photo through its moving window
 function HandoffCard({ handoff: { refs, on } }) {
+  const { aboutIntro: intro } = useAbout();
   const photo = withBase(intro.pillImage);
   return (
     <>
@@ -234,6 +240,7 @@ function HandoffCard({ handoff: { refs, on } }) {
 }
 
 function Intro({ handoff: { refs, on } }) {
+  const { aboutIntro: intro } = useAbout();
   const photo = withBase(intro.pillImage);
 
   return (
@@ -282,7 +289,14 @@ function Intro({ handoff: { refs, on } }) {
 // scroll track is six steps long: scrolling through it moves the active stage, the trace draws to
 // that object and its motion plays once. A stage scrolls straight to it.
 // Everything reads without JS: the first stage is active and all texts are in the DOM.
+// The scene is a generated drawing: only its description and the word on the badge change
+const PROCESS_SVG_EN = PROCESS_SVG
+  .replace(/aria-label="[^"]*"/, 'aria-label="The journey of a report: a member of the public sends a claim by phone, AI screens and assesses it, a government agency checks it, it is stamped as verified, the result is published on the portal, then shared on social media."')
+  .replace('>PALSU<', '>FALSE<');
+
 function Process() {
+  const { lang, t } = useLang();
+  const { aboutProcess: process } = useAbout();
   const trackRef = useRef(null);
   const [step, setStep] = useState(1);
   const n = process.steps.length;
@@ -341,7 +355,7 @@ function Process() {
           <div className="process-panel">
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
-            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
+            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: lang === 'en' ? PROCESS_SVG_EN : PROCESS_SVG }} />
           </figure>
 
           <div className="process-side">
@@ -349,7 +363,7 @@ function Process() {
               {process.steps.map((s, i) => (
                 <li key={s.title} className="process-step" aria-current={step === i + 1 ? 'step' : undefined}>
                   <button type="button" className="process-step__button" onClick={() => go(i + 1)}>
-                    <span className="process-step__title"><span className="sr-only">Peringkat {i + 1} daripada {n}: </span>{s.title}</span>
+                    <span className="process-step__title"><span className="sr-only">{t(`Peringkat ${i + 1} daripada ${n}: `, `Stage ${i + 1} of ${n}: `)}</span>{s.title}</span>
                   </button>
                   <div className="process-step__text">
                     <p>{s.text}</p>
@@ -369,6 +383,7 @@ function Process() {
 // text. With a mouse, pointing at a row opens it (and it stays open when the pointer leaves); click,
 // Enter or Space open it too, so touch and keyboard get the same result.
 function Roles() {
+  const { aboutRoles: roles } = useAbout();
   const [open, setOpen] = useState(0);
 
   return (
@@ -421,6 +436,7 @@ function intoColumns(photos, n) {
 }
 
 function Gallery({ photos, more }) {
+  const { t } = useLang();
   const rootRef = useRef(null);
   const dialogRef = useRef(null);
   const [cols, setCols] = useState(4);
@@ -496,13 +512,14 @@ function Gallery({ photos, more }) {
         onClick={(e) => e.target === e.currentTarget && dialogRef.current.close()}
       >
         {selected && <img {...img(selected.image, '100vw')} alt={selected.alt} />}
-        <IconButton variant="media" icon={X} label="Tutup foto" className="gallery-dialog__close" onClick={() => dialogRef.current.close()} />
+        <IconButton variant="media" icon={X} label={t('Tutup foto', 'Close photo')} className="gallery-dialog__close" onClick={() => dialogRef.current.close()} />
       </dialog>
     </div>
   );
 }
 
 function NewsGallery() {
+  const { aboutNews } = useAbout();
   return (
     <section className="about-news" id="berita-galeri" aria-labelledby="about-news-title">
       <div className="about-news__head">

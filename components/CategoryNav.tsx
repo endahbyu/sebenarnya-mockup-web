@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { categories } from "@/lib/content";
+import type { Category } from "@/lib/content";
+import { useLang } from "@/lib/useLang";
 import { Icon } from "./Icon";
 
 /** Sticks to the top of the news section; the active chip follows the row on screen. */
-export function CategoryNav() {
+export function CategoryNav({ categories }: { categories: Pick<Category, "id" | "name">[] }) {
+  const { t } = useLang();
   const [active, setActive] = useState(0);
   const list = useRef<HTMLUListElement>(null);
   const onScreen = useRef(0);
@@ -33,7 +35,7 @@ export function CategoryNav() {
       watch.disconnect();
       document.removeEventListener("scrollend", onScrollEnd);
     };
-  }, []);
+  }, [categories]);
 
   useEffect(() => {
     const ul = list.current!;
@@ -53,7 +55,7 @@ export function CategoryNav() {
   };
 
   return (
-    <nav className="cats" aria-label="Kategori berita">
+    <nav className="cats" aria-label={t("Kategori berita", "News categories")}>
       <ul ref={list}>
         {categories.map((c, i) => (
           <li key={c.id}>
@@ -61,7 +63,7 @@ export function CategoryNav() {
           </li>
         ))}
       </ul>
-      <button className="cats-next" type="button" aria-label="Kategori seterusnya" onClick={next}>
+      <button className="cats-next" type="button" aria-label={t("Kategori seterusnya", "Next category")} onClick={next}>
         <Icon name="chevron-right" />
       </button>
     </nav>

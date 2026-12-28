@@ -8,7 +8,9 @@ npm run dev      # http://localhost:3000
 npm run build    # hasil statik di out/
 ```
 
-- `app/`: halaman, layout dan `globals.css` (token warna ikut nama variable Figma)
+- `app/(ms)/` dan `app/en/`: alamat halaman Bahasa Melayu (`/`) dan Inggeris (`/en/`). Isi kedua-duanya dari `components/pages/`
+- `app/globals.css`: token warna ikut nama variable Figma
+- Teks dua bahasa: `t("Melayu", "English")` dalam komponen (`lib/useLang.tsx`). Artikel dan Tentang Kami: `lib/article-content.en.js` dan `lib/about-content.en.js`
 - `components/`: komponen laman utama, daripada Figma (Portal, "opt 2")
 - `components/about/`: halaman Tentang Kami (`/about-us/`) dan kod animasinya. Teks di `lib/about-content.js`
 - `components/claim/`: borang "Salur Kepada Kami" (demo, `sendReport` belum menghantar apa-apa)

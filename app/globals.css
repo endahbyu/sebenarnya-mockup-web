@@ -70,7 +70,6 @@ h1,h2,h3{font-weight:500}
 .lang-menu{position:absolute;right:0;top:48px;min-width:180px;padding:4px;border-radius:var(--radius-card);background:var(--color-card);box-shadow:var(--shadow-tile)}
 .lang-menu :is(a,button){display:block;width:100%;padding:10px 12px;border-radius:var(--radius-control);text-align:left}
 .lang-menu [aria-current]{background:var(--color-accent)}
-.lang-menu [disabled]{color:var(--color-muted-foreground);cursor:not-allowed}
 .menu-btn{display:none;position:relative;place-items:center;width:44px;height:44px;border-radius:var(--radius-control)}
 
 /* Article pages: the header stays on screen, with a line for how far the reader is */

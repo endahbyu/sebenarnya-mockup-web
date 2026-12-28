@@ -3,27 +3,29 @@ export type Kind = "palsu" | "penjelasan" | "waspada" | "makluman";
 /** A check in the strip under the hero. */
 export type Featured = { slug: string; kind: Kind; label: string; agency: string; title: string; text: string };
 
+type Translated = Featured & { en: Pick<Featured, "title" | "text"> };
+
 export type Article = { id: string; slug: string; logo: string; agency: string; date: string; title: string };
 
 export type Category = { id: Kind; label: string; name: string; articles: Article[] };
 
-export const featured: Featured[] = [
-  { slug: "pembaharuan-lesen-memandu-dalam-talian", kind: "makluman", label: "Makluman", agency: "JPJ", title: "Perbaharui lesen terus dalam talian.", text: "Pembaharuan lesen memandu hanya melalui portal rasmi JPJ, bukan pautan dalam mesej." },
-  { slug: "pautan-bantuan-tunai-whatsapp-palsu", kind: "palsu", label: "Palsu", agency: "MCMC", title: "Pautan bantuan tunai di WhatsApp itu palsu.", text: "Laman tiruan itu meminta butiran kad pengenalan dan akaun bank anda. Jangan isi." },
-  { slug: "amaran-hujan-lebat-pantai-timur-november", kind: "waspada", label: "Waspada", agency: "METMalaysia", title: "Hujan lebat tiga hari di Pantai Timur.", text: "Amaran hujan lebat dari 12 hingga 14 November 2026. Ikuti kemas kini rasmi." },
-  { slug: "harga-petrol-ron95-naik-20-sen-palsu", kind: "palsu", label: "Palsu", agency: "KPDN", title: "RON95 tidak naik 20 sen esok.", text: "Mesej yang tular itu palsu. Harga bahan api diumumkan secara rasmi setiap minggu." },
-  { slug: "pengujian-siren-sistem-amaran-awal-tsunami-malaysia-pada-28", kind: "makluman", label: "Makluman", agency: "METMalaysia", title: "Ujian siren amaran tsunami pada 28 Okt.", text: "Bunyi siren hari itu ialah ujian berjadual. Tiada tindakan diperlukan." },
-  { slug: "sekolah-selangor-beroperasi-seperti-biasa", kind: "penjelasan", label: "Penjelasan", agency: "KPM", title: "Sekolah di Selangor dibuka seperti biasa.", text: "Tiada arahan penutupan sekolah. Rujuk kenyataan rasmi di portal KPM." },
+export const featured: Translated[] = [
+  { slug: "pembaharuan-lesen-memandu-dalam-talian", kind: "makluman", label: "Makluman", agency: "JPJ", title: "Perbaharui lesen terus dalam talian.", text: "Pembaharuan lesen memandu hanya melalui portal rasmi JPJ, bukan pautan dalam mesej.", en: { title: "Renew your licence online.", text: "Driving licences are only renewed on the official JPJ portal, not through links in messages." } },
+  { slug: "pautan-bantuan-tunai-whatsapp-palsu", kind: "palsu", label: "Palsu", agency: "MCMC", title: "Pautan bantuan tunai di WhatsApp itu palsu.", text: "Laman tiruan itu meminta butiran kad pengenalan dan akaun bank anda. Jangan isi.", en: { title: "That WhatsApp cash aid link is false.", text: "The fake page asks for your identity card and bank account details. Do not fill it in." } },
+  { slug: "amaran-hujan-lebat-pantai-timur-november", kind: "waspada", label: "Waspada", agency: "METMalaysia", title: "Hujan lebat tiga hari di Pantai Timur.", text: "Amaran hujan lebat dari 12 hingga 14 November 2026. Ikuti kemas kini rasmi.", en: { title: "Three days of heavy rain on the East Coast.", text: "Heavy rain warning from 12 to 14 November 2026. Follow the official updates." } },
+  { slug: "harga-petrol-ron95-naik-20-sen-palsu", kind: "palsu", label: "Palsu", agency: "KPDN", title: "RON95 tidak naik 20 sen esok.", text: "Mesej yang tular itu palsu. Harga bahan api diumumkan secara rasmi setiap minggu.", en: { title: "RON95 is not going up 20 sen tomorrow.", text: "The viral message is false. Fuel prices are announced officially every week." } },
+  { slug: "pengujian-siren-sistem-amaran-awal-tsunami-malaysia-pada-28", kind: "makluman", label: "Makluman", agency: "METMalaysia", title: "Ujian siren amaran tsunami pada 28 Okt.", text: "Bunyi siren hari itu ialah ujian berjadual. Tiada tindakan diperlukan.", en: { title: "Tsunami warning siren test on 28 Oct.", text: "The sirens that day are a scheduled test. No action is needed." } },
+  { slug: "sekolah-selangor-beroperasi-seperti-biasa", kind: "penjelasan", label: "Penjelasan", agency: "KPM", title: "Sekolah di Selangor dibuka seperti biasa.", text: "Tiada arahan penutupan sekolah. Rujuk kenyataan rasmi di portal KPM.", en: { title: "Schools in Selangor are open as usual.", text: "There is no order to close schools. See the official statement on the KPM portal." } },
 ];
 
 /** Achievement carousel. Posters are shown whole; photos fill the frame. */
-export const gallery: { image: string; alt: string; poster?: boolean }[] = [
-  { image: "wsis.jpg", alt: "Wakil Sebenarnya.my dan penerima lain di pentas WSIS Prizes 2026" },
-  { image: "galeri-1.jpg", alt: "Poster Apa itu AIFA?", poster: true },
-  { image: "galeri-2.jpg", alt: "Dua orang melihat telefon bersama" },
-  { image: "galeri-3.jpg", alt: "Poster cara semak maklumat dengan AIFA", poster: true },
-  { image: "galeri-4.jpg", alt: "Seorang lelaki memegang telefon" },
-  { image: "galeri-5.jpg", alt: "Dua orang melihat tablet bersama" },
+export const gallery: { image: string; alt: string; altEn: string; poster?: boolean }[] = [
+  { image: "wsis.jpg", alt: "Wakil Sebenarnya.my dan penerima lain di pentas WSIS Prizes 2026", altEn: "Sebenarnya.my representatives and other recipients on stage at the WSIS Prizes 2026" },
+  { image: "galeri-1.jpg", alt: "Poster Apa itu AIFA?", altEn: "Poster: What is AIFA? (in Malay)", poster: true },
+  { image: "galeri-2.jpg", alt: "Dua orang melihat telefon bersama", altEn: "Two people looking at a phone together" },
+  { image: "galeri-3.jpg", alt: "Poster cara semak maklumat dengan AIFA", altEn: "Poster: how to check information with AIFA (in Malay)", poster: true },
+  { image: "galeri-4.jpg", alt: "Seorang lelaki memegang telefon", altEn: "A man holding a phone" },
+  { image: "galeri-5.jpg", alt: "Dua orang melihat tablet bersama", altEn: "Two people looking at a tablet together" },
 ];
 
 export const categories: Category[] = [
@@ -81,8 +83,6 @@ export const categories: Category[] = [
     ],
   },
 ];
-
-export const popularSearches = ["Bantuan tunai", "RON95", "Hujan lebat"];
 
 /** The design repeats shorter categories until the row holds nine cards. */
 export const ROW_LENGTH = 9;

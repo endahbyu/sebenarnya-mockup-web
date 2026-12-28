@@ -1,38 +1,49 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRight, Search, X } from "lucide-react";
 import { asset, page } from "@/lib/asset";
+import { useLang } from "@/lib/useLang";
 import ShareButton from "./article/ShareButton";
 import { Icon } from "./Icon";
 
 type Page = "home" | "article" | "about";
 
-const links: { id: Page; label: string; href: string; children?: { label: string; href: string }[] }[] = [
-  { id: "home", label: "Utama", href: "/#atas" },
-  { id: "article", label: "Artikel", href: "/article/" },
+type Text = readonly [ms: string, en: string];
+
+const links: { id: Page; label: Text; href: string; children?: { label: Text; href: string }[] }[] = [
+  { id: "home", label: ["Utama", "Home"], href: "/#atas" },
+  { id: "article", label: ["Artikel", "Articles"], href: "/article/" },
   {
     id: "about",
-    label: "Tentang Kami",
+    label: ["Tentang Kami", "About Us"],
     href: "/about-us/",
     children: [
-      { label: "Berita dan Galeri", href: "/about-us/#berita-galeri" },
-      { label: "Logo", href: "/about-us/#logo" },
+      { label: ["Berita dan Galeri", "News and Gallery"], href: "/about-us/#berita-galeri" },
+      { label: ["Logo", "Logo"], href: "/about-us/#logo" },
     ],
   },
 ];
+
+const languages = [
+  { id: "ms", label: "Bahasa Melayu" },
+  { id: "en", label: "English" },
+] as const;
 
 /** Order in which the menu's parts rise in. */
 const nth = (d: number) => ({ "--d": d }) as CSSProperties;
 
 /** `share`: title of the article being read. The header then has the search button and stays on screen, and
     once the title has scrolled away it shows how far the reader is and a share button. On phones and tablets
-    that takes the place of BM; on desktop only the title, search and share are left, and scrolling up brings
+    that takes the place of the language button; on desktop only the title, search and share are left, and scrolling up brings
     the full header back. */
 export function Header({ current, share }: { current?: Page; share?: string }) {
+  const { lang, t, href } = useLang();
+  const path = usePathname().replace(/^\/en(?=\/|$)/, "") || "/"; // the same page without its language
   const [menu, setMenu] = useState(false);
-  const [lang, setLang] = useState(false);
+  const [langMenu, setLangMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const progress = useRef<HTMLSpanElement>(null);
   const [search, setSearch] = useState(false);
@@ -43,11 +54,11 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
   const langButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!lang) return;
-    const onClick = (e: MouseEvent) => !(e.target as Element).closest(".lang") && setLang(false);
+    if (!langMenu) return;
+    const onClick = (e: MouseEvent) => !(e.target as Element).closest(".lang") && setLangMenu(false);
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setLang(false);
+      setLangMenu(false);
       langButton.current?.focus();
     };
     document.addEventListener("click", onClick);
@@ -56,7 +67,7 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
     };
-  }, [lang]);
+  }, [langMenu]);
 
   useEffect(() => {
     const title = document.querySelector(".post-title");
@@ -73,7 +84,7 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
       }
       const past = title.getBoundingClientRect().bottom < 64 && !(up && wide.matches);
       setScrolled(past);
-      if (past) setLang(false);
+      if (past) setLangMenu(false);
       const end = body.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
       const read = end > 0 ? Math.min(window.scrollY / end, 1) : 1;
       if (progress.current) progress.current.style.transform = `scaleX(${read})`;
@@ -144,13 +155,13 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
           )}
         </button>
-        <a className="logo" onClick={onMenuClick} href={page("/#atas")} aria-label="Sebenarnya.my, laman utama">
+        <a className="logo" onClick={onMenuClick} href={href("/#atas")} aria-label={t("Sebenarnya.my, laman utama", "Sebenarnya.my, home page")}>
           <img src={asset("img/logo.png")} alt="" width={141} height={17} />
         </a>
         {share && <p className="header-title" aria-hidden="true">{share}</p>}
-        <nav className="nav" aria-label="Utama">
+        <nav className="nav" aria-label={t("Utama", "Main")}>
           {links.map((l) => (
-            <a key={l.id} href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>{l.label}</a>
+            <a key={l.id} href={href(l.href)} aria-current={current === l.id ? "page" : undefined}>{t(...l.label)}</a>
           ))}
         </nav>
         <div className="actions">
@@ -160,7 +171,7 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
               ref={searchForm}
               className="header-search"
               role="search"
-              action={page("/article/")}
+              action={href("/article/")}
               onSubmit={(e) => {
                 if (query.current.trim()) return;
                 e.preventDefault();
@@ -168,40 +179,59 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
               }}
             >
               <div className="header-field">
-                <button type="submit" aria-label="Cari"><Search size={16} strokeWidth={1.75} aria-hidden="true" /></button>
+                <button type="submit" aria-label={t("Cari", "Search")}><Search size={16} strokeWidth={1.75} aria-hidden="true" /></button>
                 <input
                   name="q"
                   type="text"
                   autoComplete="off"
                   enterKeyHint="search"
-                  aria-label="Cari tajuk atau dakwaan"
-                  placeholder="Cari tajuk atau dakwaan"
+                  aria-label={t("Cari tajuk atau dakwaan", "Search titles or claims")}
+                  placeholder={t("Cari tajuk atau dakwaan", "Search titles or claims")}
                   defaultValue={query.current}
                   onChange={(e) => { query.current = e.target.value; }}
                 />
               </div>
-              <button className="search-btn" type="button" aria-label="Tutup carian" onClick={dismissSearch}>
+              <button className="search-btn" type="button" aria-label={t("Tutup carian", "Close search")} onClick={dismissSearch}>
                 <X size={24} strokeWidth={1.5} aria-hidden="true" />
               </button>
             </form>
           ) : (
-            <button ref={searchButton} className="search-btn" type="button" aria-label="Cari" onClick={() => { setMenu(false); setSearch(true); }}>
+            <button ref={searchButton} className="search-btn" type="button" aria-label={t("Cari", "Search")} onClick={() => { setMenu(false); setSearch(true); }}>
               <Search size={24} strokeWidth={1.5} aria-hidden="true" />
             </button>
           ))}
           {share && scrolled && !menu && <ShareButton title={share} bar />}
           <div className="lang lang-switch">
-            <button ref={langButton} className="lang-btn" type="button" aria-expanded={lang} aria-controls="lang-menu" aria-label="Bahasa: BM" onClick={() => setLang(!lang)}>
-              BM <Icon name="chevron-down" />
+            <button ref={langButton} className="lang-btn" type="button" aria-expanded={langMenu} aria-controls="lang-menu" aria-label={t("Bahasa: BM", "Language: EN")} onClick={() => setLangMenu(!langMenu)}>
+              {t("BM", "EN")} <Icon name="chevron-down" />
             </button>
-            <ul className="lang-menu" id="lang-menu" hidden={!lang}>
-              <li>
-                <button type="button" aria-current="true" onClick={() => { setLang(false); langButton.current?.focus(); }}>Bahasa Melayu</button>
-              </li>
-              <li><button type="button" disabled>English</button></li>
+            <ul className="lang-menu" id="lang-menu" hidden={!langMenu}>
+              {languages.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={page(l.id === "en" ? `/en${path}` : path)}
+                    lang={l.id}
+                    hrefLang={l.id}
+                    aria-current={l.id === lang ? "true" : undefined}
+                    onClick={(e) => {
+                      // Keeps the search, filter and section of the page being read
+                      if (l.id !== lang) {
+                        e.currentTarget.search = window.location.search;
+                        e.currentTarget.hash = window.location.hash;
+                        return;
+                      }
+                      e.preventDefault();
+                      setLangMenu(false);
+                      langButton.current?.focus();
+                    }}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
-          <a className="btn btn-filled btn-sm" href={page("/submit-claim/")}>Salur Kepada Kami</a>
+          <a className="btn btn-filled btn-sm" href={href("/submit-claim/")}>{t("Salur Kepada Kami", "Report a Claim")}</a>
         </div>
       </div>
       {share && <div className="header-progress" aria-hidden="true"><span ref={progress} /></div>}
@@ -211,14 +241,14 @@ export function Header({ current, share }: { current?: Page; share?: string }) {
         <ul className="menu-links">
           {links.flatMap((l) => [{ ...l, sub: false }, ...(l.children ?? []).map((c) => ({ ...c, id: "", sub: true }))]).map((l, i) => (
             <li key={l.href} className="menu-reveal" style={nth(i)}>
-              <a className={l.sub ? "is-sub" : undefined} href={page(l.href)} aria-current={current === l.id ? "page" : undefined}>
-                {l.label}
+              <a className={l.sub ? "is-sub" : undefined} href={href(l.href)} aria-current={current === l.id ? "page" : undefined}>
+                {t(...l.label)}
                 <ArrowRight size={24} strokeWidth={2} aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
-        <a className="btn btn-filled" href={page("/submit-claim/")}>Salur Kepada Kami</a>
+        <a className="btn btn-filled" href={href("/submit-claim/")}>{t("Salur Kepada Kami", "Report a Claim")}</a>
       </nav>
     </header>
   );
