@@ -185,8 +185,6 @@
 .row.related .scroller { padding-block: 32px 80px; }
 @media (max-width: 600px) {
   .row.related { padding-bottom: 56px; }
-  .row.related .row-head { height: auto; }
-  .row.related .row-btns { display: none; } /* swiped by hand; the heading keeps one line */
   .row.related .scroller { padding-block: 24px; }
   .row.related .card { width: 288px; }
 }

@@ -73,10 +73,6 @@ export function FeaturedStrip() {
     <section className="featured" aria-labelledby="featured-h">
       <div className="featured-head">
         <h2 id="featured-h">Semakan fakta pilihan</h2>
-        <div className="row-btns">
-          <button className="page-btn" type="button" aria-label="Semakan pilihan: sebelumnya" onClick={() => step(-1)}><Icon name="chevron-left" /></button>
-          <button className="page-btn" type="button" aria-label="Semakan pilihan: seterusnya" onClick={() => step(1)}><Icon name="chevron-right" /></button>
-        </div>
       </div>
       <ul className="featured-strip" ref={strip}>
         {Array.from({ length: SETS }, (_, set) =>
@@ -91,6 +87,10 @@ export function FeaturedStrip() {
           )),
         )}
       </ul>
+      <div className="featured-nav row-btns">
+        <button className="page-btn" type="button" aria-label="Semakan pilihan: sebelumnya" onClick={() => step(-1)}><Icon name="chevron-left" /></button>
+        <button className="page-btn" type="button" aria-label="Semakan pilihan: seterusnya" onClick={() => step(1)}><Icon name="chevron-right" /></button>
+      </div>
     </section>
   );
 }

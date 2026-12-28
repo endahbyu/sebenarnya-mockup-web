@@ -39,10 +39,6 @@ export function ArticleRow({ category, related = false }: { category: Category; 
     <section className={related ? "row related" : "row"} id={`berita-${id}`} aria-labelledby={`h-${id}`}>
       <div className="row-head">
         <h2 id={`h-${id}`}>{name}</h2>
-        <div className="row-btns" hidden={fits}>
-          <button className="page-btn" type="button" aria-label={`${name}: sebelumnya`} onClick={() => step(-1)}><Icon name="chevron-left" /></button>
-          <button className="page-btn" type="button" aria-label={`${name}: seterusnya`} onClick={() => step(1)}><Icon name="chevron-right" /></button>
-        </div>
       </div>
       <div className="scroller" ref={scroller}>
         {Array.from({ length: count }, (_, i) => {
@@ -51,6 +47,10 @@ export function ArticleRow({ category, related = false }: { category: Category; 
         })}
       </div>
       <div className="row-more">
+        <div className="row-btns" hidden={fits}>
+          <button className="page-btn" type="button" aria-label={`${name}: sebelumnya`} onClick={() => step(-1)}><Icon name="chevron-left" /></button>
+          <button className="page-btn" type="button" aria-label={`${name}: seterusnya`} onClick={() => step(1)}><Icon name="chevron-right" /></button>
+        </div>
         <a className="btn btn-secondary" href={page(`/article/?jenis=${id}`)} aria-label={`Lihat lagi ${name.toLowerCase()}`}>
           Lihat lagi <Icon name="arrow-right-secondary" />
         </a>

@@ -144,7 +144,8 @@ h1,h2,h3{font-weight:500}
 /* Semakan fakta pilihan: a strip of text cards between two full-width lines. The first card starts on the
    page gutter, with the end of the previous one showing before it */
 .featured{padding-block:64px 40px}
-.featured-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:calc(var(--gutter) + 24px)}
+.featured-head,.featured-nav{padding-inline:calc(var(--gutter) + 24px)}
+.featured-nav{margin-top:32px}
 .featured-head h2{font-size:28px;line-height:34px}
 .featured-strip{display:flex;margin-top:32px;border-block:1px solid var(--color-border);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
 .featured-strip::-webkit-scrollbar{display:none}
@@ -202,13 +203,14 @@ h1,h2,h3{font-weight:500}
 /* Article rows */
 .row{padding:var(--section-y) 0;border-top:1px solid var(--color-hairline);scroll-margin-top:46px}
 .row:first-child{border-color:transparent}
-.row-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:var(--gutter);height:42px}
+.row-head{padding-inline:var(--gutter)}
 .row-head h2{font-size:28px;line-height:34px}
 .row-btns{display:flex;gap:8px}
 .row-btns[hidden]{display:none}
 .scroller{display:flex;gap:var(--gap-stories);padding:var(--section-head) var(--gutter) 48px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
 .scroller::-webkit-scrollbar{display:none}
-.row-more{display:flex;justify-content:flex-end;padding-inline:var(--gutter);position:relative}
+.row-more{display:flex;align-items:center;padding-inline:var(--gutter);position:relative}
+.row-more .btn{margin-left:auto}
 .card{flex:none;width:384px;border-radius:var(--radius-card);scroll-snap-align:start;display:flex;flex-direction:column;gap:24px}
 .card:focus-visible{outline-offset:8px}
 .card-m{position:relative;height:280px;border-radius:var(--radius-card);overflow:hidden}
@@ -374,7 +376,8 @@ h1,h2,h3{font-weight:500}
 
   /* the text of the first card starts on the gutter, its line just outside the strip */
   .featured{padding-block:64px 32px}
-  .featured-head{align-items:center;gap:8px;padding-inline:var(--page-x)}
+  .featured-head,.featured-nav{padding-inline:var(--page-x)}
+  .featured-nav{margin-top:20px}
   .featured-head h2{font-size:24px;line-height:29px}
   .featured-strip{margin:20px 0 0 var(--page-x);scroll-padding-inline:0}
   .featured-strip li{width:280px;scroll-margin-left:-21px}
@@ -390,10 +393,8 @@ h1,h2,h3{font-weight:500}
   .cats::after,.cats-next{display:none}
 
   .row{scroll-margin-top:56px}
-  .row-head{align-items:flex-start;height:34px}
   .row-more .btn{height:44px;padding-inline:20px}
   .scroller{padding-block:24px}
-  .row-btns{margin-block:-4px}
   .card{width:288px}
 
   .about{padding:var(--section-y) 0}
