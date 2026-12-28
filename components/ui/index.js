@@ -6,6 +6,8 @@ export { default as Chip } from './Chip';
 export { default as CopyLink } from './CopyLink';
 export { Field, Input, Select, Textarea } from './Field';
 export { default as FileDrop } from './FileDrop';
+export { default as InlineSelect } from './InlineSelect';
 export { default as Pagination } from './Pagination';
 export { default as StoryCard } from './StoryCard';
+export { default as Tab } from './Tab';
 export { default as Verdict } from './Verdict';

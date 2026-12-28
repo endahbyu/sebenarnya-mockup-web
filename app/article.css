@@ -37,7 +37,7 @@
 .article-page .articles-filters { display: flex; flex-direction: column; gap: var(--gap-group); }
 @media (min-width: 901px) { .article-page .articles-filters { margin-top: calc(-1 * var(--gap-block)); } } /* the hero already brings its own air, as in Figma 23-682 */
 
-/* Category chips on the left; date and search on the right */
+/* Category tabs on the left; date and search on the right */
 .article-page .articles-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -45,37 +45,37 @@
   justify-content: space-between;
   gap: var(--gap-group);
 }
-.article-page .articles-toolbar .articles-chips { flex: 1 1 540px; min-width: 0; } /* the five chips on one line */
-.article-page .articles-toolbar__side { display: flex; flex: 0 1 503px; gap: var(--gap-group); } /* ds-allow: width from the design */
-.article-page .articles-toolbar__side .ui-input-wrap { flex: 1 1 auto; }
+.article-page .articles-toolbar .articles-tabs { flex: 1 1 460px; min-width: 0; } /* the five tabs on one line */
+.article-page .articles-toolbar__side { display: flex; flex: none; align-items: center; gap: var(--spacing-24); }
+.article-page .articles-toolbar__side .ui-input-wrap { flex: none; width: 304px; } /* ds-allow: width from the design */
 .article-page .articles-toolbar__side .ui-input { text-overflow: ellipsis; }
 
-.article-page .articles-select { flex: 0 0 184px; } /* ds-allow: width from the design */
+.article-page .articles-total { display: none; } /* phones only */
 
 .article-page .articles-range { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
 
-/* Category chips: one line; scrolls sideways, arrows only when it overflows */
-.article-page .articles-chips { display: flex; align-items: center; gap: var(--gap-inline); }
-.article-page .articles-chips__bar {
+/* Category tabs: one line; scrolls sideways, arrows only when it overflows */
+.article-page .articles-tabs { display: flex; align-items: center; gap: var(--gap-inline); }
+.article-page .articles-tabs__bar {
   --fade-start: var(--color-foreground); /* mask: only the alpha matters */
   --fade-end: var(--color-foreground);
   display: flex;
   flex: 1 1 auto;
-  gap: var(--gap-inline);
+  gap: var(--spacing-32);
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  margin-inline: calc(var(--spacing-2) * -1); /* the first chip still lines up with the page */
+  margin-inline: calc(var(--spacing-2) * -1); /* the first tab still lines up with the page */
   padding: var(--spacing-2); /* room for the focus ring */
   -webkit-mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
   mask-image: linear-gradient(90deg, var(--fade-start), var(--color-foreground) 32px, var(--color-foreground) calc(100% - 32px), var(--fade-end));
 }
-.article-page .articles-chips__bar::-webkit-scrollbar { display: none; }
-.article-page .articles-chips__bar.fade-start { --fade-start: transparent; }
-.article-page .articles-chips__bar.fade-end { --fade-end: transparent; }
+.article-page .articles-tabs__bar::-webkit-scrollbar { display: none; }
+.article-page .articles-tabs__bar.fade-start { --fade-start: transparent; }
+.article-page .articles-tabs__bar.fade-end { --fade-end: transparent; }
 
-.article-page .articles-chips .articles-chips__arrow { display: none; flex: none; }
-.article-page .articles-chips.has-overflow .articles-chips__arrow { display: inline-flex; }
+.article-page .articles-tabs .articles-tabs__arrow { display: none; flex: none; }
+.article-page .articles-tabs.has-overflow .articles-tabs__arrow { display: inline-flex; }
 
 /* Agency avatar (logo or monogram) */
 .article-page .agency-avatar {
@@ -159,15 +159,14 @@
 @media (max-width: 900px) {
   .article-page .articles-hero { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--gap-group); min-height: 0; padding-block: var(--spacing-64); }
   .article-page .articles-hero__lead { flex: none; }
-  .article-page .articles-toolbar__side { flex-basis: 100%; }
+  .article-page .articles-toolbar__side { flex: 1 0 100%; }
+  .article-page .articles-toolbar__side .ui-input-wrap { flex: 1 1 auto; width: auto; }
 }
 @media (max-width: 600px) {
   .article-page .articles-grid { row-gap: var(--spacing-56); }
 }
 @media (max-width: 600px) {
   .article-page .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
-  .article-page .articles-toolbar__side { flex-direction: column-reverse; } /* search first, then the date */
-  .article-page .articles-select { flex: none; }
   .article-page .articles-hero { padding-block: var(--spacing-40); }
 }
 /* Article detail: layout and type from Figma 23-983, vertical rhythm measured on blog.google.
@@ -255,10 +254,19 @@
 }
 .article-page .post-body h2 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-heading); }
 
-/* Phones: the category chips scroll by swipe, so their arrow buttons go */
+/* Phones: search, then the tabs on a line from edge to edge (they scroll by swipe, no arrows),
+   then how many articles and the date */
 @media (max-width: 600px) {
-  .article-page .articles-chips .articles-chips__arrow,
-  .article-page .articles-chips.has-overflow .articles-chips__arrow { display: none; }
+  .article-page .articles-tabs .articles-tabs__arrow,
+  .article-page .articles-tabs.has-overflow .articles-tabs__arrow { display: none; }
+  .article-page .articles .articles-toolbar { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--gap-group); }
+  .article-page .articles-toolbar__side { display: contents; }
+  .article-page .articles-toolbar__side .ui-input-wrap { order: -1; flex: 1 0 100%; margin-bottom: var(--spacing-8); }
+  .article-page .articles .articles-toolbar .articles-tabs { flex: none; box-sizing: border-box; width: calc(100% + 2 * var(--articles-side)); margin-inline: calc(var(--articles-side) * -1); border-bottom: var(--border-width) solid var(--color-border); }
+  .article-page .articles-tabs__bar { gap: var(--spacing-24); margin: 0; padding: 0 var(--articles-side); scroll-padding-inline: var(--articles-side); -webkit-mask-image: none; mask-image: none; }
+  .article-page .articles-total { display: block; flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--color-muted-foreground); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); text-overflow: ellipsis; white-space: nowrap; }
+  .article-page .articles-date { font-size: var(--text-body-sm); }
+  .article-page .articles-results { margin-top: calc(var(--spacing-16) - var(--gap-block)); }
 }
 
 /* ═══ Search results (?q=): one 840 column, the same as an article ═══ */
@@ -269,7 +277,7 @@
 .article-page .articles-search .ui-input::-webkit-search-cancel-button { display: none; }
 .article-page .articles-search .articles-search__clear { position: absolute; top: 50%; right: var(--spacing-2); translate: 0 -50%; }
 .article-page .articles--search .articles-toolbar { flex-wrap: nowrap; margin-top: var(--spacing-24); }
-.article-page .articles--search .articles-chips { flex: 1 1 auto; }
+.article-page .articles--search .articles-tabs { flex: 1 1 auto; }
 .article-page .articles--search .articles-range { margin-top: var(--gap-group); }
 .article-page .articles-count { margin: var(--spacing-40) 0 0; color: var(--color-muted-foreground); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-regular); }
 .article-page .articles-list { margin: 0; padding: 0; list-style: none; }
@@ -282,13 +290,11 @@
 .article-page .articles-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-inline); margin-top: var(--spacing-12); }
 @media (max-width: 600px) {
   .ui-scope.ui-scope.article-page > section.articles.articles--search { padding-top: var(--spacing-24); }
-  /* date and chips in one row that swipes to the edge of the screen */
-  .article-page .articles--search .articles-toolbar { justify-content: flex-start; gap: var(--gap-inline); margin: var(--spacing-16) calc(var(--articles-side) * -1) 0; padding-inline: var(--articles-side); overflow-x: auto; scrollbar-width: none; }
-  .article-page .articles--search .articles-toolbar::-webkit-scrollbar { display: none; }
-  .article-page .articles--search .articles-select { order: -1; flex: none; }
-  .article-page .articles--search .articles-chips { flex: none; }
-  .article-page .articles--search .articles-chips__bar { overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .article-page .articles-count { margin-top: var(--spacing-24); font-size: var(--text-body-sm); }
+  .article-page .articles--search .articles-toolbar { flex-wrap: wrap; margin-top: var(--spacing-8); }
+  .article-page .articles--search .articles-toolbar .articles-tabs { flex: none; }
+  .article-page .articles--search .articles-empty { padding-block: var(--spacing-56); } /* still one screen on small phones */
+  /* the count sits beside the date; the heading stays for screen readers */
+  .article-page .articles-count { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* Nothing found: the message already offers "Salur Kepada Kami", so the banner that repeats it goes */
 .article-page:has(.articles-empty) + .cta { display: none; }

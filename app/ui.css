@@ -670,6 +670,49 @@
   height: var(--size-icon);
   pointer-events: none;
 }
+/* ── InlineSelect — a choice without a box, for filters above a list ─────── */
+.ui-scope .ui-inline-select {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-inline);
+  height: var(--size-control);
+  border-radius: var(--radius-control);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  white-space: nowrap;
+  transition: var(--transition-colors);
+}
+.ui-scope .ui-inline-select > .ui-icon { width: var(--size-icon); height: var(--size-icon); }
+.ui-scope .ui-inline-select > select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; opacity: 0; font-size: var(--text-16); cursor: pointer; }
+.ui-scope .ui-inline-select:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+@media (hover: hover) and (pointer: fine) { .ui-scope .ui-inline-select:hover { color: var(--color-muted-foreground); } }
+/* ── Tab — one category above a list; the chosen one has the header's 2px line ── */
+.ui-scope .ui-tab {
+  position: relative;
+  flex: none;
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--text-label--font-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition-colors);
+}
+.ui-scope .ui-tab::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-2); background: var(--color-foreground); opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
+.ui-scope .ui-tab[aria-pressed='true'] { color: var(--color-foreground); }
+.ui-scope .ui-tab[aria-pressed='true']::after { opacity: 1; }
+.ui-scope .ui-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(var(--focus-ring-width) * -1); }
+@media (hover: hover) and (pointer: fine) { .ui-scope .ui-tab:hover { color: var(--color-foreground); } }
 /* ── Menu surface — every pop-up list (nav dropdown, language, Kongsi) ────
    One surface, one shadow, one pop-in from the trigger edge. Components add
    .ui-menu to their list and only set width and transform-origin. */

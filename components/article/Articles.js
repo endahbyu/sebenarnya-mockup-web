@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
-import { Button, Chip, IconButton, Input, Pagination, Select } from '@/components/ui';
+import { Button, IconButton, InlineSelect, Input, Pagination, Tab } from '@/components/ui';
 import { articlesFor, statusFor } from '@/lib/articles';
 import { keywords, normalize } from '@/lib/keywords';
 import { matchesQuery } from '@/lib/searchArticles';
@@ -25,8 +25,8 @@ const DATE_OPTIONS = [
   { id: 'custom', label: ['Pilih tarikh', 'Choose dates'] },
 ];
 
-// Category chips: the four verdicts
-const CHIP_IDS = ['palsu', 'penjelasan', 'waspada', 'makluman'];
+// Category tabs: the four verdicts
+const TAB_IDS = ['palsu', 'penjelasan', 'waspada', 'makluman'];
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -61,7 +61,7 @@ function filterArticles(lang, query, category, range, from, to) {
 /**
  * Artikel page.
  * Hero: title on the left, lead on the right.
- * Filters: category chips on the left; date range and search on the right.
+ * Filters: category tabs on the left; date range and search on the right.
  * Search results (?q=, or Enter in the search field): the search box on top, then a list, best match first.
  * Results: a 3-column card grid, 12 per page, with pagination under it.
  */
@@ -111,7 +111,7 @@ export default function Articles() {
     if (n > 1) setPage(n);
     // ?jenis=palsu from Utama's "Lihat lagi": open with that kind of check selected
     const jenis = params.get('jenis');
-    const kind = jenis && CHIP_IDS.includes(jenis) ? jenis : 'all';
+    const kind = jenis && TAB_IDS.includes(jenis) ? jenis : 'all';
     if (kind !== 'all') setCategory(kind);
     lastFilters.current = JSON.stringify([q || '', kind, 'all', '', '']); // the ?q= / ?jenis= just restored is not a new filter
     restored.current = true;
@@ -158,7 +158,7 @@ export default function Articles() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollPage(grid.getBoundingClientRect().top + window.scrollY - head - 24, { immediate: reduce });
   };
-  const chips = CHIP_IDS.map((id) => ({ id, label: statusFor(lang)[id].label }));
+  const categories = TAB_IDS.map((id) => ({ id, label: statusFor(lang)[id].label }));
 
   const resetFilters = () => {
     setCategory('all');
@@ -188,6 +188,77 @@ export default function Articles() {
   };
 
   const term = query.trim();
+  // Filters, the same on the page and in the results
+  // Category tabs: one line, scrolls sideways with the arrows when it overflows
+  const tabs = (
+    <div className={`articles-tabs${scroll.overflow ? ' has-overflow' : ''}`}>
+      <IconButton
+        icon={ChevronLeft}
+        label={t('Kategori sebelumnya', 'Previous category')}
+        className="articles-tabs__arrow"
+        disabled={!scroll.prev}
+        onClick={() => scrollBar(-1)}
+      />
+
+      <div
+        className={`articles-tabs__bar${scroll.prev ? ' fade-start' : ''}${scroll.next ? ' fade-end' : ''}`}
+        ref={barRef}
+        role="toolbar"
+        aria-label={t('Tapis mengikut kategori', 'Filter by category')}
+        onScroll={updateScroll}
+      >
+        {[{ id: 'all', label: t('Semua', 'All') }, ...categories].map((c) => (
+          <Tab
+            key={c.id}
+            pressed={category === c.id}
+            onClick={(e) => {
+              setCategory(c.id);
+              e.currentTarget.scrollIntoView({ behavior: smoothOrInstant(), block: 'nearest', inline: 'nearest' });
+            }}
+          >
+            {c.label}
+          </Tab>
+        ))}
+      </div>
+
+      <IconButton
+        icon={ChevronRight}
+        label={t('Kategori seterusnya', 'Next category')}
+        className="articles-tabs__arrow"
+        disabled={!scroll.next}
+        onClick={() => scrollBar(1)}
+      />
+    </div>
+  );
+  const date = (
+    <InlineSelect
+      aria-label={t('Tapis mengikut tarikh', 'Filter by date')}
+      options={DATE_OPTIONS.map((o) => ({ value: o.id, label: t(...o.label) }))}
+      value={range}
+      onChange={(e) => setRange(e.target.value)}
+      className="articles-date"
+    />
+  );
+  const customRange = range === 'custom' && (
+    <div className="articles-range">
+      <label className="ui-field">
+        <span className="ui-label">{t('Dari', 'From')}</span>
+        <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+      </label>
+      <label className="ui-field">
+        <span className="ui-label">{t('Hingga', 'To')}</span>
+        <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+      </label>
+    </div>
+  );
+  const total = t(`${list.length} artikel`, `${list.length} ${list.length === 1 ? 'article' : 'articles'}`);
+  // Phones only, beside the date; screen readers get the live count instead
+  const count = (
+    <span className="articles-total" aria-hidden="true">
+      {total}{searching && term && list.length > 0 && t(` untuk “${term}”`, ` for “${term}”`)}
+    </span>
+  );
+
   if (searching) {
     const filtered = category !== 'all' || range !== 'all';
     const others = filtered ? filterArticles(lang, query, 'all', 'all', '', '').length : 0; // found, but hidden by the filters
@@ -208,69 +279,15 @@ export default function Articles() {
           {query && <IconButton icon={X} variant="ghost" label={t('Padam carian', 'Clear search')} className="articles-search__clear" onClick={(e) => { changeQuery(''); searchRef.current.querySelector('input').focus(); }} />}
         </div>
         <div className="articles-toolbar">
-          {/* Category chips: one line, scrolls sideways with the arrows when it overflows */}
-          <div className={`articles-chips${scroll.overflow ? ' has-overflow' : ''}`}>
-            <IconButton
-              icon={ChevronLeft}
-              label={t('Kategori sebelumnya', 'Previous category')}
-              className="articles-chips__arrow"
-              disabled={!scroll.prev}
-              onClick={() => scrollBar(-1)}
-            />
-
-            <div
-              className={`articles-chips__bar${scroll.prev ? ' fade-start' : ''}${scroll.next ? ' fade-end' : ''}`}
-              ref={barRef}
-              role="toolbar"
-              aria-label={t('Tapis mengikut kategori', 'Filter by category')}
-              onScroll={updateScroll}
-            >
-              {[{ id: 'all', label: t('Semua', 'All') }, ...chips].map((c) => (
-                <Chip
-                  key={c.id}
-                  pressed={category === c.id}
-                  onClick={(e) => {
-                    setCategory(c.id);
-                    e.currentTarget.scrollIntoView({ behavior: smoothOrInstant(), block: 'nearest', inline: 'nearest' });
-                  }}
-                >
-                  {c.label}
-                </Chip>
-              ))}
-            </div>
-
-            <IconButton
-              icon={ChevronRight}
-              label={t('Kategori seterusnya', 'Next category')}
-              className="articles-chips__arrow"
-              disabled={!scroll.next}
-              onClick={() => scrollBar(1)}
-            />
-          </div>
-
-            <Select pill aria-label={t('Tapis mengikut tarikh', 'Filter by date')} value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
-              {DATE_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>{t(...o.label)}</option>
-              ))}
-            </Select>
-
+          {tabs}
+          {count}
+          {date}
         </div>
-        {range === 'custom' && (
-          <div className="articles-range">
-            <label className="ui-field">
-              <span className="ui-label">{t('Dari', 'From')}</span>
-              <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
-            </label>
-            <label className="ui-field">
-              <span className="ui-label">{t('Hingga', 'To')}</span>
-              <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
-            </label>
-          </div>
-        )}
+        {customRange}
 
         {list.length > 0 && (
           <h1 className="articles-count" aria-live="polite">
-            {t(`${list.length} artikel`, `${list.length} ${list.length === 1 ? 'article' : 'articles'}`)}{term && t(` untuk “${term}”`, ` for “${term}”`)}
+            {total}{term && t(` untuk “${term}”`, ` for “${term}”`)}
           </h1>
         )}
         {list.length > 0 ? (
@@ -310,56 +327,15 @@ export default function Articles() {
         </p>
       </header>
 
-      <p className="ui-sr-only" aria-live="polite">{t(`${list.length} artikel`, `${list.length} ${list.length === 1 ? 'article' : 'articles'}`)}</p>
+      <p className="ui-sr-only" aria-live="polite">{total}</p>
 
       <div className="articles-filters">
         <div className="articles-toolbar">
-          {/* Category chips: one line, scrolls sideways with the arrows when it overflows */}
-          <div className={`articles-chips${scroll.overflow ? ' has-overflow' : ''}`}>
-            <IconButton
-              icon={ChevronLeft}
-              label={t('Kategori sebelumnya', 'Previous category')}
-              className="articles-chips__arrow"
-              disabled={!scroll.prev}
-              onClick={() => scrollBar(-1)}
-            />
-
-            <div
-              className={`articles-chips__bar${scroll.prev ? ' fade-start' : ''}${scroll.next ? ' fade-end' : ''}`}
-              ref={barRef}
-              role="toolbar"
-              aria-label={t('Tapis mengikut kategori', 'Filter by category')}
-              onScroll={updateScroll}
-            >
-              {[{ id: 'all', label: t('Semua', 'All') }, ...chips].map((c) => (
-                <Chip
-                  key={c.id}
-                  pressed={category === c.id}
-                  onClick={(e) => {
-                    setCategory(c.id);
-                    e.currentTarget.scrollIntoView({ behavior: smoothOrInstant(), block: 'nearest', inline: 'nearest' });
-                  }}
-                >
-                  {c.label}
-                </Chip>
-              ))}
-            </div>
-
-            <IconButton
-              icon={ChevronRight}
-              label={t('Kategori seterusnya', 'Next category')}
-              className="articles-chips__arrow"
-              disabled={!scroll.next}
-              onClick={() => scrollBar(1)}
-            />
-          </div>
+          {tabs}
+          {count}
 
           <div className="articles-toolbar__side">
-            <Select pill aria-label={t('Tapis mengikut tarikh', 'Filter by date')} value={range} onChange={(e) => setRange(e.target.value)} className="articles-select">
-              {DATE_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>{t(...o.label)}</option>
-              ))}
-            </Select>
+            {date}
 
             <Input
               type="search"
@@ -375,18 +351,7 @@ export default function Articles() {
           </div>
         </div>
 
-        {range === 'custom' && (
-          <div className="articles-range">
-            <label className="ui-field">
-              <span className="ui-label">{t('Dari', 'From')}</span>
-              <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
-            </label>
-            <label className="ui-field">
-              <span className="ui-label">{t('Hingga', 'To')}</span>
-              <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
-            </label>
-          </div>
-        )}
+        {customRange}
 
       </div>
 
